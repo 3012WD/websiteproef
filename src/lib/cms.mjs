@@ -24,10 +24,12 @@ const verhaal = veld('blokken', 'Inhoudsblokken', 'list', {
     sectie('oproep', 'Oproep', [veld('tekst', 'Uitnodiging', 'text'), groep]),
   ],
 });
-const paginavelden = [veld('titel', 'Titel'), veld('intro', 'Inleiding', 'text'), beeld()];
+const paginavelden = [veld('oefening', 'Oefeninhoud', 'boolean', { default: false, required: false,
+  hint: 'Alleen voor de redactieproef. Oefeningen verschijnen niet op de publieke website.' }), veld('titel', 'Titel'), veld('intro', 'Inleiding', 'text'), beeld()];
 const uitsnede = keuze('uitsnede', 'Foto-uitsnede', [['breed', 'Breed'], ['compact', 'Compact']], 'breed');
 const kaarten = (min) => veld('kaarten', 'Kaarten', 'list', {
   typeKey: 'soort', min, max: 3, required: min > 0, types: [
+    sectie('dorpspagina', 'Bestaande dorpspagina', [relatie('pagina', 'Dorpspagina', 'dorp'), uitsnede]),
     sectie('activiteit', 'Activiteit', [relatie('pagina', 'Activiteit', 'activiteiten'), uitsnede]),
     sectie('dossier', 'Dossier', [relatie('pagina', 'Dossier', 'dossiers'), uitsnede]),
     sectie('werkgroep', 'Werkgroep', [relatie('pagina', 'Werkgroep', 'werkgroepen'), uitsnede]),
@@ -47,6 +49,7 @@ const startpagina = veld('blokken', 'Volgorde van de startpagina', 'list', {
     sectie('affiche', 'Affiche', [relatie('activiteit', 'Activiteit', 'activiteiten'), veld('bijschrift', 'Bijschrift'), datum('vanaf', 'Zichtbaar vanaf', false), datum('totEnMet', 'Zichtbaar tot en met', false)]),
     sectie('artikels', 'Uitgelichte artikels', [veld('titel', 'Titel'), rijen]),
     sectie('werkgroepen', 'Werkgroepen', []),
+    sectie('dorpsgids', 'Verenigingen en ondernemers', []),
     sectie('nieuwsbrief', 'Nieuwsbrief', []),
   ],
 });
@@ -63,10 +66,21 @@ export function cmsConfiguratie({ backend, site }) {
     locale: 'nl', publish_mode: 'simple', media_folder: 'public/media', public_folder: '/media',
     collections: [
       { name: 'start', label: 'Startpagina', files: [
-        { name: 'hoofdpagina', label: 'Hoofdpagina', file: 'redactie/start/hoofdpagina.json', format: 'json', fields: [startpagina] },
+        { name: 'hoofdpagina', label: 'Hoofdpagina', file: 'redactie/start/hoofdpagina.json', format: 'json', fields: [
+          keuze('heroStijl', 'Tekenstijl openingsbeeld', [['vlak', 'Pen en kleurvlakken'], ['aquarel', 'Pen en aquarel'], ['drukinkt', 'Pen en drukinkt']], 'vlak'),
+          veld('heroVideo', 'Eigen openingsfilm', 'string', { required: false, hint: 'Pad naar een door de beheerder geplaatste /media/film.mp4 of .webm. Laat leeg voor de tekening.' }),
+          keuze('logostrook', 'Logo’s van ondernemers', [['verborgen', 'Verborgen'], ['stil', 'Stilstaand'], ['bewegend', 'Bewegend']], 'verborgen'),
+          startpagina,
+        ] },
       ] },
+      { ...verzameling('dorp', 'Bestaande dorpspagina’s', [
+        veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), veld('inhoud', 'Inhoud', 'markdown'),
+      ]), create: false, delete: false },
+      verzameling('nieuwsbrieven', 'Nieuwsbriefarchief', [
+        veld('titel', 'Titel'), datum('datum', 'Editiedatum'), veld('inhoud', 'Gecontroleerde publieksversie', 'markdown'),
+      ]),
       verzameling('activiteiten', 'Activiteiten', [...paginavelden, datum('datum', 'Datum'),
-        veld('aanvang', 'Aanvang (uu:mm)'), veld('locatie', 'Locatie'),
+        veld('aanvang', 'Aanvang (uu:mm)'), veld('einde', 'Einde (uu:mm)', 'string', { required: false }), veld('locatie', 'Locatie'),
         keuze('status', 'Status', [['gepland', 'Gepland'], ['verplaatst', 'Verplaatst'], ['afgelast', 'Afgelast']], 'gepland'),
         groep, verhaal,
       ]),

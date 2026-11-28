@@ -4,7 +4,8 @@ const tekst = z.string().trim().min(1);
 const datum = z.iso.date();
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const afbeelding = z.object({ bestand: z.string().regex(/^\/media\/[a-zA-Z0-9_/-]+\.(?:avif|webp|png|jpe?g)$/), alt: tekst });
-const basis = z.object({ titel: tekst, intro: tekst, beeld: afbeelding.optional() });
+const tijd = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
+const basis = z.object({ oefening: z.boolean().optional(), titel: tekst, intro: tekst, beeld: afbeelding.optional() });
 const verhaalblok = z.discriminatedUnion('type', [
   z.object({ type: z.literal('tekst'), titel: tekst.optional(), tekst }),
   z.object({ type: z.literal('beeld'), beeld: afbeelding, bijschrift: tekst.optional() }),
@@ -14,12 +15,13 @@ const verhaalblok = z.discriminatedUnion('type', [
 const blokken = z.array(verhaalblok).default([]);
 const activiteit = basis.extend({
   datum,
-  aanvang: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),
+  aanvang: tijd,
+  einde: tijd.optional(),
   locatie: tekst,
   status: z.enum(['gepland', 'verplaatst', 'afgelast']),
   werkgroep: id,
   blokken,
-});
+}).refine(item => !item.einde || item.einde > item.aanvang, { message: 'De eindtijd moet na de aanvang vallen.' });
 const dossier = basis.extend({
   datum,
   status: tekst,
@@ -28,7 +30,7 @@ const dossier = basis.extend({
   blokken,
 });
 const werkgroep = basis.extend({ thema: tekst, blokken });
-const verwijzing = z.object({ soort: z.enum(['activiteit', 'dossier', 'werkgroep']), pagina: id });
+const verwijzing = z.object({ soort: z.enum(['dorpspagina', 'activiteit', 'dossier', 'werkgroep']), pagina: id });
 const kaart = verwijzing.extend({ uitsnede: z.enum(['breed', 'compact']).default('breed') });
 const rij = z.object({
   indeling: z.enum(['gelijk', 'beeld-naast', 'kaart-breed']),
@@ -50,6 +52,7 @@ const startblok = z.union([
   affiche,
   z.object({ type: z.literal('artikels'), titel: tekst, rijen: z.array(rij).min(1) }),
   z.object({ type: z.literal('werkgroepen') }),
+  z.object({ type: z.literal('dorpsgids') }),
   z.object({ type: z.literal('nieuwsbrief') }),
 ]);
 
@@ -57,7 +60,12 @@ export const schema = {
   activiteit,
   dossier,
   werkgroep,
-  start: z.object({ blokken: z.array(startblok).min(1) }),
+  start: z.object({
+    heroStijl: z.enum(['vlak', 'aquarel', 'drukinkt']).default('vlak'),
+    heroVideo: z.string().regex(/^\/media\/[a-zA-Z0-9_-]+\.(mp4|webm)$/).optional(),
+    logostrook: z.enum(['verborgen', 'stil', 'bewegend']).default('verborgen'),
+    blokken: z.array(startblok).min(1),
+  }),
 };
 
 const lokaleDatum = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Brussels' });

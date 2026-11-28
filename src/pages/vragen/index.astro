@@ -1,0 +1,5 @@
+---
+import Site from '../../layouts/Site.astro';import {pad} from '../../lib/paden';
+const vragen=[['Hoe kan ik meedoen?','Lid worden','lid-worden/'],['Hoe kan ik een activiteit indienen?','Activiteit indienen','buurtportaal/?actie=activiteit'],['Waar vind ik de werkgroepen?','Werkgroepen','werkgroepen/'],['Hoe kan ik me inschrijven of uitschrijven voor de nieuwsbrief?','Nieuwsbrief','nieuwsbrief/'],['Waar vind ik een oud verslag of dossier?','Alle dorpspagina’s','dorp/'],['Hoe bereik ik de vereniging?','Contact','dorp/3012wd/contact/']];
+---
+<Site titel="Veelgestelde vragen · 3012WD"><section class="breedte binnenpagina smalle-tekst"><h1>Veelgestelde vragen</h1>{vragen.map(([vraag,naam,route])=><details class="faqvraag"><summary>{vraag}</summary><p><a href={pad(route)}>{naam} →</a></p></details>)}</section></Site>

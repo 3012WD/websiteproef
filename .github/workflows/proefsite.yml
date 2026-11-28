@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      PUBLIC_NIEUWSBRIEF_FORMULIER: ${{ vars.PUBLIC_NIEUWSBRIEF_FORMULIER }}
+      PUBLIC_BUURTPORTAAL_API: ${{ vars.PUBLIC_BUURTPORTAAL_API }}
       CMS_INHOUD_REPO: ${{ vars.CMS_INHOUD_REPO }}
       CMS_ADDITIONS_URL: ${{ vars.CMS_ADDITIONS_URL }}
       INHOUDSCOMMIT: ${{ inputs.inhoudscommit }}
@@ -36,22 +38,14 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Inhoudscommit ophalen
+      - name: Goedgekeurde inhoud alleen-lezen ophalen
+        if: vars.CMS_INHOUD_REPO != '' || vars.CMS_ADDITIONS_URL != ''
+        env:
+          PAGES_LEZER_PREHASH: ${{ secrets.PAGES_LEZER_PREHASH }}
+        run: node scripts/lees-bouwinhoud.mjs
+      - name: Goedgekeurde inhoud overnemen
         if: vars.CMS_INHOUD_REPO != ''
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$CMS_INHOUD_REPO" =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ ]]
-          git clone --no-checkout "https://github.com/$CMS_INHOUD_REPO.git" .cms-inhoud
-          if [[ -n "$INHOUDSCOMMIT" ]]; then
-            [[ "$INHOUDSCOMMIT" =~ ^[0-9a-f]{40}$ ]]
-            git -C .cms-inhoud merge-base --is-ancestor "$INHOUDSCOMMIT" origin/main
-          else
-            INHOUDSCOMMIT=$(git -C .cms-inhoud rev-parse refs/remotes/origin/main)
-          fi
-          git -C .cms-inhoud checkout --detach "$INHOUDSCOMMIT"
-          echo "Inhoudscommit: $INHOUDSCOMMIT" >> "$GITHUB_STEP_SUMMARY"
-          node scripts/neem-proefinhoud-over.mjs .cms-inhoud
+        run: node scripts/neem-proefinhoud-over.mjs .cms-inhoud
       - run: npm ci
       - run: npm test
       - run: npm run build

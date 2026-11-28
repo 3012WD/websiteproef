@@ -9,7 +9,7 @@ export function pad(route = '') {
 }
 
 export function paginapad(pagina: { soort: string; id: string }) {
-  return pad(rubrieken[pagina.soort] + '/' + pagina.id + '/');
+  return pad((pagina.soort === 'activiteit' ? 'agenda' : rubrieken[pagina.soort]) + '/' + pagina.id + '/');
 }
 
 export function datumtekst(datum: string) {

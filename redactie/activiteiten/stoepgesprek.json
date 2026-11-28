@@ -6,5 +6,6 @@
   "locatie": "Bij het dorpsplein",
   "status": "gepland",
   "werkgroep": "wd-ruimte",
-  "blokken": []
+  "blokken": [],
+  "oefening": true
 }

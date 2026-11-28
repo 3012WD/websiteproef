@@ -1,0 +1,26 @@
+name: Vrijgegeven buurtbijdragen archiveren
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '34 */4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: buurtarchief
+  cancel-in-progress: false
+jobs:
+  export:
+    if: vars.BUURTPORTAAL_ARCHIEF == 'ja' && vars.PUBLIC_BUURTPORTAAL_API != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Publieke gegevens vergelijken en archiveren
+        env:
+          PUBLIC_BUURTPORTAAL_API: ${{ vars.PUBLIC_BUURTPORTAAL_API }}
+          BUURT_ARCHIEFTOKEN: ${{ secrets.BUURT_ARCHIEFTOKEN }}
+        run: node scripts/archiveer-buurtpublicaties.mjs

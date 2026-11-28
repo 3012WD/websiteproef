@@ -1,13 +1,13 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { extname } from 'node:path';
 
 export function getStaticPaths() {
-  const inhoud = ['start', 'activiteiten', 'dossiers', 'werkgroepen']
+  const inhoud = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'nieuwsbrieven'].filter(map => existsSync('redactie/' + map))
     .flatMap((map) => readdirSync('redactie/' + map)
       .filter((naam) => /^[a-z0-9-]+\.json$/.test(naam))
       .map((naam) => 'redactie/' + map + '/' + naam));
   const media = readdirSync('public/media')
-    .filter((naam) => /^[a-z0-9-]+\.webp$/.test(naam))
+    .filter((naam) => /^[a-zA-Z0-9_-]+\.(webp|avif|png|jpe?g)$/.test(naam))
     .map((naam) => 'public/media/' + naam);
   const paden = [...inhoud, ...media];
   return [
@@ -18,7 +18,8 @@ export function getStaticPaths() {
 
 export function GET({ props }) {
   if (props.manifest) return Response.json({ files: props.manifest });
+  const typen = { '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg' };
   return new Response(readFileSync(props.bestand), {
-    headers: { 'content-type': extname(props.bestand) === '.json' ? 'application/json; charset=utf-8' : 'image/webp' },
+    headers: { 'content-type': typen[extname(props.bestand)] },
   });
 }

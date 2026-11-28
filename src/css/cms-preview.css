@@ -1,5 +1,18 @@
-.wd-preview { font: 1rem/1.5 system-ui, sans-serif; color: #172f35; background: #f8f3e9; padding: 1.2rem; }
-.wd-preview h1 { font: 700 2rem/1.1 Georgia, serif; }
-.wd-preview img { width: 100%; max-height: 15rem; object-fit: cover; margin-block: .6rem; }
-.wd-blok { margin-block: .65rem; padding: .7rem; border: 1px solid #cec0a9; background: #fffaf1; border-radius: .3rem; }
-.wd-naast { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.wd-preview { font: 1rem/1.55 system-ui,sans-serif; color:#223e33; background:#faf5e8; padding:1rem; }
+.wd-preview h1,.wd-preview h2 {font-family:Georgia,serif;line-height:1.12;color:#234b3f}
+.wd-preview h2 {font-size:1.22rem;margin:.25rem 0 .55rem}
+.wd-preview img {width:100%;max-height:15rem;object-fit:cover;margin-block:.6rem}
+.wd-blok {margin-block:.65rem;padding:.85rem 1rem;border-top:1px solid #cebf9c}
+.wd-naast,.wd-kolommen,.wd-voorbeeldkaarten {display:flex;gap:.65rem}
+.wd-naast>*,.wd-kolommen>*,.wd-voorbeeldkaarten>*{flex:1;min-width:0}
+.wd-menubalk {font-weight:800;letter-spacing:.04em;margin:0 0 .6rem}
+.wd-beeld {position:relative;border-radius:.7rem;overflow:hidden;color:white}
+.wd-beeld img {height:10rem;display:block;margin:0}
+.wd-beeld strong {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.3rem .65rem;text-shadow:0 1px 3px #222;font-size:2.2rem}
+.wd-beeld small {position:absolute;right:5%;bottom:6%;border-radius:1rem;background:#843c2a;padding:.2rem .65rem}
+.wd-kolommen {font-size:.8rem;margin-block:1rem;align-items:stretch}
+.wd-kolommen>div,.wd-kaart {padding:.5rem;background:#fffdf7;border-radius:.5rem}
+.wd-kolommen p {margin:0}
+.wd-voorbeeldkaarten {margin:.45rem 0;font-size:.85rem}
+.wd-kaart-breed>:first-child {flex:2}
+.wd-affiche {background:#efd8a8}

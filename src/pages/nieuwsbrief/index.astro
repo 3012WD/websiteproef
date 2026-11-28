@@ -1,11 +1,21 @@
 ---
 import Site from '../../layouts/Site.astro';
+import { pad, datumtekst } from '../../lib/paden';
+import { nieuwsbrieven } from '../../lib/nieuwsbrieven';
+const proef = process.env.PUBLIC_NIEUWSBRIEF_FORMULIER || '';
+if (proef && !/^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[\w.-]+\/s)\/[\w-]+\/exec$/.test(proef)) {
+  throw new Error('Verwacht de openbare uitvoerings-URL van de Google-inschrijfproef.');
+}
+const inschrijven = proef || 'https://sites.google.com/view/3012wd/3012wd/nieuwsbrief';
+const uitschrijven = proef ? proef + '?actie=uitschrijflink' : 'https://sites.google.com/view/3012wd/3012wd/uitschrijven';
 ---
 <Site titel="Nieuwsbrief · 3012WD">
   <article class="breedte blok leespagina">
     <h1>Nieuwsbrief</h1>
-    <p>Ontvang berichten over komende activiteiten, dorpsdossiers en de werkgroepen.</p>
-    <p>Voor inschrijven of uitschrijven kan je tijdens de proef terecht op de huidige verenigingssite.</p>
-    <a class="knop" href="https://www.3012wd.be/3012wd/nieuwsbrief">Naar de huidige nieuwsbriefpagina</a>
+    <p><a class="knop" href={inschrijven}>Inschrijven op de nieuwsbrief</a></p>
+    <p><a id="uitschrijven" href={uitschrijven}>Uitschrijven</a> · <a href={pad('dorp/3012wd/privacy/')}>Privacyverklaring</a></p>
+    {nieuwsbrieven.length > 0 && <section><h2>Vorige edities</h2>
+      <ul>{nieuwsbrieven.map(editie => <li><time datetime={editie.datum}>{datumtekst(editie.datum)}</time> · <a href={pad('nieuwsbrief/' + editie.id + '/')}>{editie.titel}</a></li>)}</ul>
+    </section>}
   </article>
 </Site>

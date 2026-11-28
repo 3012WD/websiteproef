@@ -1,14 +1,5 @@
 ---
+import { pad } from '../lib/paden';
 const { klein = false } = Astro.props;
 ---
-<svg class:list={['kaartmerk', { klein }]} width="54" height="44" viewBox="0 0 54 44" aria-hidden="true">
-  <path d="M7 11 26 3l19 8 3 17-13 12-26-3-6-11Z" fill="#d0a84f"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 28 12 37 33 40" stroke="#537b4f" stroke-width="4"/>
-    <path d="m9 11 12 11 5 17" stroke="#af4b46" stroke-width="3"/>
-    <path d="M6 29 24 15 45 10" stroke="#cf7941" stroke-width="3"/>
-    <path d="m4 19 20 7 19-1" stroke="#754b3d" stroke-width="2.5" stroke-dasharray="3 1"/>
-    <path d="M35 4 46 12l2 15-11 13" stroke="#2a6c87" stroke-width="4"/>
-    <path d="M36 13q9 2 5 10-5 2-8-3Z" fill="#86b6cf"/>
-  </g>
-</svg>
+<img class:list={['kaartmerk',{klein}]} src={pad('identiteit/kaartmerk.svg')} width="50" height="75" alt="" />

@@ -1,5 +1,8 @@
 ---
 import { pad } from '../../lib/paden';
+const dorpsbronnen = import.meta.glob('../../../redactie/dorp/*.json', { eager:true, import:'default' });
+const titels = Object.fromEntries(Object.entries(dorpsbronnen).map(([pad, data]) =>
+  [pad.split('/').at(-1)!.replace(/\.json$/, ''), (data as {titel:string}).titel]));
 const repo = process.env.CMS_INHOUD_REPO || '';
 const worker = process.env.CMS_ADDITIONS_URL || '';
 if (Boolean(repo) !== Boolean(worker)) throw new Error('Vul beide CMS-instellingen samen in.');
@@ -15,38 +18,48 @@ const lokaal = import.meta.env.DEV;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Websitebeheer · 3012WD</title>
-    {!repo && <link rel="cms-seed-url" href={pad('beheer/voorbeeld/manifest.json')} />}
+    <link rel="cms-seed-url" href={pad('beheer/voorbeeld/manifest.json')} />
   </head>
   <body>
-    <div id="nc-root" data-site={pad()} data-repo={repo} data-worker={worker} data-lokaal={String(lokaal)}></div>
+    <div id="nc-root" data-titels={JSON.stringify(titels)} data-site={pad()} data-repo={repo} data-worker={worker} data-lokaal={String(lokaal)}></div>
     <p id="cms-fout" hidden>Het websitebeheer kon niet worden geladen. Herlaad de pagina of meld dit bij een beheerder.</p>
     <script>
       import CMS from '@sveltia/cms';
       import htm from 'htm';
       import { cmsConfiguratie } from '../../lib/cms.mjs';
-      import '../..//css/cms-preview.css';
+      import '../../css/cms-preview.css';
       import voorbeeldstijl from '../../css/cms-preview.css?inline';
 
       const html = htm.bind(CMS.React.createElement);
       const root = document.getElementById('nc-root')!;
       const { repo, worker, site = '/', lokaal } = root.dataset;
-      const backend = repo
+      const zandbak = new URLSearchParams(location.search).has('zandbak');
+      const backend = zandbak ? { name: 'test-repo' } : repo
         ? { name: 'github', repo, branch: 'main', auth_type: 'additions', base_url: worker }
-        : lokaal === 'true' && !new URLSearchParams(location.search).has('zandbak') ? { name: 'github', repo: 'lokaal/3012wd', branch: 'main' } : { name: 'test-repo' };
+        : lokaal === 'true' ? { name: 'github', repo: 'lokaal/3012wd', branch: 'main' } : { name: 'test-repo' };
       const labels: Record<string, string> = {
         beeldheader: 'Beeldheader', agenda: 'Agenda en dorpsdossiers', uitgelicht: 'Uit het dorp', affiche: 'Affiche',
-        artikels: 'Uitgelichte artikels', werkgroepen: 'Werkgroepen', nieuwsbrief: 'Nieuwsbrief',
+        artikels: 'Uitgelichte artikels', werkgroepen: 'Werkgroepen', dorpsgids: 'Verenigingen en ondernemers', nieuwsbrief: 'Nieuwsbrief',
       };
 
       CMS.registerPreviewStyle(voorbeeldstijl, { raw: true });
+      const brontitels = JSON.parse(root.dataset.titels!);
+      function kaart(keuze) {
+        return html`<div class="wd-kaart">${brontitels[keuze.pagina] || keuze.pagina}</div>`;
+      }
       CMS.registerPreviewTemplate('hoofdpagina', ({ entry }) => {
         const data = entry.getIn(['data'])?.toJS();
-        return html`<div class="wd-preview"><h1>Startpagina</h1>${(data?.blokken ?? []).map((blok) => html`
-          <section class="wd-blok"><strong>${labels[blok.type] ?? blok.type}</strong>
-          ${blok.type === 'beeldheader' ? html`<img alt="" src=${site + 'media/vaart-bellefroid.webp'} />` : ''}
-          ${blok.type === 'affiche' ? html`<p>${blok.bijschrift} · ${blok.activiteit}</p>` : ''}
-          ${blok.type === 'artikels' ? (blok.rijen ?? []).map((rij) => html`<p>${rij.kaarten?.length ?? 0} kaart(en) · ${rij.indeling}</p>`) : ''}</section>`)}</div>`;
+        return html`<div class="wd-preview wd-startvoorbeeld"><div class="wd-menubalk">3012WD · Wilsele-Dorp & Kareelveld</div>${(data?.blokken ?? []).map((blok) => {
+          if (blok.type === 'beeldheader') return html`<div class="wd-beeld"><img alt="Dorpscollage" src=${site + 'illustraties/' + (data.heroStijl || 'vlak') + '.webp'} /><strong>3012WD</strong><small>Vrijwilliger worden</small></div>`;
+          if (blok.type === 'agenda') return html`<div class="wd-kolommen"><div><b>3012WD</b><p>Onafhankelijk bewonersplatform</p></div><div><b>Agenda</b></div><div><b>Dorpsdossiers</b></div></div>`;
+          if (blok.type === 'uitgelicht') return html`<section class="wd-blok"><h2>Uit het dorp</h2><div class="wd-voorbeeldkaarten">${(blok.kaarten || []).map(kaart)}</div></section>`;
+          if (blok.type === 'artikels') return html`<section class="wd-blok"><h2>${blok.titel}</h2>${(blok.rijen || []).map(rij => html`<div class=${'wd-voorbeeldkaarten wd-' + rij.indeling}>${(rij.kaarten || []).map(kaart)}</div>`)}</section>`;
+          if (blok.type === 'affiche') return html`<section class="wd-blok wd-affiche"><strong>${blok.bijschrift}</strong><p>${blok.activiteit} · ${[blok.vanaf,blok.totEnMet].filter(Boolean).join(' – ')}</p></section>`;
+          return html`<section class="wd-blok"><h2>${labels[blok.type] || blok.type}</h2>${blok.type === 'dorpsgids' && data.logostrook !== 'verborgen' ? html`<p>Ondernemerslogo’s · ${data.logostrook}</p>` : ''}</section>`;
+        })}</div>`;
       });
+      CMS.registerPreviewTemplate('dorp', ({ entry, widgetFor }) => html`<article class="wd-preview">
+        <h1>${entry.getIn(['data', 'titel'])}</h1>${widgetFor('inhoud')}</article>`);
       for (const naam of ['activiteiten', 'dossiers', 'werkgroepen']) {
         CMS.registerPreviewTemplate(naam, ({ entry, getAsset, widgetFor }) => {
           const data = entry.getIn(['data'])?.toJS();

@@ -1,0 +1,10 @@
+---
+import {pad} from '../../../lib/paden';import {stijlen} from '../../../lib/stijlen';
+export function getStaticPaths(){ return stijlen.map(s=>({params:{stijl:s.id},props:{stijl:s}})); }
+const {stijl}=Astro.props;
+---
+<!doctype html><html lang="nl-BE"><head><meta charset="utf-8"/><meta name="robots" content="noindex,nofollow"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Affiche · {stijl.naam}</title></head><body>
+<nav><a href={pad('proef/')}>← Tekenstijlen</a><button id="print">Afdrukken</button></nav>
+<main><article><header><img src={pad('identiteit/kaartmerk.svg')} alt="" width="38" height="55"/><b>3012WD</b></header><section><h1>{stijl.id==="vlak"?<>Vier zichten op<br/>Wilsele-Dorp</>:<>Vijvers van<br/>Bellefroid</>}</h1><p>Wilsele-Dorp &amp; Kareelveld</p></section><img class="beeld" src={pad('illustraties/'+stijl.id+'.webp')} alt="Getekende Vaart en Bellefroid"/><footer><b>3012wd.be</b><span>{stijl.naam} · Afficheproef {stijl.id==="vlak" && <> · <a href={pad("beeldbronnen/")}>Hans Thomas, Mizuna, Liedewij Elsen, AndrDery · CC BY-SA 4.0</a></>}</span></footer></article></main>
+<script>document.querySelector('#print')?.addEventListener('click',()=>window.print());</script>
+<style>body{margin:0;background:#dedbd0;color:#233c32;font-family:system-ui,sans-serif}nav{max-width:48rem;margin:1rem auto;display:flex;justify-content:space-between;padding:0 1rem}a{color:inherit}button{padding:.55rem 1rem}article{width:min(100%,42rem);aspect-ratio:210/297;margin:0 auto 2rem;background:#fff5dc;display:flex;flex-direction:column;overflow:hidden}header,footer{padding:4% 7%;display:flex;align-items:center;justify-content:space-between}header{justify-content:flex-start;gap:.75rem;font-size:2.2rem}section{padding:2% 7%}h1{font:900 clamp(3rem,9vw,5.3rem)/.92 system-ui,sans-serif;letter-spacing:-.065em;margin:0}section p{font-weight:650}.beeld{width:100%;min-height:0;flex:1;object-fit:cover;object-position:76% 60%}footer{font-size:.8rem}@page{size:A4;margin:0}@media print{nav{display:none}article{width:100%;height:100vh;margin:0;print-color-adjust:exact}body{background:white}}</style></body></html>

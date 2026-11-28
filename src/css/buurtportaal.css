@@ -1,0 +1,89 @@
+.portaal {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.portaal section {
+  margin-block: 1.5rem;
+}
+.portaal [hidden],
+.buurtgids [hidden] {
+  display: none !important;
+}
+.portaal button,
+.buurtgids button,
+.logokeuze {
+  border: 1px solid currentColor;
+  border-radius: 1.2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 0.45rem 1rem;
+}
+.portaal form,
+.portaal .bijdragekaart,
+.buurtgids .bijdragekaart {
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 0.9rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  margin-block: 1rem;
+  max-width: 48rem;
+}
+.portaal .bijdragekaart h3 {
+  font-size: 1.25rem;
+}
+.portaal label,
+.buurtgids label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 650;
+  margin: 0.8rem 0;
+  max-width: 38rem;
+}
+.portaal input,
+.portaal textarea,
+.portaal select,
+.buurtgids input {
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.4rem;
+  border: 1px solid currentColor;
+  background: var(--papier, Canvas);
+  color: var(--inkt, CanvasText);
+  width: 100%;
+}
+.portaal textarea {
+  resize: vertical;
+}
+.portaalacties,
+.portaalrij {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.portaalacties {
+  margin-block: 1rem;
+}
+.portaalrij {
+  align-items: flex-start;
+}
+.portaalrij label {
+  flex: 1 1 10rem;
+}
+.portaalmelding:not(:empty) {
+  border-inline-start: 3px solid currentColor;
+  padding: 0.5rem 1rem;
+}
+.buurtgids ul {
+  padding: 0;
+  list-style: none;
+}
+.buurtgids .gidsintro {
+  max-width: 46rem;
+}
+.buurtgids .detailtekst {
+  white-space: pre-line;
+}

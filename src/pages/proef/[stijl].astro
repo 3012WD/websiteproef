@@ -1,0 +1,6 @@
+---
+import Startpagina from '../../components/Startpagina.astro';
+import {stijlen} from '../../lib/stijlen';
+export function getStaticPaths(){ return stijlen.map(s=>({params:{stijl:s.id}})); }
+---
+<Startpagina stijl={Astro.params.stijl}/>

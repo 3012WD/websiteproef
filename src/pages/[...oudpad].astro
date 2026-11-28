@@ -1,0 +1,25 @@
+---
+import { dorpspaginas, dorpspad } from '../lib/dorp';
+import { eigenIngangen, functies } from '../lib/migratieroutes.mjs';
+import { pad } from '../lib/paden';
+export function getStaticPaths() {
+  return dorpspaginas.filter((pagina) => !eigenIngangen.has(pagina.oudpad)).map((pagina) => ({
+    params: { oudpad: pagina.oudpad.slice(1) }, props: { pagina },
+  }));
+}
+const { pagina } = Astro.props;
+const functie = functies[pagina.oudpad];
+const bestemming = functie ? pad(functie.route) : dorpspad(pagina.oudpad);
+---
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={'0;url=' + bestemming} />
+    <link rel="canonical" href={bestemming.split('#')[0]} />
+    <title>{pagina.titel} · 3012WD</title>
+  </head>
+  <body><main><p>Deze pagina is verhuisd. <a href={bestemming}>{functie?.label ?? pagina.titel}</a></p></main></body>
+</html>

@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import '../css/buurtportaal.css';
+import {pad} from '../lib/paden';
+const {soort}=Astro.props;
+const vereniging=soort==='vereniging';
+const titel=vereniging?'Verenigingen':'Ondernemers';
+---
+<Site titel={titel+' · 3012WD'}>
+<article class="breedte blok buurtgids" data-gids={soort}>
+  <h1>{titel}</h1>
+  <p class="gidsintro">{vereniging?'Verenigingen in Wilsele-Dorp en Kareelveld.':'Lokale ondernemers in Wilsele-Dorp en Kareelveld.'}</p>
+  {vereniging && <p><a href={pad('dorp/in-ons-dorp/verenigingen/')}>Bekijk de bestaande verenigingslijst</a></p>}
+  <p><a id="gidsportaal" href={pad('buurtportaal/')}>Een organisatieprofiel aanvragen of beheren</a></p>
+  <label id="gidsfilter" hidden>Zoek op naam<input id="gidszoek" type="search" autocomplete="off" /></label>
+  <p id="gidsmelding" role="status">Organisatieprofielen ophalen…</p><ul id="gidslijst"></ul>
+  <noscript>Schakel JavaScript in om de zelfbeheerde profielen te bekijken.</noscript>
+</article>
+<script>
+  import {leesPubliekeGids,proefLink} from '../lib/portaal-publiek.mjs';
+  const portaal=document.querySelector<HTMLAnchorElement>('#gidsportaal')!;
+  portaal.href=proefLink(portaal.href);
+  const soort=document.querySelector<HTMLElement>('[data-gids]')!.dataset.gids;
+  const melding=document.getElementById('gidsmelding')!, lijst=document.getElementById('gidslijst')!;
+  const zoek=document.querySelector<HTMLInputElement>('#gidszoek')!;
+  try {
+    const items=await leesPubliekeGids(soort);
+    document.getElementById('gidsfilter')!.hidden=!items.length;
+    function teken(){
+      const treffers=items.filter(r=>r.titel.toLocaleLowerCase('nl').includes(zoek.value.trim().toLocaleLowerCase('nl')));
+      melding.textContent=!items.length?'Er zijn nog geen zelfbeheerde profielen gepubliceerd.':!treffers.length?'Geen profielen gevonden.':treffers.length+' '+(treffers.length===1?'profiel':'profielen');
+      lijst.replaceChildren();
+      for(const item of treffers){
+        const li=document.createElement('li'), h=document.createElement('h2'), a=document.createElement('a'), p=document.createElement('p');
+        li.className='bijdragekaart';a.href=item.url;a.textContent=item.titel;h.append(a);p.textContent=item.intro;li.append(h,p);lijst.append(li);
+      }
+    }
+    zoek.addEventListener('input',teken);teken();
+  } catch {melding.textContent='De organisatieprofielen zijn tijdelijk niet beschikbaar. Probeer later opnieuw.';}
+</script>
+</Site>

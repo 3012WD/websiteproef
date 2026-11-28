@@ -1,16 +1,38 @@
 ---
 import { pad } from '../lib/paden';
-const { compact = false, titel = 'Wilsele-Dorp', eerste = false } = Astro.props;
-const Kop = eerste ? 'h1' : 'h2';
+import Kaartmerk from './Kaartmerk.astro';
+import Icoon from './Icoon.astro';
+const { stijl='vlak', video='', eerste=true } = Astro.props;
+const bron=pad('illustraties/'+stijl+'.webp');
 ---
-<section class:list={['dorpsbeeld', { 'dorpsbeeld-compact': compact }]} aria-label="Welkom bij 3012WD">
-  <picture>
-    <source media="(max-width: 640px)" srcset={pad('media/vaart-bellefroid-mobiel.webp')} />
-    <img src={pad('media/vaart-bellefroid.webp')} alt="" width="1800" height="600" fetchpriority={eerste ? 'high' : 'auto'} />
-  </picture>
-  <div class="breedte beeldtekst">
-    <p>3012WD · Onafhankelijk bewonersplatform</p>
-    <Kop>{titel}<br /><span>&amp; Kareelveld</span></Kop>
-    <a class="knop" href={pad('werkgroepen/')}>Ontdek de werkgroepen</a>
+<section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp en Kareelveld">
+  <div class="beeldvlak" data-dorpsbeeld>
+    <picture class="panorama">{stijl==="vlak" && <source media="(max-width: 39rem)" srcset={pad("illustraties/dorpscollage-mobiel.webp")}/>}<img class="panorama" fetchpriority="high" width="1900" height="720" src={bron} alt={stijl==="vlak"?"Vier zichten op Wilsele-Dorp: Sint-Martinuskerk, Vaart onder de E314, Marie-Thumassite en de oever van Bellefroid.":"Eerdere vrije techniekstudie van de Vaart en Bellefroid."}/></picture>
+    {video && <><video class="panorama" poster={bron} muted loop playsinline preload="none" data-bron={pad(video)}></video><button type="button" class="videoknop">Beeld afspelen</button></>}
+    <div class="zegelplaats"><div class="dorpszegel"><Kaartmerk/><div><span>Wilsele-Dorp</span>{eerste?<h1>3012<span>WD</span></h1>:<strong>3012<span>WD</span></strong>}<span>Kareelveld</span></div></div></div>
   </div>
+  <a class="vrijwilligerspin" href={pad('vrijwilliger/')}><span class="pinvorm"></span><span class="pininhoud"><Icoon naam="hart" maat={23}/><strong>Vrijwilligers<br/>gezocht</strong><span>Doe mee <Icoon naam="pijl" maat={13}/></span></span></a>
+  <div class="beeldvoet"><span><Icoon naam="plaats" maat={14}/> {stijl==="vlak"?"Wilsele-Dorp in vier zichten":"Vrije compositie uit de eerste stijlronde"}</span><a href={pad(stijl==="vlak"?"beeldbronnen/":"proef/")}><Icoon naam="penseel" maat={14}/> {stijl==="vlak"?"Bronfoto’s en tekening":"Bekijk de tekenstijlen"}</a></div>
 </section>
+<script>
+  const voorkeur=matchMedia('(prefers-reduced-motion: reduce)');
+  for(const vak of document.querySelectorAll<HTMLElement>('[data-dorpsbeeld]')){
+    const zegel=vak.querySelector<HTMLElement>('.dorpszegel')!;
+    const reset=()=>{zegel.style.transform='';};
+    vak.addEventListener('pointermove',e=>{
+      if(voorkeur.matches||e.pointerType!=='mouse')return reset();
+      const box=vak.getBoundingClientRect();
+      const x=(e.clientX-box.left)/box.width-.5, y=(e.clientY-box.top)/box.height-.5;
+      zegel.style.transform='perspective(700px) rotateY('+(x*18)+'deg) rotateX('+(-y*15)+'deg)';
+    });vak.addEventListener('pointerleave',reset);voorkeur.addEventListener('change',reset);
+    const video=vak.querySelector('video'),knop=vak.querySelector<HTMLButtonElement>('.videoknop');
+    if(video && knop){
+      const sync=()=>{knop.textContent=video.paused?'Beeld afspelen':'Beeld pauzeren';};
+      const start=async()=>{if(!video.src)video.src=video.dataset.bron!;try{await video.play();}catch{sync();}};
+      knop.onclick=()=>video.paused?void start():video.pause();
+      video.onplay=sync;video.onpause=sync;
+      voorkeur.addEventListener('change',()=>{if(voorkeur.matches)video.pause();});
+      if(!voorkeur.matches)void start();
+    }
+  }
+</script>

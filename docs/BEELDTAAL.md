@@ -1,44 +1,22 @@
-# Beeldtaal en startpagina
+# Beeldtaal voor Wilsele-Dorp en Kareelveld
 
-## Samengestelde schets
+## Het openingsbeeld beoordelen
 
-[Bekijk de samengevoegde startpagina](beeldproeven/07-samengestelde-startpagina.png). De beeldproeven zijn gemaakt met de ingebouwde beeldgenerator. Titels, figuren en gebouwen in de schetsen zijn illustratieve compositievoorbeelden. Gebruik de schetsen als referentie voor indeling en uitstraling.
+De opdrachtgever koos op 28 november 2026 pen en kleurvlak. De vervangende collage vertrekt van vier echte foto’s van de Sint-Martinuskerk, het rechte kanaal onder het E314-viaduct, de Marie-Thumassite met kade en de winteroever van Bellefroid. De fotomontage, getekende versie en de oorspronkelijke beelden zijn naast elkaar te bekijken. [Bronfoto’s en tekening](https://3012wd.github.io/websiteproef/beeldbronnen/) Het eigen kaartmerk staat centraal en de vrijwilligerspin ligt rechtsonder op de rand. De bovenbalk blijft smal. Onder het beeld komen de bestaande voorstelling van het platform, Agenda en Dorpsdossiers. De warme achtergrond, donkergroene accenten en rustige leesletters keren op de binnenpagina’s terug. Bricolage Grotesque en DM Sans worden vanuit de site geladen. [Stijlvergelijking op de proefsite](https://3012wd.github.io/websiteproef/proef/) · [Ontwerpreferentie Onderdijks](https://hetonderdijks.nl/)
 
-| Onderdeel | Keuze |
-| --- | --- |
-| Navigatie | Schets 4. Klein merk linksboven. In de gebruikelijke volgorde staat de horizontale balk onder de illustratie, met de menu’s rechts. Gebruik uitklapmenu’s voor de vele pagina’s achter Nieuws, Werkgroepen, Ons dorp en Over ons. Agenda en Nieuwsbrief blijven duidelijk vindbaar. |
-| Beeldheader | Schets 2 of 6. De eerste compositie gebruikt de ruimere header van 6. Test op mobiel ook de compacte versie van 2. Zet de titel als leesbare HTML-tekst in een lichte open plek van de illustratie, met contrast en een geschikte mobiele uitsnede. |
-| Agenda en dossiers | Schets 6. Twee even brede hoofdkolommen met korte, scanbare lijsten en tekenaccenten. Op mobiel verschijnt Agenda eerst. Dossiers hebben een duidelijke status en datum. |
-| Affiche | Schets 6. De affiche kan tussen de uitgelichte kaarten staan. Een zelfstandig afficheblok kan tijdelijk de eerste inhoud worden, met titel, datum, plek en link ook als leesbare tekst. |
-| Uitgelichte artikels | Schets 1. Getekende kaders en afwisselend beeld naast tekst of beeld boven tekst. Een rij kan één, twee of drie kaartplaatsen hebben. Bij gelijkwaardige kaarten zijn de breedtes gelijk. Bij een uitgelichte kaart is één foto duidelijk breder. |
-| Werkgroepen en nieuwsbrief | De compacte stijl van schets 3. Een losse reeks met getekende iconen en namen leidt naar de werkgroepen. Daaronder een rustige horizontale inschrijfstrook met herkenbare envelop en duidelijke bevestigingsmelding. |
-| Voet | Schets 3 met een lage beeldstrook of een bescheiden fotokader en leesbare tekstgroepen. Neem contact, privacy, uitschrijven en nuttige verenigingslinks op. |
+| Tekenstaal | Werkwijze en kleine toepassing | Toepassing op de proefsite |
+| --- | --- | --- |
+| Pen en kleurvlak | Duidelijke zwarte contour, warme dekkende kleurvlakken en scherpe schaduw. [Panorama](../public/illustraties/vlak.webp) · [Kerktorenicoon](../public/illustraties/vlak-icoon.webp) | [Startpagina](https://3012wd.github.io/websiteproef/proef/vlak/) · [A4-affiche](https://3012wd.github.io/websiteproef/proef/affiche/vlak/) |
+| Pen en aquarel | Transparante wassingen laten de papierkleur en de lossere penlijn zichtbaar. [Panorama](../public/illustraties/aquarel.webp) · [Reigericoon](../public/illustraties/aquarel-icoon.webp) | [Startpagina](https://3012wd.github.io/websiteproef/proef/aquarel/) · [A4-affiche](https://3012wd.github.io/websiteproef/proef/affiche/aquarel/) |
+| Pen en drukinkt | Grote vlakken, uitgespaarde arcering en de korrel van een linoafdruk. [Panorama](../public/illustraties/drukinkt.webp) · [Reigericoon](../public/illustraties/drukinkt-icoon.webp) | [Startpagina](https://3012wd.github.io/websiteproef/proef/drukinkt/) · [A4-affiche](https://3012wd.github.io/websiteproef/proef/affiche/drukinkt/) |
 
-**Volgorde van de navigatie bij een actie bovenaan.** Wanneer `Beeldheader` het eerste blok is, komt het beeld tussen de kleine merkregel en het menu. Zodra een redacteur de affiche of een ander blok boven `Beeldheader` zet, komt het menu direct onder de merkregel, gevolgd door de inhoud in de ingestelde volgorde. Zo kan de affiche de eerste inhoud zijn en blijft het menu vindbaar.
+Aquarel en drukinkt zijn de vroegere vrije techniekproeven. De gekozen stijl heeft nu een nieuwe fotoverankerde compositie. Controleer bij een volgende bewerking de torenbekroning, gevelschouders, rechte kades, viaduct en oeverlijn telkens aan het oorspronkelijke camerastandpunt. De drie verdere detailbeelden horen bij bestaande verhalen over [het voedselbos](../public/illustraties/voedselbos.webp), [Bellefroid](../public/illustraties/bellefroid.webp) en [de buurtmoestuin](../public/illustraties/moestuin.webp). De pagina’s gebruiken beschikbare uitsneden uit de beeldreeks. Leg de compacte mobiele uitsnede en een proefafdruk voor naast de brede header. Vraag naar herkenbaarheid van de plek, contrast en herkenbaarheid van het kleine icoon. Leg de keuze vast vóór de uiteindelijke reeks voor web en drukwerk.
 
-### Oorspronkelijke proeven
+## Kaartlogo
 
-1. [Breed dorpsbeeld](beeldproeven/01-breed-dorpsbeeld.png)
-2. [Dorpskrant](beeldproeven/02-dorpskrant.png)
-3. [Beeldtitel met rechterkolom](beeldproeven/03-beeldtitel-met-rechterkolom.png)
-4. [Menu onder de tekening](beeldproeven/04-menu-onder-de-tekening.png)
-5. [Affiche in de kijker](beeldproeven/05-affiche-in-de-kijker.png)
-6. [Verspringende dorpsblokken](beeldproeven/06-verspringende-dorpsblokken.png)
-7. [Twee penrichtingen](beeldproeven/00-twee-penrichtingen.png)
+De publieke webkopie van het bestaande kaartlogo meet 423 × 743 pixels. Het in de verenigings-Drive gevonden bestand *3012WD Nieuw Logo.jpg* in de map *Flyers etc* dateert van 8 juni 2018 en vertoont dezelfde kaartstructuur. Het proeflogo is een bewerkbare vector. Controleer naast de grote toepassing het kleine merk linksboven en de versie op de affiche. [Verenigingslogo](../public/identiteit/kaart-origineel.png) · [Hertekening voor de proef](../public/identiteit/kaartmerk.svg)
 
-## Illustraties
-
-- Gebruik de [kleurproef van de Vaart en Bellefroid](beeldproeven/08-vaart-bellefroid-kleurproef.png) om de stijl te toetsen. Neem de eerste kleurcompositie als basis, temper alleen de felste pigmenten en versterk de scheiding tussen licht en schaduw. Gebruik gelaagde pigmentstreken, kleurvlakken en waterreflecties. De huidige illustratie toont de kleur en textuur. Reconstrueer de volgende compositie uit afzonderlijke, aantoonbare lokale aanzichten voordat ze wordt gepubliceerd. Breng levendigheid via kleine handelingen aan de Vaart, in de tuin en op een buurtplein. Geef getekende personen geen herkenbare gezichtskenmerken.
-- Teken iedere herkenningsplek aan de hand van lokaal gecontroleerde referenties. Laat de plekken in het geheel sterker in elkaar overlopen via wisselende schaal, bovenaanzichten en zijaanzichten, verrassende overlappingen en uitsparingen. Toon de compositie bewust als illustratieve collage. Controleer dat bijvoorbeeld de kerkspits, tuinmuur en viaductpijlers herkenbaar blijven.
-- Begin met de Vaart, de E314 en het viaduct, de vijvers en rietoevers van Bellefroid, Sint-Martinus met oorlogsmonument en kerkhof en de pastorij met ommuurde sociale moestuin. Geef andere plekken een eigen paginaheader of detailillustratie. Maak met bewoners een tweede selectie.
-- Leg referenties vast voor Bleydenberg, Lab-Oh, Schorenshof, Sint-Maartensveld, de Sportschuur, Studio Manhattan, de Marie-Thumassite, de Wereldwinkel, het René Verbeeckplein met speel- en pluktuin, Hagelandpark, de spoorlijn en oude spoorwegbrug, de Koksijdewijk, De Wingerd, Wijk Ouderenvreugd, Kareelveld en kleinere plekken en monumenten. Controleer schrijfwijze, ligging en de actuele situatie. Gebruik Keizersberg als oriëntatiepunt naast het dorpsgebied. De Open Gym die Stad Leuven aan de Brandenstraat vermeldt ligt in Wilsele-Putkapel. Voeg die enkel als buurverwijzing toe, tenzij een andere plek in Wilsele-Dorp wordt bevestigd. [Stad Leuven over Wilsele-Dorp](https://www.leuven.be/wilsele-dorp) · [Bellefroid](https://www.leuven.be/bellefroid) · [Sint-Martinus](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/200230) · [Pastorie](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/307122) · [Open Gym](https://www.leuven.be/open-gym) · [Keizersberg](https://inventaris.onroerenderfgoed.be/aanduidingsobjecten/704)
-- Combineer bronnen van de stad en Onroerend Erfgoed met geselecteerde verenigingsbeelden uit Drive en Photos. Laat bewoners de relevante plaatskenmerken controleren. Noteer per referentie de herkomst en het toegelaten gebruik. Gebruik voor publieke foto’s een gecontroleerde uitsnede of onomkeerbare anonimisering, verwijder metadata en behoud alternatieve tekst en een bijschrift. Alleen vrijgegeven webkopieën gaan naar de site.
-
-## Logo en hergebruik
-
-Het logo blijft een abstracte dorpskaart. Vraag het beste bestaande bronbestand en teken de kaart opnieuw in dezelfde kleurtaal. Bewaar de topologische relaties zodat lijnen en vijvers herkenbaar blijven bij verkleinen. Gebruik geen kerksilhouet uit de ruwe schetsen als vervanging voor de kaart.
-
-| Kleur | Betekenis |
+| Kleur | Betekenis in de kaart |
 | --- | --- |
 | Geel | Wilsele-Dorp en Kareelveld |
 | Groen | Ring van Leuven |
@@ -48,4 +26,29 @@ Het logo blijft een abstracte dorpskaart. Vraag het beste bestaande bronbestand 
 | Blauw | De Vaart, kanaal Leuven–Mechelen |
 | Lichtblauw | Vijvers van Bellefroid |
 
-Lever na goedkeuring het logo als bewerkbaar vectorbestand, als webbestand, in één kleur en in een compacte maat. Maak een herbruikbare set voor paginakoppen, werkgroepiconen, fotokaders en accenten. Bouw een Nederlands affichemodel in Google Slides met bewerkbare titel, datum, locatie, logo en illustratie. Voorzie een variant voor A4 en A3 en een beeldvariant voor de website. Controleer een proefafdruk op leesbaarheid. Hou de bronbestanden in de beheer-Drive.
+Het kaartmerk kantelt bij muisbeweging. Op het aanraakscherm en bij de voorkeur voor minder beweging blijft het rustig. De tekening is tevens het stilstaande beeld voor een eventuele latere openingsfilm. De redactie kan een eigen drone- of animatiefilm selecteren zodra een voor het web voorbereide opname is goedgekeurd. Voor een doorlopende film is er een pauzeknop.
+
+## Plaatscontrole en volgende beeldreeks
+
+Kies samen welke plaatsen een eigen paginaheader, icoon of affiche krijgen. Bewaar per tekening het lokale aanzicht, de bron, toestemming voor gebruik en de naam van de beoordelende werkgroep in Drive. Combineer schaal en perspectief waar nodig. Houd herkenbare details zoals de kerkspits of tuinmuur intact. Personen in de tekeningen blijven onherkenbaar. De beeldproeven dienen om de vorm en kleur te kiezen; afzonderlijke gebouwen en gezichtspunten vragen plaatselijke bevestiging.
+
+De volgende selectie kan Sint-Martinus met oorlogsmonument en kerkhof, de pastorij met ommuurde moestuin, Bleydenberg en Lab-Oh, Schorenshof, Sint-Maartensveld, Sportschuur, Studio Manhattan, Marie-Thumassite, Wereldwinkel en het René Verbeeckplein omvatten. Bespreek ook Hagelandpark, de oude spoorwegbrug, de Koksijdewijk, De Wingerd, Wijk Ouderenvreugd, Kareelveld en kleinere pleintjes. Gebruik Keizersberg als nabij oriëntatiepunt. De Open Gym aan de Brandenstraat ligt in Wilsele-Putkapel. Laat een andere bedoelde locatie eerst door inwoners aanwijzen. [Stad Leuven over Wilsele-Dorp](https://www.leuven.be/wilsele-dorp) · [Bellefroid](https://www.leuven.be/bellefroid) · [Sint-Martinus](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/200230) · [Pastorie](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/307122) · [Open Gym](https://www.leuven.be/open-gym) · [Keizersberg](https://inventaris.onroerenderfgoed.be/aanduidingsobjecten/704)
+
+Na goedkeuring volgen de éénkleurige versie van het logo, een doorlopende set paginakoppen en artikelkaders en een Nederlandstalig affichemodel in Google Slides voor A4 en A3. De A4-proefpagina’s zijn nu al afdrukbaar. De [eerdere samengestelde schets](beeldproeven/07-samengestelde-startpagina.png) en de [kleurproef uit de eerste ronde](beeldproeven/08-vaart-bellefroid-kleurproef.png) documenteren de vervangen richting.
+
+## Fotografische referenties voor Sint-Martinus en Bellefroid
+
+Voor de locatiegetrouwe vervolgronde zijn de aanzichten hieronder op 28 november 2026 op de plaats, het onderwerp en hergebruik voor een getekende bewerking gecontroleerd.
+
+| Plaats en aanzicht | Maker en bron | Hergebruik |
+| --- | --- | --- |
+| Sint-Martinuskerk, schuin vanaf de straat en recht vanaf het toegangspad | Hans Thomas, Agentschap Onroerend Erfgoed, 14 januari 2010. [Zij- en voorgevel, beeld 124801](https://beeldbank.onroerenderfgoed.be/images/124801) · [Vooraanzicht, beeld 124800](https://beeldbank.onroerenderfgoed.be/images/124800) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl). Vermeld de maker, het agentschap, het bronbeeld, de licentie en de bewerking. |
+| Sint-Martinuskerk vanaf het toegangspad in de lente | Joeri Mertens, Agentschap Onroerend Erfgoed, 12 mei 2021. [Beeld 410754](https://beeldbank.onroerenderfgoed.be/images/410754) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl), met dezelfde naamsvermelding en vermelding van de bewerking. |
+| Vijvers van Bellefroid vanaf de oostelijke oever, blik naar het westen | AndrDery, 4 januari 2026. De opname vermeldt 50,908128° N, 4,704292° E en 279° kijkrichting. [Vijvers van Bellefroid](https://commons.wikimedia.org/wiki/File:Vijvers_van_Bellefroid.jpg) | De fotograaf stelde het eigen werk onder [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.nl) ter beschikking. Bewaar de bron bij de illustratie zodat een volgende tekenaar hetzelfde oeverprofiel kan terugvinden. |
+| Bovenaanzicht van beide vijvers, Vaart en E314 | Digitaal Vlaanderen, *Orthofotomozaïek, middenschalig, winteropnamen, kleur, 2024, Vlaanderen*. [Publicatie en licentie](https://www.vlaanderen.be/digitaal-vlaanderen/release-orthofotomozaiek-middenschalig-2024) | Vlaamse Open Data-licentie v1.2, gratis hergebruik met bronvermelding. Vermeld op een kaart ‘Bron: Digitaal Vlaanderen’ en link waar mogelijk naar dataset en versie. [Richtlijn bronvermelding](https://www.vlaanderen.be/digitaal-vlaanderen/onze-diensten-en-platformen/downloadtoepassing/open-data) |
+
+Het kerkgebouw aan de Pastoor Legrandstraat heeft rood baksteenmetselwerk, lichte natuurstenen omlijstingen en een korte klokvormige torenbekroning. Vanaf de straat zijn de gebogen schouders van de voorgevel en de lange flank achter de kerkhofmuur herkenbaar. Bij Bellefroid geeft de oeverfoto de lage horizon, de bomen op de overkant en het open water weer. De orthofoto toont twee langgerekte vijvers met een smalle afscheiding, het kanaal langs de oostzijde en de E314 schuin voorbij de zuidzijde. Bij iedere afgewerkte collage horen de bronnen van de werkelijk gebruikte foto’s, inclusief de vermelding van uitsnede, kleurwijziging of getekende bewerking. [Erfgoedbeschrijving Sint-Martinus](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/200230) · [Stad Leuven over de vijvers](https://www.leuven.be/bellefroid)
+
+## Publicatie van de fotogebaseerde collage
+
+De fotocompositie en de getekende bewerking combineren vier afzonderlijke aanzichten. Hans Thomas fotografeerde de kerk voor het Agentschap Onroerend Erfgoed. Mizuna maakte het 360°-beeld van de Vaart onder de E314. Liedewij Elsen fotografeerde de Marie-Thumassite voor het Agentschap Onroerend Erfgoed. AndrDery fotografeerde de oever van Bellefroid. De montage en haar getekende afgeleide vallen onder CC BY-SA 4.0. Afzonderlijke foto’s behouden hun eigen licentie. Bij overname in een affiche of drukwerk horen de vier makers en de licentie in de drukversie of in een goed vindbaar colofon. [Fotovergelijking en individuele bronlinks](https://3012wd.github.io/websiteproef/beeldbronnen/) · [Licentie](https://creativecommons.org/licenses/by-sa/4.0/deed.nl)

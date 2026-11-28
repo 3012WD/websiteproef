@@ -3,7 +3,7 @@ import Site from '../../../layouts/Site.astro';
 import { inhoud, paginas, vind } from '../../../lib/inhoud';
 import { pad, paginapad, datumtekst, rubrieken } from '../../../lib/paden';
 export function getStaticPaths() {
-  return paginas.map((pagina) => ({ params: { rubriek: rubrieken[pagina.soort], slug: pagina.id }, props: { pagina } }));
+  return paginas.filter(pagina => !pagina.oefening && pagina.soort !== 'activiteit').map((pagina) => ({ params: { rubriek: rubrieken[pagina.soort], slug: pagina.id }, props: { pagina } }));
 }
 const { pagina } = Astro.props;
 const isActiviteit = pagina.soort === 'activiteit';
@@ -35,6 +35,6 @@ const indeling = isDossier ? pagina.indeling : 'breed';
       })}
       {beeld && indeling === 'tekst' && <img width="1200" height="400" src={pad(beeld.bestand)} alt={beeld.alt} />}
     </div>
-    {isWerkgroep ? <section><h2>Activiteiten en dossiers</h2><ul>{[...inhoud.activiteiten, ...inhoud.dossiers].filter((item) => item.werkgroep === pagina.id).map((item) => <li><a href={paginapad(item)}>{item.titel}</a></li>)}</ul></section> : <p><a href={paginapad(werkgroep)}>{werkgroep.titel}</a></p>}
+    {isWerkgroep ? <section><h2>Activiteiten en dossiers</h2><ul>{[...inhoud.activiteiten, ...inhoud.dossiers].filter((item) => !item.oefening && item.werkgroep === pagina.id).map((item) => <li><a href={paginapad(item)}>{item.titel}</a></li>)}</ul></section> : <p><a href={paginapad(werkgroep)}>{werkgroep.titel}</a></p>}
   </article>
 </Site>

@@ -1,19 +1,21 @@
 ---
 import Site from '../../layouts/Site.astro';
-import Kaart from '../../components/Kaart.astro';
+import { dorpspaginas, dorpspad } from '../../lib/dorp';
 import { inhoud } from '../../lib/inhoud';
+import { paginapad } from '../../lib/paden';
 export function getStaticPaths() {
-  return [
-    { params: { rubriek: 'activiteiten' }, props: { titel: 'Agenda', paginas: inhoud.activiteiten } },
-    { params: { rubriek: 'dossiers' }, props: { titel: 'Dorpsdossiers', paginas: inhoud.dossiers } },
-    { params: { rubriek: 'werkgroepen' }, props: { titel: 'Werkgroepen', paginas: inhoud.werkgroepen } },
-  ];
+  return [{ params: { rubriek: 'werkgroepen' } }, { params: { rubriek: 'dossiers' } }];
 }
-const { titel, paginas } = Astro.props;
+const werkgroepen = Astro.params.rubriek === 'werkgroepen';
+const titel = werkgroepen ? 'Werkgroepen' : 'Dorpsdossiers';
+const subpaginas = dorpspaginas.filter(pagina => werkgroepen
+  ? /^\/werkgroepen\/wd-(?:algemeen|milieu|ruimte|sociaal)\/?$/.test(pagina.oudpad)
+  : /^\/werkgroepen\/wd-(?:milieu|ruimte)\/[^/]+\/?$/.test(pagina.oudpad));
+const nieuwe = (werkgroepen ? inhoud.werkgroepen : inhoud.dossiers).filter(pagina => !pagina.oefening);
 ---
-<Site titel={titel + ' · 3012WD'}>
-  <section class="breedte blok">
-    <h1>{titel}</h1>
-    <div class="kaarten">{paginas.map((pagina) => <Kaart pagina={pagina} />)}</div>
-  </section>
-</Site>
+<Site titel={titel + ' · 3012WD'}><article class="breedte blok leespagina">
+  <h1>{titel}</h1><ul class="dorpslijst">
+    {subpaginas.map(p => <li><a href={dorpspad(p.oudpad)}>{p.titel}</a></li>)}
+    {nieuwe.map(p => <li><a href={paginapad(p)}>{p.titel}</a></li>)}
+  </ul>
+</article></Site>

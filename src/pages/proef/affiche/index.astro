@@ -1,18 +1,4 @@
 ---
-import '../../../css/site.css';
-import Affiche from '../../../components/Affiche.astro';
-import { vind } from '../../../lib/inhoud';
-import { pad } from '../../../lib/paden';
+import {pad} from '../../../lib/paden';
+return Astro.redirect(pad('proef/affiche/vlak/'));
 ---
-<!doctype html>
-<html lang="nl-BE">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><title>A4-afficheproef · 3012WD</title></head>
-  <body class="afdrukpagina">
-    <nav class="afdrukmenu" aria-label="Afficheproef"><a href={pad('proef/')}>Terug naar de proef</a> <button id="afdrukken" class="knop">Druk af op A4</button></nav>
-    <main class="blad">
-      <Affiche activiteit={vind('activiteit', 'wandeling-langs-de-vaart')} bijschrift="Samen op pad langs het water" afdruk />
-      <p class="affichevoet">Wilsele-Dorp &amp; Kareelveld · Fictieve activiteit</p>
-    </main>
-    <script>document.querySelector('#afdrukken')?.addEventListener('click', () => window.print());</script>
-  </body>
-</html>

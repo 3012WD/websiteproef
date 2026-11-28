@@ -1,0 +1,27 @@
+---
+import Site from '../../layouts/Site.astro';
+import { redactieAgenda } from '../../lib/agenda-inhoud';
+import { inhoud } from '../../lib/inhoud';
+import { pad, datumtekst } from '../../lib/paden';
+export function getStaticPaths() {
+  return redactieAgenda.map(item => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const pagina = inhoud.activiteiten.find(p => p.id === item.id)!;
+---
+<Site titel={item.titel + ' · 3012WD'}>
+  <article class="breedte blok leespagina">
+    <a href={pad('agenda/')}>Agenda</a><h1>{item.titel}</h1>
+    <p><time datetime={item.datum}>{datumtekst(item.datum)}</time> · {item.aanvang}{item.einde && ' – ' + item.einde} · {item.locatie}</p>
+    {item.status !== 'gepland' && <p><strong>{item.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</strong></p>}
+    <p>{item.intro}</p>
+    {pagina.beeld && <img src={pad(pagina.beeld.bestand)} alt={pagina.beeld.alt} />}
+    {pagina.blokken.map(blok => {
+      if (blok.type === 'tekst') return <section>{blok.titel && <h2>{blok.titel}</h2>}<p>{blok.tekst}</p></section>;
+      if (blok.type === 'beeld') return <figure><img src={pad(blok.beeld.bestand)} alt={blok.beeld.alt} /><figcaption>{blok.bijschrift}</figcaption></figure>;
+      if (blok.type === 'citaat') return <blockquote>{blok.tekst} {blok.naam && <cite>{blok.naam}</cite>}</blockquote>;
+      return <aside>{blok.tekst} <a href={pad('werkgroepen/' + blok.werkgroep + '/')}>Naar de werkgroep</a></aside>;
+    })}
+    <a class="knop" href={pad('agenda/' + item.id + '.ics')} download>In mijn agenda bewaren</a>
+  </article>
+</Site>

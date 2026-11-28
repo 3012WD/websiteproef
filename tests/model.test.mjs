@@ -22,3 +22,9 @@ test('De startpagina bewaart de opgegeven blokvolgorde en ondersteunt een affich
   const blokken = [affiche, { type: 'beeldheader' }, { type: 'agenda' }];
   assert.deepEqual(schema.start.parse({ blokken }).blokken, blokken);
 });
+
+test('Bestaande dorpspagina’s passen bij uitgelichte kaarten en bij artikelrijen', () => {
+  const kaart = { soort:'dorpspagina', pagina:'werkgroepen-wd-milieu-voedselbos', uitsnede:'breed' };
+  const blokken = [{type:'uitgelicht',kaarten:[kaart]}, {type:'artikels',titel:'Uit het dorp',rijen:[{indeling:'gelijk',kaarten:[kaart]}]}];
+  assert.deepEqual(schema.start.parse({blokken}).blokken,blokken);
+});

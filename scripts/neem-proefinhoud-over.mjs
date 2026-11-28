@@ -4,7 +4,7 @@ import { copyFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
 const bron = resolve(process.argv[2] || '.cms-inhoud');
 if (bron === process.cwd()) throw new Error('Geef een afzonderlijke map met proefinhoud op.');
 
-const inhoudsmappen = ['start', 'activiteiten', 'dossiers', 'werkgroepen'];
+const inhoudsmappen = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'nieuwsbrieven'];
 const jsonnaam = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const medianaam = /^[a-zA-Z0-9_-]+\.(?:webp|avif|png|jpe?g)$/;
 
@@ -19,11 +19,17 @@ async function leesMap(map, patroon, maxBytes) {
 
 const bronnen = await Promise.all(inhoudsmappen.map(async (map) => {
   const pad = 'redactie/' + map;
-  return [pad, await leesMap(pad, jsonnaam, 200_000)];
+  try {
+    return [pad, await leesMap(pad, jsonnaam, map === 'dorp' ? 1_000_000 : 200_000)];
+  } catch (fout) {
+    if (['dorp', 'nieuwsbrieven'].includes(map) && fout.code === 'ENOENT') return [pad, null];
+    throw fout;
+  }
 }));
 const media = await leesMap('public/media', medianaam, 8_000_000);
 
 for (const [map, bestanden] of bronnen) {
+  if (!bestanden) continue;
   await rm(map, { recursive: true, force: true });
   await mkdir(map, { recursive: true });
   for (const naam of bestanden) await copyFile(join(bron, map, naam), join(map, naam));

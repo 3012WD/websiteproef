@@ -4,14 +4,18 @@ const bestanden = import.meta.glob('../../redactie/*/*.json', { eager: true, imp
 const [startpad, start] = Object.entries(bestanden).find(([pad]) => pad.endsWith('/start/hoofdpagina.json')) ??
   ['', null];
 
+// Eerste proefbestanden in de afzonderlijke inhoudsrepository hadden nog geen oefenmarkering.
+const oorspronkelijkeOefeningen = new Set(['stoepgesprek', 'wandeling-langs-de-vaart', 'oevers-van-bellefroid',
+  'ruimte-voor-ontmoeting', 'wd-milieu', 'wd-ruimte', 'wd-sociaal', 'wd-algemeen']);
+
 function lees(soort: 'activiteit' | 'dossier' | 'werkgroep', map: string) {
   return Object.entries(bestanden)
     .filter(([pad]) => pad.includes('/' + map + '/'))
-    .map(([pad, data]) => ({
-      ...schema[soort].parse(data),
-      id: pad.split('/').at(-1)!.replace(/\.json$/, ''),
-      soort,
-    }));
+    .map(([pad, data]) => {
+      const id = pad.split('/').at(-1)!.replace(/\.json$/, '');
+      const record = schema[soort].parse(data);
+      return { ...record, id, soort, oefening: record.oefening ?? oorspronkelijkeOefeningen.has(id) };
+    });
 }
 
 const activiteiten = lees('activiteit', 'activiteiten').sort((a, b) => a.datum.localeCompare(b.datum));
