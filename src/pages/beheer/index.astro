@@ -1,0 +1,68 @@
+---
+import { pad } from '../../lib/paden';
+const repo = process.env.CMS_INHOUD_REPO || '';
+const worker = process.env.CMS_ADDITIONS_URL || '';
+if (Boolean(repo) !== Boolean(worker)) throw new Error('Vul beide CMS-instellingen samen in.');
+if (repo && (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || new URL(worker).protocol !== 'https:')) {
+  throw new Error('Ongeldige repository of HTTPS-URL voor het CMS.');
+}
+const lokaal = import.meta.env.DEV;
+---
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Websitebeheer · 3012WD</title>
+    {!repo && <link rel="cms-seed-url" href={pad('beheer/voorbeeld/manifest.json')} />}
+  </head>
+  <body>
+    <div id="nc-root" data-site={pad()} data-repo={repo} data-worker={worker} data-lokaal={String(lokaal)}></div>
+    <p id="cms-fout" hidden>Het websitebeheer kon niet worden geladen. Herlaad de pagina of meld dit bij een beheerder.</p>
+    <script>
+      import CMS from '@sveltia/cms';
+      import htm from 'htm';
+      import { cmsConfiguratie } from '../../lib/cms.mjs';
+      import '../..//css/cms-preview.css';
+      import voorbeeldstijl from '../../css/cms-preview.css?inline';
+
+      const html = htm.bind(CMS.React.createElement);
+      const root = document.getElementById('nc-root')!;
+      const { repo, worker, site = '/', lokaal } = root.dataset;
+      const backend = repo
+        ? { name: 'github', repo, branch: 'main', auth_type: 'additions', base_url: worker }
+        : lokaal === 'true' && !new URLSearchParams(location.search).has('zandbak') ? { name: 'github', repo: 'lokaal/3012wd', branch: 'main' } : { name: 'test-repo' };
+      const labels: Record<string, string> = {
+        beeldheader: 'Beeldheader', agenda: 'Agenda en dorpsdossiers', uitgelicht: 'Uit het dorp', affiche: 'Affiche',
+        artikels: 'Uitgelichte artikels', werkgroepen: 'Werkgroepen', nieuwsbrief: 'Nieuwsbrief',
+      };
+
+      CMS.registerPreviewStyle(voorbeeldstijl, { raw: true });
+      CMS.registerPreviewTemplate('hoofdpagina', ({ entry }) => {
+        const data = entry.getIn(['data'])?.toJS();
+        return html`<div class="wd-preview"><h1>Startpagina</h1>${(data?.blokken ?? []).map((blok) => html`
+          <section class="wd-blok"><strong>${labels[blok.type] ?? blok.type}</strong>
+          ${blok.type === 'beeldheader' ? html`<img alt="" src=${site + 'media/vaart-bellefroid.webp'} />` : ''}
+          ${blok.type === 'affiche' ? html`<p>${blok.bijschrift} · ${blok.activiteit}</p>` : ''}
+          ${blok.type === 'artikels' ? (blok.rijen ?? []).map((rij) => html`<p>${rij.kaarten?.length ?? 0} kaart(en) · ${rij.indeling}</p>`) : ''}</section>`)}</div>`;
+      });
+      for (const naam of ['activiteiten', 'dossiers', 'werkgroepen']) {
+        CMS.registerPreviewTemplate(naam, ({ entry, getAsset, widgetFor }) => {
+          const data = entry.getIn(['data'])?.toJS();
+          const bestand = data?.beeld?.bestand;
+          return html`<article class="wd-preview"><div class=${data?.indeling === 'naast' ? 'wd-naast' : ''}>
+            <div><h1>${data?.titel}</h1><p>${data?.intro}</p></div>
+            ${bestand && data?.indeling !== 'tekst' ? html`<img src=${getAsset(bestand)?.url ?? bestand} alt=${data.beeld.alt ?? ''} />` : ''}</div>
+            ${widgetFor('blokken')}</article>`;
+        });
+      }
+      try {
+        await CMS.init({ config: cmsConfiguratie({ backend, site: new URL(site, location.origin).href }) });
+      } catch (error) {
+        document.getElementById('cms-fout')!.hidden = false;
+        console.error(error);
+      }
+    </script>
+  </body>
+</html>

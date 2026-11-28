@@ -1,0 +1,12 @@
+{
+  "titel": "WD Sociaal",
+  "thema": "Ontmoeting",
+  "intro": "Brengt buren samen voor activiteiten, wandelingen en informele ontmoetingen.",
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Meedoen",
+      "tekst": "Bekijk de activiteiten en dossiers van deze werkgroep."
+    }
+  ]
+}

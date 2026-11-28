@@ -1,0 +1,65 @@
+---
+import Site from '../layouts/Site.astro';
+import Dorpsbeeld from './Dorpsbeeld.astro';
+import Kaart from './Kaart.astro';
+import Affiche from './Affiche.astro';
+import { inhoud, startpagina, vind, vandaagInBrussel } from '../lib/inhoud';
+import { isZichtbaar } from '../lib/model.mjs';
+import { pad, paginapad, datumtekst } from '../lib/paden';
+
+const { compact = false } = Astro.props;
+const vandaag = vandaagInBrussel();
+const blokken = startpagina.blokken.filter((blok) => isZichtbaar(blok, vandaag));
+const kop = blokken[0]?.type === 'beeldheader';
+const activiteiten = inhoud.activiteiten.filter((pagina) => pagina.datum >= vandaag).slice(0, 3);
+---
+<Site>
+  <Fragment slot="kop">{kop && <Dorpsbeeld eerste compact={compact} />}</Fragment>
+  {!kop && <h1 class="verborgen">3012WD · Wilsele-Dorp &amp; Kareelveld</h1>}
+  {blokken.slice(kop ? 1 : 0).map((blok) => {
+    switch (blok.type) {
+      case 'beeldheader':
+        return <Dorpsbeeld compact={compact} />;
+      case 'agenda':
+        return (
+          <div class="breedte blok agendaraster">
+            <section>
+              <h2>Agenda</h2>
+              {activiteiten.length ? <ul class="teaserlijst">
+                {activiteiten.map((pagina) => (
+                  <li><span class="lijsticoon" aria-hidden="true">◷</span><div>
+                    <p class="metatekst">{datumtekst(pagina.datum)} · {pagina.aanvang}{pagina.status === 'gepland' ? '' : ' · ' + pagina.status}</p>
+                    <a href={paginapad(pagina)}>{pagina.titel}</a>
+                  </div></li>
+                ))}
+              </ul> : <p>Er staan momenteel geen activiteiten gepland.</p>}
+              <a class="meer" href={pad('activiteiten/')}>Bekijk de agenda <span aria-hidden="true">↗</span></a>
+            </section>
+            <section>
+              <h2>Dorpsdossiers</h2>
+              <ul class="teaserlijst">
+                {inhoud.dossiers.slice(0, 3).map((pagina) => (
+                  <li><span class="lijsticoon" aria-hidden="true">◇</span><div><p class="metatekst">{pagina.status}</p><a href={paginapad(pagina)}>{pagina.titel}</a></div></li>
+                ))}
+              </ul>
+              <a class="meer" href={pad('dossiers/')}>Bekijk de dossiers <span aria-hidden="true">↗</span></a>
+            </section>
+          </div>
+        );
+      case 'uitgelicht':
+        return <section class="breedte blok"><h2>Uit het dorp</h2><div class="kaarten">{blok.kaarten.map((kaart) => <Kaart pagina={vind(kaart.soort, kaart.pagina)} uitsnede={kaart.uitsnede} />)}</div></section>;
+      case 'affiche':
+        return <div class="breedte blok"><Affiche activiteit={vind('activiteit', blok.activiteit)} bijschrift={blok.bijschrift} /></div>;
+      case 'artikels':
+        return <section class="breedte blok"><h2>{blok.titel}</h2>{blok.rijen.map((rij) => (
+          <div class:list={['artikelrij', rij.indeling]} style={'--kaarten:' + rij.kaarten.length}>
+            {rij.kaarten.map((kaart) => <Kaart pagina={vind(kaart.soort, kaart.pagina)} uitsnede={kaart.uitsnede} variant={rij.indeling === 'beeld-naast' && rij.kaarten.length === 1 ? 'naast' : ''} />)}
+          </div>
+        ))}</section>;
+      case 'werkgroepen':
+        return <section class="breedte blok groepenbalk"><h2>Werkgroepen</h2>{inhoud.werkgroepen.map((pagina) => <a href={paginapad(pagina)}>{pagina.titel}</a>)}</section>;
+      case 'nieuwsbrief':
+        return <section class="breedte blok nieuwsbalk"><div><h2>Nieuwsbrief</h2><p>Ontvang nieuws uit Wilsele-Dorp en Kareelveld.</p></div><a class="knop" href={pad('nieuwsbrief/')}>Naar de nieuwsbrief</a></section>;
+    }
+  })}
+</Site>

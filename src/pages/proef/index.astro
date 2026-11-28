@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import { pad } from '../../lib/paden';
+---
+<Site titel="Beeld- en websiteproef · 3012WD">
+  <section class="breedte blok leespagina">
+    <p class="metatekst">Website- en beeldproef</p>
+    <h1>Vergelijk de startpagina</h1>
+    <p>De inhoud is in beide versies dezelfde. Vergelijk hoeveel ruimte het dorpsbeeld krijgt en hoe snel je bij Agenda en Dorpsdossiers komt.</p>
+    <p class="knoprij"><a class="knop" href={pad()}>Ruime header · schets 6</a><a class="knop" href={pad('proef/compact/')}>Compacte header · schets 2</a></p>
+    <h2>Beeldproef op papier</h2>
+    <p>De Vaart en Bellefroid krijgen in de volgende ronde een collage op basis van plaatsreferenties.</p>
+    <p><a href={pad('proef/affiche/')}>Open de afdrukbare A4-affiche</a></p>
+  </section>
+</Site>

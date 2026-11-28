@@ -1,0 +1,25 @@
+{
+  "titel": "Wandeling langs de Vaart",
+  "intro": "Een rustige wandeling om elkaar en de groene oevers van Wilsele-Dorp beter te leren kennen.",
+  "datum": "2027-05-16",
+  "aanvang": "14:00",
+  "locatie": "Verzamelen aan het jaagpad",
+  "status": "gepland",
+  "werkgroep": "wd-sociaal",
+  "beeld": {
+    "bestand": "/media/vaart-bellefroid.webp",
+    "alt": "Kleurstudie van de Vaart, rietoevers, het viaduct en Sint-Martinus"
+  },
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Wandel mee",
+      "tekst": "We volgen het water en houden onderweg halt bij enkele plekken die dorpsbewoners dierbaar zijn. Trek stevige schoenen aan."
+    },
+    {
+      "type": "oproep",
+      "tekst": "Heb je een verhaal over de Vaart? Deel het met de werkgroep.",
+      "werkgroep": "wd-sociaal"
+    }
+  ]
+}

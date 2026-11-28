@@ -1,0 +1,12 @@
+{
+  "titel": "WD Algemeen",
+  "thema": "Vereniging",
+  "intro": "Verbindt de werkgroepen en ondersteunt hun publiekswerking.",
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Meedoen",
+      "tekst": "Bekijk de activiteiten en dossiers van deze werkgroep."
+    }
+  ]
+}

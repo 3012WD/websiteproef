@@ -1,0 +1,16 @@
+---
+import { pad } from '../lib/paden';
+const { compact = false, titel = 'Wilsele-Dorp', eerste = false } = Astro.props;
+const Kop = eerste ? 'h1' : 'h2';
+---
+<section class:list={['dorpsbeeld', { 'dorpsbeeld-compact': compact }]} aria-label="Welkom bij 3012WD">
+  <picture>
+    <source media="(max-width: 640px)" srcset={pad('media/vaart-bellefroid-mobiel.webp')} />
+    <img src={pad('media/vaart-bellefroid.webp')} alt="" width="1800" height="600" fetchpriority={eerste ? 'high' : 'auto'} />
+  </picture>
+  <div class="breedte beeldtekst">
+    <p>3012WD · Onafhankelijk bewonersplatform</p>
+    <Kop>{titel}<br /><span>&amp; Kareelveld</span></Kop>
+    <a class="knop" href={pad('werkgroepen/')}>Ontdek de werkgroepen</a>
+  </div>
+</section>

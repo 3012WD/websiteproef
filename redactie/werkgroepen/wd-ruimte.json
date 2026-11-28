@@ -1,0 +1,12 @@
+{
+  "titel": "WD Ruimte",
+  "thema": "Het dorp van morgen",
+  "intro": "Volgt lokale projecten over straten, pleinen en wonen.",
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Meedoen",
+      "tekst": "Bekijk de activiteiten en dossiers van deze werkgroep."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "blokken": [
+    {
+      "type": "beeldheader"
+    },
+    {
+      "type": "agenda"
+    },
+    {
+      "type": "uitgelicht",
+      "kaarten": [
+        {
+          "soort": "dossier",
+          "pagina": "oevers-van-bellefroid",
+          "uitsnede": "breed"
+        },
+        {
+          "soort": "werkgroep",
+          "pagina": "wd-sociaal",
+          "uitsnede": "breed"
+        }
+      ]
+    },
+    {
+      "type": "affiche",
+      "activiteit": "wandeling-langs-de-vaart",
+      "bijschrift": "Samen op pad langs het water"
+    },
+    {
+      "type": "artikels",
+      "titel": "Uitgelichte artikels",
+      "rijen": [
+        {
+          "indeling": "beeld-naast",
+          "kaarten": [
+            {
+              "soort": "dossier",
+              "pagina": "oevers-van-bellefroid",
+              "uitsnede": "breed"
+            }
+          ]
+        },
+        {
+          "indeling": "kaart-breed",
+          "kaarten": [
+            {
+              "soort": "activiteit",
+              "pagina": "wandeling-langs-de-vaart",
+              "uitsnede": "breed"
+            },
+            {
+              "soort": "werkgroep",
+              "pagina": "wd-sociaal",
+              "uitsnede": "compact"
+            },
+            {
+              "soort": "werkgroep",
+              "pagina": "wd-ruimte",
+              "uitsnede": "compact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "werkgroepen"
+    },
+    {
+      "type": "nieuwsbrief"
+    }
+  ]
+}

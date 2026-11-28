@@ -1,0 +1,12 @@
+{
+  "titel": "WD Milieu",
+  "thema": "Natuur en leefomgeving",
+  "intro": "Volgt de groene plekken, waterlopen en leefomgeving van het dorp.",
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Meedoen",
+      "tekst": "Bekijk de activiteiten en dossiers van deze werkgroep."
+    }
+  ]
+}

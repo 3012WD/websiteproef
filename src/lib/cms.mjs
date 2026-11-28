@@ -1,0 +1,80 @@
+const veld = (name, label, widget = 'string', extra = {}) => ({ name, label, widget, ...extra });
+const keuze = (name, label, opties, standaard) => veld(name, label, 'select', {
+  options: opties.map(([value, label]) => ({ value, label })),
+  default: standaard,
+});
+const datum = (name, label, required = true) => veld(name, label, 'datetime', {
+  format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, required,
+});
+const relatie = (name, label, collection) => veld(name, label, 'relation', {
+  collection, search_fields: ['titel'], value_field: '{{slug}}', display_fields: ['titel'],
+});
+const beeld = (name = 'beeld', required = false) => veld(name, 'Afbeelding', 'object', {
+  required,
+  fields: [veld('bestand', 'Bestand', 'image'), veld('alt', 'Alternatieve tekst')],
+});
+const groep = relatie('werkgroep', 'Werkgroep', 'werkgroepen');
+const sectie = (name, label, fields) => veld(name, label, 'object', { fields });
+const verhaal = veld('blokken', 'Inhoudsblokken', 'list', {
+  required: false, type_key: 'type',
+  types: [
+    sectie('tekst', 'Tekst', [veld('titel', 'Tussenkop', 'string', { required: false }), veld('tekst', 'Tekst', 'text')]),
+    sectie('beeld', 'Afbeelding', [beeld('beeld', true), veld('bijschrift', 'Bijschrift', 'string', { required: false })]),
+    sectie('citaat', 'Citaat', [veld('tekst', 'Citaat', 'text'), veld('naam', 'Bron', 'string', { required: false })]),
+    sectie('oproep', 'Oproep', [veld('tekst', 'Uitnodiging', 'text'), groep]),
+  ],
+});
+const paginavelden = [veld('titel', 'Titel'), veld('intro', 'Inleiding', 'text'), beeld()];
+const uitsnede = keuze('uitsnede', 'Foto-uitsnede', [['breed', 'Breed'], ['compact', 'Compact']], 'breed');
+const kaarten = (min) => veld('kaarten', 'Kaarten', 'list', {
+  type_key: 'soort', min, max: 3, required: min > 0, types: [
+    sectie('activiteit', 'Activiteit', [relatie('pagina', 'Activiteit', 'activiteiten'), uitsnede]),
+    sectie('dossier', 'Dossier', [relatie('pagina', 'Dossier', 'dossiers'), uitsnede]),
+    sectie('werkgroep', 'Werkgroep', [relatie('pagina', 'Werkgroep', 'werkgroepen'), uitsnede]),
+  ],
+});
+const rijen = veld('rijen', 'Rijen met artikels', 'list', { min: 1, fields: [
+  keuze('indeling', 'Indeling', [['gelijk', 'Gelijke breedte'], ['beeld-naast', 'Eén kaart met foto naast tekst'], ['kaart-breed', 'Eerste kaart breder']], 'gelijk'),
+  kaarten(1),
+] });
+const startpagina = veld('blokken', 'Volgorde van de startpagina', 'list', {
+  hint: 'Voeg blokken toe of versleep ze. Zet de affiche op de eerste plaats om ze bovenaan te tonen.',
+  min: 1, type_key: 'type',
+  types: [
+    sectie('beeldheader', 'Beeldheader', []),
+    sectie('agenda', 'Agenda en dorpsdossiers', []),
+    sectie('uitgelicht', 'Uit het dorp', [kaarten(0)]),
+    sectie('affiche', 'Affiche', [relatie('activiteit', 'Activiteit', 'activiteiten'), veld('bijschrift', 'Bijschrift'), datum('vanaf', 'Zichtbaar vanaf', false), datum('totEnMet', 'Zichtbaar tot en met', false)]),
+    sectie('artikels', 'Uitgelichte artikels', [veld('titel', 'Titel'), rijen]),
+    sectie('werkgroepen', 'Werkgroepen', []),
+    sectie('nieuwsbrief', 'Nieuwsbrief', []),
+  ],
+});
+
+const verzameling = (name, label, fields) => ({
+  name, label, label_singular: label.replace(/en$/, ''), folder: 'redactie/' + name,
+  create: true, extension: 'json', format: 'json', slug: '{{slug}}',
+  identifier_field: 'titel', summary: '{{titel}}', fields,
+});
+
+export function cmsConfiguratie({ backend, site }) {
+  return {
+    load_config_file: false, backend, site_url: site, display_url: site,
+    locale: 'nl', publish_mode: 'simple', media_folder: 'public/media', public_folder: '/media',
+    collections: [
+      { name: 'start', label: 'Startpagina', files: [
+        { name: 'hoofdpagina', label: 'Hoofdpagina', file: 'redactie/start/hoofdpagina.json', format: 'json', fields: [startpagina] },
+      ] },
+      verzameling('activiteiten', 'Activiteiten', [...paginavelden, datum('datum', 'Datum'),
+        veld('aanvang', 'Aanvang (uu:mm)'), veld('locatie', 'Locatie'),
+        keuze('status', 'Status', [['gepland', 'Gepland'], ['verplaatst', 'Verplaatst'], ['afgelast', 'Afgelast']], 'gepland'),
+        groep, verhaal,
+      ]),
+      verzameling('dossiers', 'Dorpsdossiers', [...paginavelden, datum('datum', 'Datum'),
+        veld('status', 'Status'), keuze('indeling', 'Paginavorm', [['tekst', 'Tekst eerst'], ['breed', 'Breed beeld'], ['naast', 'Beeld naast tekst']], 'breed'),
+        groep, verhaal,
+      ]),
+      verzameling('werkgroepen', 'Werkgroepen', [...paginavelden, veld('thema', 'Thema'), verhaal]),
+    ],
+  };
+}

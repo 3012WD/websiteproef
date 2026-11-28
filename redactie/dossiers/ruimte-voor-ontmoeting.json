@@ -1,0 +1,15 @@
+{
+  "titel": "Meer ruimte voor ontmoeting",
+  "intro": "Welke kleine ingrepen maken het dorpsplein prettiger voor jong en oud?",
+  "datum": "2026-11-11",
+  "status": "Voorstellen verzamelen",
+  "indeling": "naast",
+  "werkgroep": "wd-ruimte",
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Denk mee",
+      "tekst": "We vergelijken ideeën voor zitplaatsen, schaduw en een veilige toegang."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+import { z } from 'zod';
+
+const tekst = z.string().trim().min(1);
+const datum = z.iso.date();
+const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const afbeelding = z.object({ bestand: z.string().regex(/^\/media\/[a-zA-Z0-9_/-]+\.(?:avif|webp|png|jpe?g)$/), alt: tekst });
+const basis = z.object({ titel: tekst, intro: tekst, beeld: afbeelding.optional() });
+const verhaalblok = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('tekst'), titel: tekst.optional(), tekst }),
+  z.object({ type: z.literal('beeld'), beeld: afbeelding, bijschrift: tekst.optional() }),
+  z.object({ type: z.literal('citaat'), tekst, naam: tekst.optional() }),
+  z.object({ type: z.literal('oproep'), tekst, werkgroep: id }),
+]);
+const blokken = z.array(verhaalblok).default([]);
+const activiteit = basis.extend({
+  datum,
+  aanvang: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),
+  locatie: tekst,
+  status: z.enum(['gepland', 'verplaatst', 'afgelast']),
+  werkgroep: id,
+  blokken,
+});
+const dossier = basis.extend({
+  datum,
+  status: tekst,
+  indeling: z.enum(['tekst', 'breed', 'naast']),
+  werkgroep: id,
+  blokken,
+});
+const werkgroep = basis.extend({ thema: tekst, blokken });
+const verwijzing = z.object({ soort: z.enum(['activiteit', 'dossier', 'werkgroep']), pagina: id });
+const kaart = verwijzing.extend({ uitsnede: z.enum(['breed', 'compact']).default('breed') });
+const rij = z.object({
+  indeling: z.enum(['gelijk', 'beeld-naast', 'kaart-breed']),
+  kaarten: z.array(kaart).min(1).max(3),
+});
+const affiche = z.object({
+  type: z.literal('affiche'),
+  activiteit: id,
+  bijschrift: tekst,
+  vanaf: datum.optional(),
+  totEnMet: datum.optional(),
+}).refine(({ vanaf, totEnMet }) => !vanaf || !totEnMet || vanaf <= totEnMet, {
+  message: 'De einddatum valt vóór de begindatum.',
+});
+const startblok = z.union([
+  z.object({ type: z.literal('beeldheader') }),
+  z.object({ type: z.literal('agenda') }),
+  z.object({ type: z.literal('uitgelicht'), kaarten: z.array(kaart).max(3) }),
+  affiche,
+  z.object({ type: z.literal('artikels'), titel: tekst, rijen: z.array(rij).min(1) }),
+  z.object({ type: z.literal('werkgroepen') }),
+  z.object({ type: z.literal('nieuwsbrief') }),
+]);
+
+export const schema = {
+  activiteit,
+  dossier,
+  werkgroep,
+  start: z.object({ blokken: z.array(startblok).min(1) }),
+};
+
+const lokaleDatum = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Brussels' });
+
+export function isZichtbaar(blok, vandaag = lokaleDatum.format(new Date())) {
+  return blok.type !== 'affiche' ||
+    ((!blok.vanaf || blok.vanaf <= vandaag) && (!blok.totEnMet || vandaag <= blok.totEnMet));
+}

@@ -1,0 +1,29 @@
+{
+  "titel": "Oevers van Bellefroid",
+  "intro": "Hoe houden we de natuur rond de vijvers rustig én toegankelijk voor buurtbewoners?",
+  "datum": "2026-11-18",
+  "status": "In gesprek",
+  "indeling": "breed",
+  "werkgroep": "wd-milieu",
+  "beeld": {
+    "bestand": "/media/vaart-bellefroid.webp",
+    "alt": "Kleurstudie van de Vaart, rietoevers, het viaduct en Sint-Martinus"
+  },
+  "blokken": [
+    {
+      "type": "tekst",
+      "titel": "Wat willen we weten?",
+      "tekst": "We verzamelen vragen over de toegang, het onderhoud van de paden en de ruimte voor vogels aan het water."
+    },
+    {
+      "type": "citaat",
+      "tekst": "Elke oever heeft haar eigen ritme.",
+      "naam": "Voorbeeldbijdrage"
+    },
+    {
+      "type": "oproep",
+      "tekst": "Vertel WD Milieu wat je onderweg opmerkt.",
+      "werkgroep": "wd-milieu"
+    }
+  ]
+}

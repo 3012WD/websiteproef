@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import Kaart from '../../components/Kaart.astro';
+import { inhoud } from '../../lib/inhoud';
+export function getStaticPaths() {
+  return [
+    { params: { rubriek: 'activiteiten' }, props: { titel: 'Agenda', paginas: inhoud.activiteiten } },
+    { params: { rubriek: 'dossiers' }, props: { titel: 'Dorpsdossiers', paginas: inhoud.dossiers } },
+    { params: { rubriek: 'werkgroepen' }, props: { titel: 'Werkgroepen', paginas: inhoud.werkgroepen } },
+  ];
+}
+const { titel, paginas } = Astro.props;
+---
+<Site titel={titel + ' · 3012WD'}>
+  <section class="breedte blok">
+    <h1>{titel}</h1>
+    <div class="kaarten">{paginas.map((pagina) => <Kaart pagina={pagina} />)}</div>
+  </section>
+</Site>

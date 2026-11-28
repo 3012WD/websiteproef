@@ -1,0 +1,43 @@
+---
+import '../css/site.css';
+import Kaartmerk from '../components/Kaartmerk.astro';
+import { pad } from '../lib/paden';
+const { titel = '3012WD · Wilsele-Dorp' } = Astro.props;
+---
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f8f3e9" />
+    <title>{titel}</title>
+  </head>
+  <body>
+    <a class="skip" href="#inhoud">Ga naar de inhoud</a>
+    <header class="merkbalk">
+      <div class="breedte merk">
+        <a href={pad()} class="merklink"><Kaartmerk klein /><span>3012WD <small>Wilsele-Dorp</small></span></a>
+        <span class="proef">Websiteproef · fictieve inhoud</span>
+      </div>
+    </header>
+    <slot name="kop" />
+    <div class="menubalk">
+      <nav class="breedte menu" aria-label="Hoofdnavigatie">
+        <a href={pad('activiteiten/')}>Agenda</a>
+        <a href={pad('dossiers/')}>Dorpsdossiers</a>
+        <details><summary>Ons dorp</summary><div><a href={pad('werkgroepen/')}>Werkgroepen</a><a href={pad('dossiers/oevers-van-bellefroid/')}>Bellefroid</a></div></details>
+        <a href={pad('nieuwsbrief/')}>Nieuwsbrief</a>
+      </nav>
+    </div>
+    <main id="inhoud" tabindex="-1"><slot /></main>
+    <footer class="voet">
+      <div class="breedte voetraster">
+        <div><a href={pad()} class="merklink"><Kaartmerk /><span>3012WD<br /><small>Wilsele-Dorp &amp; Kareelveld</small></span></a><p>Een onafhankelijk bewonersplatform.</p></div>
+        <div><h2>Ontdek</h2><a href={pad('activiteiten/')}>Agenda</a><a href={pad('dossiers/')}>Dorpsdossiers</a><a href={pad('werkgroepen/')}>Werkgroepen</a></div>
+        <div><h2>De proef</h2><a href={pad('proef/')}>Bekijk de varianten</a><a href={pad('beheer/')}>Websitebeheer</a><a href={pad('nieuwsbrief/')}>Nieuwsbrief</a></div>
+        <img width="204" height="80" src={pad('media/vaart-bellefroid.webp')} loading="lazy" alt="" />
+      </div>
+    </footer>
+  </body>
+</html>
