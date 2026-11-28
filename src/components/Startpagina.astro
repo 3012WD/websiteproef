@@ -27,7 +27,7 @@ const groepen=[['WD Milieu','wd-milieu','blad'],['WD Sociaal','wd-sociaal','groe
   {!blokken.some(b=>b.type==='beeldheader') && <h1 class="verborgen">3012WD</h1>}
   {blokken.map((blok,i)=>{
     switch(blok.type){
-      case 'beeldheader': return <Dorpsbeeld stijl={stijl} video={startpagina.heroVideo} eerste={blokken.findIndex(b=>b.type==='beeldheader')===i}/>;
+      case 'beeldheader': return <Dorpsbeeld stijl={stijl} video={Astro.props.stijl ? undefined : startpagina.heroVideo} eigen={Astro.props.stijl ? undefined : startpagina.eigenDorpsbeeld} mobiel={Astro.props.stijl ? undefined : startpagina.eigenDorpsbeeldMobiel} eerste={blokken.findIndex(b=>b.type==='beeldheader')===i}/>;
       case 'agenda': return <div class="breedte dorpsintro">
         <section class="begroeting"><h2>Welkom bij <em>3012WD</em></h2>
           <div set:html={kortWelkom}/>

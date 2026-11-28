@@ -68,7 +68,9 @@ export function cmsConfiguratie({ backend, site }) {
       { name: 'start', label: 'Startpagina', files: [
         { name: 'hoofdpagina', label: 'Hoofdpagina', file: 'redactie/start/hoofdpagina.json', format: 'json', fields: [
           keuze('heroStijl', 'Tekenstijl openingsbeeld', [['vlak', 'Pen en kleurvlakken'], ['aquarel', 'Pen en aquarel'], ['drukinkt', 'Pen en drukinkt']], 'vlak'),
-          veld('heroVideo', 'Eigen openingsfilm', 'string', { required: false, hint: 'Pad naar een door de beheerder geplaatste /media/film.mp4 of .webm. Laat leeg voor de tekening.' }),
+          { ...beeld('eigenDorpsbeeld'), label: 'Vervangende dorpscollage', hint: 'Voeg een vrijgegeven beeld en de beeldbeschrijving toe. Leeg gebruikt de gekozen tekenstijl.' },
+          { ...beeld('eigenDorpsbeeldMobiel'), label: 'Mobiele uitsnede van de eigen collage', hint: 'Zonder mobiele uitsnede gebruikt de telefoon dezelfde eigen collage.' },
+          veld('heroVideo', 'Eigen openingsfilm', 'file', { required: false, choose_url: false, accept: 'video/mp4,video/webm', hint: 'Een eigen MP4 of WebM van maximaal 24 MB. De collage is ook het stilstaande beeld.' }),
           keuze('logostrook', 'Logo’s van ondernemers', [['verborgen', 'Verborgen'], ['stil', 'Stilstaand'], ['bewegend', 'Bewegend']], 'verborgen'),
           startpagina,
         ] },

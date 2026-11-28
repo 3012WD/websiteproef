@@ -6,7 +6,7 @@ const deel='https://creativecommons.org/licenses/by-sa/4.0/deed.nl';
 const bronnen=[
  {id:'kerk', plaats:'Sint-Martinuskerk', maker:'Hans Thomas · Agentschap Onroerend Erfgoed', datum:'14 januari 2010', beschrijving:'De Pastoor Legrandstraat. De bakstenen toren, de galmgaten en de gebogen stenen gevelschouders zijn te zien boven de kerkhofmuur.', link:'https://beeldbank.onroerenderfgoed.be/images/124801',recht:'CC BY 4.0',licentie:cc},
  {id:'vaart', plaats:'De Vaart onder de E314', maker:'Mizuna · Panoramax', datum:'20 oktober 2026', beschrijving:'Zicht vanop de lage Schuiteniersbrug. Het hoge betonnen wegdek vult de bovenrand. De rechte oevers lopen onder het viaduct door.',link:'https://panoramax.xyz/#pic=b25d81e7-d57b-48a3-89e2-0ad800fcec10',recht:'CC BY-SA 4.0',licentie:deel},
- {id:'industrie',plaats:'De Marie-Thumassite',maker:'Liedewij Elsen · Agentschap Onroerend Erfgoed',datum:'8 november 2019',beschrijving:'De gevelrij en de aanlegkade aan de Kolonel Begaultlaan, gezien van aan de overkant van het water.',link:'https://beeldbank.onroerenderfgoed.be/images/391402',recht:'CC BY 4.0',licentie:cc},
+ {id:'industrie',plaats:'De Marie-Thumassite',maker:'Liedewij Elsen · Beeldbank Onroerend Erfgoed',datum:'8 november 2019',beschrijving:'De gevelrij en de aanlegkade aan de Kolonel Begaultlaan, gezien van aan de overkant van het water.',link:'https://beeldbank.onroerenderfgoed.be/images/391402',recht:'CC BY 4.0',licentie:cc},
  {id:'oever',plaats:'Vijvers van Bellefroid',maker:'AndrDery · Wikimedia Commons',datum:'4 januari 2026',beschrijving:'Een winters zicht naar het westen, met de lage bomenrij aan de overkant en boomwortels op de voorgrond.',link:'https://commons.wikimedia.org/wiki/File:Vijvers_van_Bellefroid.jpg',recht:'CC0 1.0',licentie:'https://creativecommons.org/publicdomain/zero/1.0/deed.nl'}
 ];
 ---
@@ -18,7 +18,7 @@ const bronnen=[
     <img width="2120" height="742" class="fotolaag" src={pad('beeldbronnen/fotocollage.webp')} alt="De vier bronfoto’s met dezelfde montage als de tekening"/>
     <span class="snijlijn" aria-hidden="true"></span>
   </div><figcaption><label for="fotoschuif">Bronfoto’s</label><input id="fotoschuif" aria-label="Aandeel bronfoto’s in de vergelijking" type="range" step="1" min="0" max="100" value="50"/><span>Tekening</span></figcaption></figure>
-  <p><a href={pad('beeldbronnen/fotocollage.webp')}>Open de volledige fotocollage</a> · <a href={pad('illustraties/vlak.webp')}>Open de volledige tekening</a></p>
+  <p><a href={pad('beeldbronnen/fotocollage.webp')}>Open de volledige fotocollage</a> · <a href={pad('illustraties/vlak.webp')}>Open de volledige tekening</a> · <a href={pad('beeldbronnen/fotomontage.svg')} download>Bewerkbare fotomontage (SVG)</a></p>
   <h2>De oorspronkelijke beelden</h2><div class="bronnenraster">{bronnen.map(b=><article>
     <a href={b.link}><img width="640" height="420" src={pad('beeldbronnen/'+b.id+'.webp')} loading="lazy" alt={'Bronfoto van '+b.plaats}/></a>
     <h3>{b.plaats}</h3><p>{b.beschrijving}</p><small>{b.maker} · {b.datum}</small><p><a href={b.link}>Oorspronkelijke foto</a> · <a href={b.licentie}>{b.recht}</a></p>

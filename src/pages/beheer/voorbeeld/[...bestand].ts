@@ -7,7 +7,7 @@ export function getStaticPaths() {
       .filter((naam) => /^[a-z0-9-]+\.json$/.test(naam))
       .map((naam) => 'redactie/' + map + '/' + naam));
   const media = readdirSync('public/media')
-    .filter((naam) => /^[a-zA-Z0-9_-]+\.(webp|avif|png|jpe?g)$/.test(naam))
+    .filter((naam) => /^[a-zA-Z0-9_-]+\.(webp|avif|png|jpe?g|mp4|webm)$/.test(naam))
     .map((naam) => 'public/media/' + naam);
   const paden = [...inhoud, ...media];
   return [
@@ -18,7 +18,7 @@ export function getStaticPaths() {
 
 export function GET({ props }) {
   if (props.manifest) return Response.json({ files: props.manifest });
-  const typen = { '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg' };
+  const typen = { '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
   return new Response(readFileSync(props.bestand), {
     headers: { 'content-type': typen[extname(props.bestand)] },
   });

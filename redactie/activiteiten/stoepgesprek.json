@@ -1,11 +1,13 @@
 {
+  "oefening": true,
   "titel": "Stoepgesprek over het dorpsplein",
   "intro": "Breng een voorstel mee voor een plek waar buren elkaar vaker kunnen ontmoeten.",
+  "beeld": null,
   "datum": "2027-05-22",
   "aanvang": "10:30",
+  "einde": "",
   "locatie": "Bij het dorpsplein",
   "status": "gepland",
   "werkgroep": "wd-ruimte",
-  "blokken": [],
-  "oefening": true
+  "blokken": []
 }

@@ -5,18 +5,31 @@ const datum = z.iso.date();
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const afbeelding = z.object({ bestand: z.string().regex(/^\/media\/[a-zA-Z0-9_/-]+\.(?:avif|webp|png|jpe?g)$/), alt: tekst });
 const tijd = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
-const basis = z.object({ oefening: z.boolean().optional(), titel: tekst, intro: tekst, beeld: afbeelding.optional() });
+
+// Sveltia laat lege optionele velden afhankelijk van de widget weg of geeft null of een lege tekenreeks.
+const leeg = waarde => waarde == null || (typeof waarde === 'string' && waarde.trim() === '');
+const zonderLegeWaarde = waarde => leeg(waarde) ? undefined : waarde;
+const optioneel = veld => z.preprocess(zonderLegeWaarde, veld.optional());
+const optioneelBeeld = z.preprocess(waarde => {
+  if (leeg(waarde)) return undefined;
+  if (typeof waarde === 'object' && !Array.isArray(waarde) &&
+      Object.keys(waarde).every(sleutel => ['bestand', 'alt'].includes(sleutel)) &&
+      leeg(waarde.bestand) && leeg(waarde.alt)) return undefined;
+  return waarde;
+}, afbeelding.optional());
+
+const basis = z.object({ oefening: optioneel(z.boolean()), titel: tekst, intro: tekst, beeld: optioneelBeeld });
 const verhaalblok = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('tekst'), titel: tekst.optional(), tekst }),
-  z.object({ type: z.literal('beeld'), beeld: afbeelding, bijschrift: tekst.optional() }),
-  z.object({ type: z.literal('citaat'), tekst, naam: tekst.optional() }),
+  z.object({ type: z.literal('tekst'), titel: optioneel(tekst), tekst }),
+  z.object({ type: z.literal('beeld'), beeld: afbeelding, bijschrift: optioneel(tekst) }),
+  z.object({ type: z.literal('citaat'), tekst, naam: optioneel(tekst) }),
   z.object({ type: z.literal('oproep'), tekst, werkgroep: id }),
 ]);
-const blokken = z.array(verhaalblok).default([]);
+const blokken = z.preprocess(zonderLegeWaarde, z.array(verhaalblok).default([]));
 const activiteit = basis.extend({
   datum,
   aanvang: tijd,
-  einde: tijd.optional(),
+  einde: optioneel(tijd),
   locatie: tekst,
   status: z.enum(['gepland', 'verplaatst', 'afgelast']),
   werkgroep: id,
@@ -40,15 +53,15 @@ const affiche = z.object({
   type: z.literal('affiche'),
   activiteit: id,
   bijschrift: tekst,
-  vanaf: datum.optional(),
-  totEnMet: datum.optional(),
+  vanaf: optioneel(datum),
+  totEnMet: optioneel(datum),
 }).refine(({ vanaf, totEnMet }) => !vanaf || !totEnMet || vanaf <= totEnMet, {
   message: 'De einddatum valt vóór de begindatum.',
 });
 const startblok = z.union([
   z.object({ type: z.literal('beeldheader') }),
   z.object({ type: z.literal('agenda') }),
-  z.object({ type: z.literal('uitgelicht'), kaarten: z.array(kaart).max(3) }),
+  z.object({ type: z.literal('uitgelicht'), kaarten: z.preprocess(zonderLegeWaarde, z.array(kaart).max(3).default([])) }),
   affiche,
   z.object({ type: z.literal('artikels'), titel: tekst, rijen: z.array(rij).min(1) }),
   z.object({ type: z.literal('werkgroepen') }),
@@ -62,7 +75,9 @@ export const schema = {
   werkgroep,
   start: z.object({
     heroStijl: z.enum(['vlak', 'aquarel', 'drukinkt']).default('vlak'),
-    heroVideo: z.string().regex(/^\/media\/[a-zA-Z0-9_-]+\.(mp4|webm)$/).optional(),
+    heroVideo: optioneel(z.string().regex(/^\/media\/[a-zA-Z0-9_-]+\.(mp4|webm)$/)),
+    eigenDorpsbeeld: optioneelBeeld,
+    eigenDorpsbeeldMobiel: optioneelBeeld,
     logostrook: z.enum(['verborgen', 'stil', 'bewegend']).default('verborgen'),
     blokken: z.array(startblok).min(1),
   }),

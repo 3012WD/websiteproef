@@ -2,17 +2,24 @@
 import { pad } from '../lib/paden';
 import Kaartmerk from './Kaartmerk.astro';
 import Icoon from './Icoon.astro';
-const { stijl='vlak', video='', eerste=true } = Astro.props;
-const bron=pad('illustraties/'+stijl+'.webp');
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+const { stijl='vlak', video='', eigen, mobiel, eerste=true } = Astro.props;
+for (const bestand of [eigen?.bestand, mobiel?.bestand, video].filter(Boolean)) {
+  if (!existsSync(resolve('public', '.' + bestand))) throw new Error('Bestand voor openingsbeeld ontbreekt: ' + bestand);
+}
+const bron=eigen ? pad(eigen.bestand) : pad('illustraties/'+stijl+'.webp');
+const mobielPad=eigen ? (mobiel ? pad(mobiel.bestand) : '') : stijl === 'vlak' ? pad('illustraties/dorpscollage-mobiel.webp') : '';
+const alternatief=eigen?.alt || (stijl==='vlak' ? 'Vier zichten op Wilsele-Dorp: Sint-Martinuskerk, Vaart onder de E314, Marie-Thumassite en de oever van Bellefroid.' : 'Eerdere vrije techniekstudie van de Vaart en Bellefroid.');
 ---
 <section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp en Kareelveld">
   <div class="beeldvlak" data-dorpsbeeld>
-    <picture class="panorama">{stijl==="vlak" && <source media="(max-width: 39rem)" srcset={pad("illustraties/dorpscollage-mobiel.webp")}/>}<img class="panorama" fetchpriority="high" width="1900" height="720" src={bron} alt={stijl==="vlak"?"Vier zichten op Wilsele-Dorp: Sint-Martinuskerk, Vaart onder de E314, Marie-Thumassite en de oever van Bellefroid.":"Eerdere vrije techniekstudie van de Vaart en Bellefroid."}/></picture>
+    <picture class="panorama">{mobielPad && <source media="(max-width: 39rem)" srcset={mobielPad}/>}<img class="panorama" fetchpriority="high" width="1900" height="720" src={bron} alt={alternatief}/></picture>
     {video && <><video class="panorama" poster={bron} muted loop playsinline preload="none" data-bron={pad(video)}></video><button type="button" class="videoknop">Beeld afspelen</button></>}
     <div class="zegelplaats"><div class="dorpszegel"><Kaartmerk/><div><span>Wilsele-Dorp</span>{eerste?<h1>3012<span>WD</span></h1>:<strong>3012<span>WD</span></strong>}<span>Kareelveld</span></div></div></div>
   </div>
   <a class="vrijwilligerspin" href={pad('vrijwilliger/')}><span class="pinvorm"></span><span class="pininhoud"><Icoon naam="hart" maat={23}/><strong>Vrijwilligers<br/>gezocht</strong><span>Doe mee <Icoon naam="pijl" maat={13}/></span></span></a>
-  <div class="beeldvoet"><span><Icoon naam="plaats" maat={14}/> {stijl==="vlak"?"Wilsele-Dorp in vier zichten":"Vrije compositie uit de eerste stijlronde"}</span><a href={pad(stijl==="vlak"?"beeldbronnen/":"proef/")}><Icoon naam="penseel" maat={14}/> {stijl==="vlak"?"Bronfoto’s en tekening":"Bekijk de tekenstijlen"}</a></div>
+  <div class="beeldvoet"><span><Icoon naam="plaats" maat={14}/> {eigen?"Dorpsbeeld van 3012WD":stijl==="vlak"?"Wilsele-Dorp in vier zichten":"Vrije compositie uit de eerste stijlronde"}</span><a href={pad(stijl==="vlak"?"beeldbronnen/":"proef/")}><Icoon naam="penseel" maat={14}/> {eigen?"Bronnen van de proefcollage":stijl==="vlak"?"Bronfoto’s en tekening":"Bekijk de tekenstijlen"}</a></div>
 </section>
 <script>
   const voorkeur=matchMedia('(prefers-reduced-motion: reduce)');

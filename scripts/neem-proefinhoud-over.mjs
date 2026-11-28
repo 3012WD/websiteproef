@@ -6,13 +6,14 @@ if (bron === process.cwd()) throw new Error('Geef een afzonderlijke map met proe
 
 const inhoudsmappen = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'nieuwsbrieven'];
 const jsonnaam = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
-const medianaam = /^[a-zA-Z0-9_-]+\.(?:webp|avif|png|jpe?g)$/;
+const medianaam = /^[a-zA-Z0-9_-]+\.(?:webp|avif|png|jpe?g|mp4|webm)$/;
 
 async function leesMap(map, patroon, maxBytes) {
   const bestanden = await readdir(join(bron, map), { withFileTypes: true });
   for (const bestand of bestanden) {
     if (!bestand.isFile() || !patroon.test(bestand.name)) throw new Error('Onverwacht bestand in ' + map);
-    if ((await stat(join(bron, map, bestand.name))).size > maxBytes) throw new Error('Bestand te groot in ' + map);
+    const grens = map === 'public/media' && /\.(?:mp4|webm)$/.test(bestand.name) ? 24_000_000 : maxBytes;
+    if ((await stat(join(bron, map, bestand.name))).size > grens) throw new Error('Bestand te groot in ' + map);
   }
   return bestanden.map((bestand) => bestand.name);
 }
