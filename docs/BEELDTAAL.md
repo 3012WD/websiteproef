@@ -28,7 +28,7 @@
 
 ## Illustraties
 
-- Neem de onderste penproef als uitgangspunt. Gebruik heldere kleuren, variërende zwarte penlijnen, enkele dikkere accenten en zichtbare inkt- of papiertextuur. Breng levendigheid via kleine handelingen aan de Vaart, in de tuin en op een buurtplein. Geef getekende personen geen herkenbare gezichtskenmerken.
+- Gebruik de [kleurproef van de Vaart en Bellefroid](beeldproeven/08-vaart-bellefroid-kleurproef.png) om de stijl te toetsen. Neem de eerste kleurcompositie als basis, temper alleen de felste pigmenten en versterk de scheiding tussen licht en schaduw. Gebruik gelaagde pigmentstreken, kleurvlakken en waterreflecties. De huidige illustratie toont de kleur en textuur. Reconstrueer de volgende compositie uit afzonderlijke, aantoonbare lokale aanzichten voordat ze wordt gepubliceerd. Breng levendigheid via kleine handelingen aan de Vaart, in de tuin en op een buurtplein. Geef getekende personen geen herkenbare gezichtskenmerken.
 - Teken iedere herkenningsplek aan de hand van lokaal gecontroleerde referenties. Laat de plekken in het geheel sterker in elkaar overlopen via wisselende schaal, bovenaanzichten en zijaanzichten, verrassende overlappingen en uitsparingen. Toon de compositie bewust als illustratieve collage. Controleer dat bijvoorbeeld de kerkspits, tuinmuur en viaductpijlers herkenbaar blijven.
 - Begin met de Vaart, de E314 en het viaduct, de vijvers en rietoevers van Bellefroid, Sint-Martinus met oorlogsmonument en kerkhof en de pastorij met ommuurde sociale moestuin. Geef andere plekken een eigen paginaheader of detailillustratie. Maak met bewoners een tweede selectie.
 - Leg referenties vast voor Bleydenberg, Lab-Oh, Schorenshof, Sint-Maartensveld, de Sportschuur, Studio Manhattan, de Marie-Thumassite, de Wereldwinkel, het René Verbeeckplein met speel- en pluktuin, Hagelandpark, de spoorlijn en oude spoorwegbrug, de Koksijdewijk, De Wingerd, Wijk Ouderenvreugd, Kareelveld en kleinere plekken en monumenten. Controleer schrijfwijze, ligging en de actuele situatie. Gebruik Keizersberg als oriëntatiepunt naast het dorpsgebied. De Open Gym die Stad Leuven aan de Brandenstraat vermeldt ligt in Wilsele-Putkapel. Voeg die enkel als buurverwijzing toe, tenzij een andere plek in Wilsele-Dorp wordt bevestigd. [Stad Leuven over Wilsele-Dorp](https://www.leuven.be/wilsele-dorp) · [Bellefroid](https://www.leuven.be/bellefroid) · [Sint-Martinus](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/200230) · [Pastorie](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/307122) · [Open Gym](https://www.leuven.be/open-gym) · [Keizersberg](https://inventaris.onroerenderfgoed.be/aanduidingsobjecten/704)
@@ -36,7 +36,7 @@
 
 ## Logo en hergebruik
 
-Het logo blijft een abstracte dorpskaart. Vraag het beste bestaande bronbestand en teken de kaart opnieuw in dezelfde penstijl. Bewaar de topologische relaties zodat lijnen en vijvers herkenbaar blijven bij verkleinen. Gebruik geen kerksilhouet uit de ruwe schetsen als vervanging voor de kaart.
+Het logo blijft een abstracte dorpskaart. Vraag het beste bestaande bronbestand en teken de kaart opnieuw in dezelfde kleurtaal. Bewaar de topologische relaties zodat lijnen en vijvers herkenbaar blijven bij verkleinen. Gebruik geen kerksilhouet uit de ruwe schetsen als vervanging voor de kaart.
 
 | Kleur | Betekenis |
 | --- | --- |

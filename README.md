@@ -4,11 +4,12 @@ Projectdossier voor de nieuwe website en nieuwsbrief van vzw 3012WD. De site bre
 
 | Document | Inhoud |
 | --- | --- |
-| [Projectplan](docs/PLAN.md) | Fasering, CMS-proef, Google-route, beveiliging en livegang |
-| [Besluitenregister](docs/BESLUITEN.md) | Bevestigde keuzes, proefbeslissingen en wat de vereniging nog moet kiezen |
+| [Websiteproef](docs/WEBSITEPROEF.md) | Lokale start, tijdelijke publicatie en stappen voor de vrijwilligerstest |
+| [Projectplan](docs/PLAN.md) | Fasering, CMS-proef, Google-route en livegang |
+| [Besluitenregister](docs/BESLUITEN.md) | Bevestigde keuzes, proefbeslissingen en open punten |
 | [Inhoudsmigratie](docs/INHOUDSMIGRATIE.md) | Broninventaris, bestaande pagina’s, documenten en foto’s |
 | [Beeldtaal](docs/BEELDTAAL.md) | Gekozen combinatie, logo, referenties en drukwerk |
-| [Beheer en overdracht](docs/BEHEER.md) | Accounts, praktische werkstromen, herstel en voortgang |
-| [Samengestelde startpaginaschets](docs/beeldproeven/07-samengestelde-startpagina.png) | Ruwe compositie van bovenkant tot voet |
+| [Beheer en overdracht](docs/BEHEER.md) | Accounts, werkstromen, herstel en voortgang |
+| [Nieuwsbriefproef](proeven/nieuwsbrief/README.md) | Gesimuleerde test, Google-aanvraag en voorwaarden voor de echte proef |
 
-**Stand op 28 november 2026.** De bestaande Google Site is openbaar. De startpagina is als schets uitgewerkt. De eerstvolgende uitvoering omvat een CMS-proef met fictieve inhoud en een afzonderlijke haalbaarheidstoets voor Google Workspace voor non-profitorganisaties.
+Bekijk de [tijdelijke websiteproef](https://3012wd.github.io/websiteproef/proef/) of de [Sveltia-demo met fictieve inhoud](https://3012wd.github.io/websiteproef/beheer/). De bestaande Google Site blijft de huidige publieke verenigingssite. De aanvraag voor Google voor Non-profitorganisaties is ingediend op 28 november 2026.

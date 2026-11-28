@@ -6,13 +6,13 @@
 | --- | --- |
 | Bestaande website | Publieke Google Site op `www.3012wd.be`. 57 items in de bewerkboom. Een volledige vergelijking met de gepubliceerde pagina’s en bestanden moet nog gebeuren. |
 | Brontoegang | De juiste verenigingsaccount was zichtbaar in Chrome voor Sites, Drive, Google Photos, Gmail en Contacten. De Gmail-connector is gekoppeld aan een andere account en is voor dit verenigingsonderzoek niet gebruikt. Chrome-verbinding viel bij een latere controle weg. Nieuwe raadpleging begint met accountcontrole. |
-| Ontwerp | Combinatie van geselecteerde onderdelen vastgelegd en als samengevoegde schets bewaard. De compacte header, finale plaatsillustraties en kaartlogo volgen in ontwerpbesprekingen. |
-| Techniek | Eerste CMS-proef voorgesteld. Hosting, domein en accountinstellingen zijn nog zoals bij aanvang. De lokale projectmap bevat het plan en de beeldproeven. |
-| Google | 348 actieve contacten volgens de vereniging. Gratis Workspace-toelating en Apps Script-quota van de verenigingsaccount zijn nog te toetsen. |
+| Ontwerp | Ruime en compacte startpagina gebouwd, plus A4-affiche en voorlopig kaartmerk. De kleurproef is voor de vergelijking geschikt. De volgende illustratie gebruikt afzonderlijke lokale plaatsreferenties. |
+| Techniek | De proef staat lokaal en op [GitHub Pages](https://3012wd.github.io/websiteproef/). Sveltia is beschikbaar als browserdemo. De fictieve inhoud staat ook in een aparte repository. De online login met persoonlijke CMS-rechten volgt na Worker- en GitHub App-inrichting. |
+| Google | De vertegenwoordiger heeft de aanvraag ingediend met de KBO-fiche. Google toonde Verzoek verzonden. Verificatie door Goodstack, gratis Workspace-activering, DNS-authenticatie en de echte editie- en quotumproef volgen. |
 | DNS | Publieke controle toonde Cloudflare-nameservers en een strikt DMARC-beleid met `p=reject`, `sp=reject` en strikte uitlijning. Verifieer zone en eigenaar vóór wijzigingen. Leg de bestaande mailrecords en website-instellingen vast. |
-| Volgende werkstap | Zet de geselecteerde startpagina als lokale responsieve proef op met fictieve gegevens. Regel in overleg twee vrijwillige testers en de bevoegde vzw-vertegenwoordiger voor de Google-toets. |
+| Volgende werkstap | Laat de vereniging beide headers bekijken. Rond de CMS-login met afzonderlijke inhoudsrechten af en toets de redactiehandelingen met twee vrijwilligers. Controleer de verenigingsmail op het besluit van Goodstack. |
 
-Er zijn in deze ronde geen accounts aangemaakt, geen mails verzonden en geen Google-, domein- of GitHub-instellingen gewijzigd. De ontwerpbeelden zijn planning en worden bij publicatie vervangen door gecontroleerde dorpsillustraties en een goedgekeurd logo.
+De gratis GitHub-organisatie 3012WD en beide proefrepositories zijn aangemaakt. Google bevestigde de aanvraag. De huidige domein- en mailwerking doet dienst voor de vereniging zolang de proef loopt. De ontwerpbeelden zijn planning en worden bij publicatie vervangen door gecontroleerde dorpsillustraties en een goedgekeurd logo.
 
 ## Rollen en toegang
 

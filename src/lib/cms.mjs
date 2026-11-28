@@ -4,7 +4,7 @@ const keuze = (name, label, opties, standaard) => veld(name, label, 'select', {
   default: standaard,
 });
 const datum = (name, label, required = true) => veld(name, label, 'datetime', {
-  format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false, required,
+  type: 'date', format: 'YYYY-MM-DD', required,
 });
 const relatie = (name, label, collection) => veld(name, label, 'relation', {
   collection, search_fields: ['titel'], value_field: '{{slug}}', display_fields: ['titel'],
@@ -16,7 +16,7 @@ const beeld = (name = 'beeld', required = false) => veld(name, 'Afbeelding', 'ob
 const groep = relatie('werkgroep', 'Werkgroep', 'werkgroepen');
 const sectie = (name, label, fields) => veld(name, label, 'object', { fields });
 const verhaal = veld('blokken', 'Inhoudsblokken', 'list', {
-  required: false, type_key: 'type',
+  required: false, typeKey: 'type',
   types: [
     sectie('tekst', 'Tekst', [veld('titel', 'Tussenkop', 'string', { required: false }), veld('tekst', 'Tekst', 'text')]),
     sectie('beeld', 'Afbeelding', [beeld('beeld', true), veld('bijschrift', 'Bijschrift', 'string', { required: false })]),
@@ -27,7 +27,7 @@ const verhaal = veld('blokken', 'Inhoudsblokken', 'list', {
 const paginavelden = [veld('titel', 'Titel'), veld('intro', 'Inleiding', 'text'), beeld()];
 const uitsnede = keuze('uitsnede', 'Foto-uitsnede', [['breed', 'Breed'], ['compact', 'Compact']], 'breed');
 const kaarten = (min) => veld('kaarten', 'Kaarten', 'list', {
-  type_key: 'soort', min, max: 3, required: min > 0, types: [
+  typeKey: 'soort', min, max: 3, required: min > 0, types: [
     sectie('activiteit', 'Activiteit', [relatie('pagina', 'Activiteit', 'activiteiten'), uitsnede]),
     sectie('dossier', 'Dossier', [relatie('pagina', 'Dossier', 'dossiers'), uitsnede]),
     sectie('werkgroep', 'Werkgroep', [relatie('pagina', 'Werkgroep', 'werkgroepen'), uitsnede]),
@@ -39,7 +39,7 @@ const rijen = veld('rijen', 'Rijen met artikels', 'list', { min: 1, fields: [
 ] });
 const startpagina = veld('blokken', 'Volgorde van de startpagina', 'list', {
   hint: 'Voeg blokken toe of versleep ze. Zet de affiche op de eerste plaats om ze bovenaan te tonen.',
-  min: 1, type_key: 'type',
+  min: 1, typeKey: 'type',
   types: [
     sectie('beeldheader', 'Beeldheader', []),
     sectie('agenda', 'Agenda en dorpsdossiers', []),
