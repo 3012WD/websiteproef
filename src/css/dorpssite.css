@@ -81,7 +81,7 @@ summary::-webkit-details-marker{display:none}.dorpkeus>div{position:absolute;top
 @media(prefers-reduced-motion:reduce){.dorpszegel{transition:none}}
 @media(min-width:40rem){.beeldvoet{justify-content:flex-start;gap:1rem}.beeldvoet a{border-left:1px solid var(--lijn);padding-left:1rem}}
 @media(max-width:39rem){.zegelplaats{translate:0 -.7rem}}
-.kop-met-tekening{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-block:1px solid var(--lijn);padding-block:1rem}.kop-met-tekening img{width:min(27%,12rem);aspect-ratio:1.7;object-fit:cover;border-radius:.65rem}.artikelrij .dorpskaart.compact>img{aspect-ratio:2.3}.artikelrij .dorpskaart.naast{display:grid;grid-template-columns:1fr 1fr;align-items:center}.artikelrij .dorpskaart.naast img{height:100%;object-fit:cover}@media(max-width:40rem){.artikelrij .dorpskaart.naast{display:flex}.kop-met-tekening h1{overflow-wrap:anywhere}}
+#inhoud h1{overflow-wrap:anywhere}.artikelrij .dorpskaart.compact>img{aspect-ratio:2.3}.artikelrij .dorpskaart.naast{display:grid;grid-template-columns:1fr 1fr;align-items:center}.artikelrij .dorpskaart.naast img{height:100%;object-fit:cover}@media(max-width:40rem){.artikelrij .dorpskaart.naast{display:flex}}
 @media(max-width:24rem){.teamrij{grid-template-columns:1fr}.voetinhoud{grid-template-columns:repeat(2,minmax(0,1fr))}.voetinhoud a{overflow-wrap:anywhere}.lintbinnen{flex-wrap:wrap;justify-content:space-between}}
 .beeldvlak{aspect-ratio:20/7}.panorama img{width:100%;height:100%;object-fit:cover}.landschap .panorama img{z-index:auto}
 @media(max-width:39rem){.beeldvlak{aspect-ratio:990/618;height:auto}.dorpszegel{scale:.84}.zegelplaats{translate:4% -5%}.vrijwilligerspin{width:5.25rem;bottom:2.75rem;right:3%}}

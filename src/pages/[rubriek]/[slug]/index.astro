@@ -11,29 +11,27 @@ const isDossier = pagina.soort === 'dossier';
 const isWerkgroep = pagina.soort === 'werkgroep';
 const werkgroep = isWerkgroep ? pagina : vind('werkgroep', pagina.werkgroep);
 const beeld = pagina.beeld;
-const indeling = isDossier ? pagina.indeling : 'breed';
 ---
-<Site titel={pagina.titel + ' · 3012WD'}>
+<Site kopbeeld={beeld} titel={pagina.titel + ' · 3012WD'}>
   <article class="breedte blok leespagina">
     <p class="metatekst"><a href={pad(rubrieken[pagina.soort] + '/')}>{isActiviteit ? 'Dorpsagenda' : isDossier ? 'Dorpsdossiers' : 'Werkgroepen'}</a></p>
-    <header class:list={['paginakop', { 'paginakop-naast': indeling === 'naast' && beeld }]}>
+    <header class="paginakop">
       <div>
         <h1>{pagina.titel}</h1><p class="intro">{pagina.intro}</p>
         {isActiviteit && <p><strong>{datumtekst(pagina.datum)} · {pagina.aanvang}</strong><br />{pagina.locatie}<br />{pagina.status}</p>}
         {isDossier && <p class="metatekst">{pagina.status} · {datumtekst(pagina.datum)}</p>}
         {isWerkgroep && <p class="metatekst">{pagina.thema}</p>}
       </div>
-      {beeld && indeling !== 'tekst' && <img width="1200" height="400" src={pad(beeld.bestand)} alt={beeld.alt} />}
     </header>
     <div class="verhaal">
       {pagina.blokken.map((blok) => {
+        if (blok.type === 'beeld' && blok.beeld.bestand === beeld?.bestand) return null;
         if (blok.type === 'tekst') return <section>{blok.titel && <h2>{blok.titel}</h2>}<p>{blok.tekst}</p></section>;
         if (blok.type === 'beeld') return <figure><img src={pad(blok.beeld.bestand)} alt={blok.beeld.alt} />{blok.bijschrift && <figcaption>{blok.bijschrift}</figcaption>}</figure>;
         if (blok.type === 'citaat') return <blockquote><p>{blok.tekst}</p>{blok.naam && <footer>{blok.naam}</footer>}</blockquote>;
         const groep = vind('werkgroep', blok.werkgroep);
         return <aside class="oproep"><p>{blok.tekst}</p><a href={paginapad(groep)}>{groep.titel}</a></aside>;
       })}
-      {beeld && indeling === 'tekst' && <img width="1200" height="400" src={pad(beeld.bestand)} alt={beeld.alt} />}
     </div>
     {isWerkgroep ? <section><h2>Activiteiten en dossiers</h2><ul>{[...inhoud.activiteiten, ...inhoud.dossiers].filter((item) => !item.oefening && item.werkgroep === pagina.id).map((item) => <li><a href={paginapad(item)}>{item.titel}</a></li>)}</ul></section> : <p><a href={paginapad(werkgroep)}>{werkgroep.titel}</a></p>}
   </article>

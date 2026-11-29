@@ -2,7 +2,7 @@
 
 ## Starten
 
-Open de [tijdelijke startpagina](https://3012wd.github.io/websiteproef/) en de [vergelijking van fotobronnen en tekening](https://3012wd.github.io/websiteproef/beeldbronnen/). De bestaande verenigingswebsite regelt de gewone dagelijkse werking. De actuele stand van de online accounts en verzending staat in [Beheer en overdracht](BEHEER.md).
+Open de [tijdelijke startpagina](https://3012wd.github.io/websiteproef/). De bestaande verenigingswebsite regelt de gewone dagelijkse werking. De actuele stand van de online accounts en verzending staat in [Beheer en overdracht](BEHEER.md).
 
 Gebruik voor lokaal werk Node.js 24. Voer vanuit de projectmap uit:
 
@@ -16,7 +16,7 @@ Open de [lokale startpagina](http://127.0.0.1:4321/). Met `npm test` voer je de 
 ## Beeld en navigatie
 
 1. Open de startpagina op een groot scherm en op een telefoon. Test het menu, de leesinstellingen, de vrijwilligerspin, ‘Lid worden’ en de links naar de formulieren en naar het buurtportaal. Gebruik ook alleen het toetsenbord. Vergroot de letters en kies in het besturingssysteem ‘minder beweging’.
-2. Open de vergelijking van bronfoto’s en tekening. Schuif van de fotomontage naar de tekening. Controleer de Sint-Martinustoren, de rechte kanaaloever en het E314-dek, de industrie en de vijveroever. Beoordeel de aangepaste mobiele montage en de A4-afdruk. De twee eerdere stalen blijven beschikbaar als historiek van de tekenstijl. [Beeldbestanden en herkomst](BEELDTAAL.md)
+2. Gebruik de tekening op de startpagina en het vaste stijlblad uit het project. Controleer de Sint-Martinustoren, de rechte kanaaloever en het E314-dek, de industrie en de vijveroever. Beoordeel de aangepaste mobiele montage en de A4-afdruk. De twee eerdere stalen blijven beschikbaar als historiek van de tekenstijl. [Beeldbestanden en herkomst](BEELDTAAL.md)
 3. Vind een activiteit via de datumlijst en de maandkalender. De gewone agenda mag leeg zijn. In een aangewezen proef met fictieve activiteiten controleer je een datum, afgelasting, detailpagina en agenda-export. Zoek ook het dossier over de vijvers, een werkgroep en een verkiezingsvraag uit 2018.
 4. Zoek in ‘Alle dorpspagina’s’ op ‘voedselbos’ en ‘dorpscafe’. Open ‘Buurtmoestuin’ voor de bijbehorende tekst over de pastorijtuin. Test één oude link uit de migratiematrix, een doorverwijzing van een verenigingspagina en een bronverwijzing naar de oorspronkelijke Google Site. [Volledige migratiematrix](INHOUDSMIGRATIE.md)
 

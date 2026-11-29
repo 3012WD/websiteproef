@@ -2,22 +2,22 @@ const beelden = {
   vaart: {
     bestand: 'vaart',
     alt: 'Betonnen E314-viaduct boven de Vaart.',
-    bijschrift: 'De Vaart onder het viaduct. Mizuna, Panoramax · CC BY-SA 4.0.',
+    bijschrift: 'De Vaart onder het viaduct.',
   },
   industrie: {
     bestand: 'industrie',
     alt: 'De gevelrij en aanlegkade van de Marie-Thumassite aan het kanaal.',
-    bijschrift: 'De Marie-Thumassite. Liedewij Elsen, Agentschap Onroerend Erfgoed · CC BY 4.0.',
+    bijschrift: 'De Marie-Thumassite.',
   },
   oever: {
     bestand: 'oever',
     alt: 'Bomen en wortels aan de winterse oever van de Vijvers van Bellefroid.',
-    bijschrift: 'De Vijvers van Bellefroid. AndrDery, Wikimedia Commons · CC0 1.0.',
+    bijschrift: 'De Vijvers van Bellefroid.',
   },
   kerk: {
     bestand: 'kerk',
     alt: 'De bakstenen Sint-Martinuskerk achter de kerkhofmuur.',
-    bijschrift: 'Sint-Martinuskerk. Hans Thomas, Agentschap Onroerend Erfgoed · CC BY 4.0.',
+    bijschrift: 'Sint-Martinuskerk.',
   },
 };
 export function gidsvoorbeeld(soort) {

@@ -9,9 +9,10 @@ const datum = (name, label, required = true) => veld(name, label, 'datetime', {
 const relatie = (name, label, collection) => veld(name, label, 'relation', {
   collection, search_fields: ['titel'], value_field: '{{slug}}', display_fields: ['titel'],
 });
+const beeldhulp = 'Teken vanaf de originele foto met het vaste [stijlblad en de tekenopdracht](https://github.com/3012WD/websiteproef/blob/main/docs/beeldtaal/LEESMIJ.md). Vergelijk de arcering, het groen en de kleur van het papier op de uiteindelijke beeldmaat.';
 const beeld = (name = 'beeld', required = false) => veld(name, 'Afbeelding', 'object', {
   required,
-  fields: [veld('bestand', 'Bestand', 'image'), veld('alt', 'Alternatieve tekst')],
+  fields: [veld('bestand', 'Bestand', 'image', { hint: beeldhulp }), veld('alt', 'Alternatieve tekst')],
 });
 const groep = relatie('werkgroep', 'Werkgroep', 'werkgroepen');
 const sectie = (name, label, fields) => veld(name, label, 'object', { fields });
@@ -70,8 +71,8 @@ export function cmsConfiguratie({ backend, site }) {
     collections: [
       { name: 'start', label: 'Startpagina', files: [
         { name: 'hoofdpagina', label: 'Hoofdpagina', file: 'redactie/start/hoofdpagina.json', format: 'json', fields: [
-          keuze('heroStijl', 'Tekenstijl openingsbeeld', [['vlak', 'Pen en kleurvlakken'], ['aquarel', 'Pen en aquarel'], ['drukinkt', 'Pen en drukinkt']], 'vlak'),
-          { ...beeld('eigenDorpsbeeld'), label: 'Vervangende dorpscollage', hint: 'Voeg een vrijgegeven beeld en de beeldbeschrijving toe. Leeg gebruikt de gekozen tekenstijl.' },
+          veld('heroStijl', 'Huisstijl', 'hidden', { default: 'vlak' }),
+          { ...beeld('eigenDorpsbeeld'), label: 'Vervangende dorpscollage', hint: 'Voeg een vrijgegeven beeld en de beeldbeschrijving toe. Laat leeg om de vaste dorpscollage te gebruiken.' },
           { ...beeld('eigenDorpsbeeldMobiel'), label: 'Mobiele uitsnede van de eigen collage', hint: 'Zonder mobiele uitsnede gebruikt de telefoon dezelfde eigen collage.' },
           veld('heroVideo', 'Eigen openingsfilm', 'file', { required: false, choose_url: false, accept: 'video/mp4,video/webm', hint: 'Een eigen MP4 of WebM van maximaal 24 MB. De collage is ook het stilstaande beeld.' }),
           keuze('logostrook', 'Logo’s van ondernemers', [['verborgen', 'Verborgen'], ['stil', 'Stilstaand'], ['bewegend', 'Bewegend']], 'verborgen'),
@@ -80,7 +81,7 @@ export function cmsConfiguratie({ backend, site }) {
       ] },
       { ...verzameling('dorp', 'Bestaande dorpspagina’s', [
         veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), beeld('beeld'), veld('inhoud', 'Inhoud', 'markdown'),
-        veld('galerij','Getekende beelden','list',{required:false,fields:[veld('bestand','Tekening','image'),veld('alt','Alternatieve tekst'),veld('bijschrift','Bijschrift','string',{required:false})]}),
+        veld('galerij','Getekende beelden','list',{required:false,fields:[veld('bestand','Tekening','image',{hint:beeldhulp}),veld('alt','Alternatieve tekst'),veld('bijschrift','Bijschrift','string',{required:false})]}),
       ]), create: false, delete: false },
       ...(interneRedactie ? [{ ...verzameling('privaat-dorp', 'Intern dorpsarchief', [
         veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), veld('inhoud', 'Afgeschermde inhoud', 'markdown'),
@@ -99,7 +100,7 @@ export function cmsConfiguratie({ backend, site }) {
         groep, verhaal,
       ]),
       verzameling('dossiers', 'Dorpsdossiers', [...paginavelden, datum('datum', 'Datum'),
-        veld('status', 'Status'), keuze('indeling', 'Paginavorm', [['tekst', 'Tekst eerst'], ['breed', 'Breed beeld'], ['naast', 'Beeld naast tekst']], 'breed'),
+        veld('status', 'Status'), veld('indeling', 'Paginavorm', 'hidden', { default: 'breed' }),
         groep, verhaal,
       ]),
       verzameling('werkgroepen', 'Werkgroepen', [...paginavelden, veld('thema', 'Thema'), verhaal]),

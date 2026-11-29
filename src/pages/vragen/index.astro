@@ -10,4 +10,4 @@ const vragen=[
  ['Waar vind ik oudere verslagen of verkiezingsdebatten?','De werkgroepen bewaren hun dossiers en verslagen. Bij WD Algemeen vind je de verkiezingen van 2018 en 2024. Via het inhoudsoverzicht kun je een onderwerp ook op naam zoeken.','Zoek een onderwerp','dorp/']
 ];
 ---
-<Site titel="Veelgestelde vragen · 3012WD"><section class="breedte binnenpagina smalle-tekst"><header class="kop-met-tekening"><h1>Veelgestelde vragen</h1><img src={pad('illustraties/kaarten/algemeen.webp')} width="340" height="185" alt="Bewoners rond een dorpsplan"/></header>{vragen.map(([vraag,antwoord,naam,route])=><details class="faqvraag"><summary>{vraag}</summary><p>{antwoord}</p><p><a href={pad(route)}>{naam} →</a></p></details>)}</section></Site>
+<Site titel="Veelgestelde vragen · 3012WD"><section class="breedte binnenpagina smalle-tekst"><header><h1>Veelgestelde vragen</h1></header>{vragen.map(([vraag,antwoord,naam,route])=><details class="faqvraag"><summary>{vraag}</summary><p>{antwoord}</p><p><a href={pad(route)}>{naam} →</a></p></details>)}</section></Site>

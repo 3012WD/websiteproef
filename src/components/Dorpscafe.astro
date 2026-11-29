@@ -1,18 +1,12 @@
 ---
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { versiepad } from '../lib/versiepad';
 import { pad } from '../lib/paden';
 import '../css/dorpscafe.css';
 const { pagina } = Astro.props;
 const datum = new Intl.DateTimeFormat('nl-BE', { timeZone:'Europe/Brussels', weekday:'long', day:'numeric', month:'long', year:'numeric' })
   .format(new Date(pagina.datum+'T12:00:00Z'));
 const uren = [pagina.aanvang,pagina.einde].filter(Boolean).map(u => u.replace(/:00$/,'').replace(':','.') ).join(' tot ') + ' uur';
-const plaatjes = pagina.blokken.filter(blok => blok.type === 'beeld');
-function versiepad(bestand: string) {
-  const versie = createHash('sha256').update(readFileSync(join('public', bestand))).digest('hex').slice(0, 12);
-  return pad(bestand) + '?v=' + versie;
-}
+const plaatjes = pagina.blokken.filter(blok => blok.type === 'beeld' && blok.beeld.bestand !== pagina.beeld?.bestand);
 const pdfpad = (bestand:string) => versiepad('affiches/dorpscafe-2026/'+bestand);
 ---
 <article class="breedte dorpscafe">
@@ -26,7 +20,6 @@ const pdfpad = (bestand:string) => versiepad('affiches/dorpscafe-2026/'+bestand)
       {pagina.status !== 'gepland' && <p class="cafe-status">{pagina.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</p>}
       <a class="knop" href={pad('agenda/dorpscafe-2026.ics')} download>In mijn agenda bewaren</a>
     </div>
-    {pagina.beeld && <img width="880" height="660" src={versiepad(pagina.beeld.bestand)} alt={pagina.beeld.alt}/>}
   </header>
   <div class="cafe-programma"><section><h2>Op het programma</h2><ul>{pagina.programma.map(tekst => <li>{tekst}</li>)}</ul></section>
     <section class="cafe-affiche"><h2>De affiche</h2>

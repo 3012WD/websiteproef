@@ -33,17 +33,7 @@ const { titel, blad, deel, delen, start, rijen } = Astro.props;
     <p>
       <a href={pad('stukken/alternatief-budget-2018/')}>Alternatief budget Leuven 2018</a>
     </p>
-    <header class="kop-met-tekening">
-      <div>
-        <h1>{titel}</h1>
-      </div>
-      <img
-        width="280"
-        height="150"
-        src={pad('illustraties/vaart-dorp.webp')}
-        alt="De Leuvense Vaart in Wilsele-Dorp"
-      />
-    </header>
+    <h1>{titel}</h1>
     <p>
       Rijen {start} tot {start + rijen.length - 1} · Deel {deel} van {delen}
     </p>

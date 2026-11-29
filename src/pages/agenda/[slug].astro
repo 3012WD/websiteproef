@@ -10,15 +10,15 @@ export function getStaticPaths() {
 const { item } = Astro.props;
 const pagina = inhoud.activiteiten.find(p => p.id === item.id)!;
 ---
-<Site titel={item.titel + ' · 3012WD'}>
+<Site kopbeeld={pagina.beeld} volledigBeeld={item.id === 'dorpscafe-2026' ? 'Bekijk de volledige illustratie' : undefined} titel={item.titel + ' · 3012WD'}>
   {item.id === 'dorpscafe-2026' ? <Dorpscafe pagina={pagina}/> : <article class="breedte blok leespagina">
     <a href={pad('agenda/')}>Dorpsagenda</a><h1>{item.titel}</h1>
     <p><time datetime={item.datum}>{datumtekst(item.datum)}</time> · {item.aanvang}{item.einde && ' – ' + item.einde} · {item.locatie}</p>
     {item.status !== 'gepland' && <p><strong>{item.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</strong></p>}
     <p>{item.intro}</p>{pagina.toegang && <p><strong>{pagina.toegang}</strong></p>}
     {pagina.programma.length > 0 && <ul>{pagina.programma.map(onderdeel=><li>{onderdeel}</li>)}</ul>}
-    {pagina.beeld && <img src={pad(pagina.beeld.bestand)} alt={pagina.beeld.alt} />}
     {pagina.blokken.map(blok => {
+      if (blok.type === 'beeld' && blok.beeld.bestand === pagina.beeld?.bestand) return null;
       if (blok.type === 'tekst') return <section>{blok.titel && <h2>{blok.titel}</h2>}<p>{blok.tekst}</p></section>;
       if (blok.type === 'beeld') return <figure><img src={pad(blok.beeld.bestand)} alt={blok.beeld.alt} /><figcaption>{blok.bijschrift}</figcaption></figure>;
       if (blok.type === 'citaat') return <blockquote>{blok.tekst} {blok.naam && <cite>{blok.naam}</cite>}</blockquote>;

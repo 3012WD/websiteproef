@@ -4,6 +4,19 @@ import { schema, isZichtbaar } from '../src/lib/model.mjs';
 
 const affiche = { type: 'affiche', activiteit: 'wandeling', bijschrift: 'Langs de Vaart', vanaf: '2027-03-27', totEnMet: '2027-03-28' };
 
+test('De redactie kan het kopbeeld van een dorpspagina uploaden en weer leegmaken', () => {
+  const bron = { titel: 'Buurtmoestuin', oudpad: '/activiteiten/buurtmoestuin', inhoud: 'Onze tuin' };
+  const beeld = { bestand: '/media/Mijn_Tuin.webp', alt: 'Boerenkool langs de tuinmuur' };
+  assert.deepEqual(schema.dorp.parse({ ...bron, beeld }).beeld, beeld);
+  for (const leeg of [undefined, null, '', { bestand: '', alt: null }]) {
+    const pagina = schema.dorp.parse({ ...bron, beeld: leeg, galerij: null });
+    assert.equal(pagina.beeld, undefined);
+    assert.deepEqual(pagina.galerij, []);
+  }
+  assert.equal(schema.dorp.safeParse({ ...bron, beeld: { ...beeld, alt: '' } }).success, false);
+  assert.equal(schema.dorp.safeParse({ ...bron, beeld: { ...beeld, bestand: '/intern/beeld/Tuin.webp' } }).success, false);
+});
+
 test('De affiche is alleen zichtbaar binnen de gekozen dagen, inclusief de einddatum', () => {
   for (const [datum, verwacht] of Object.entries({ '2027-03-26': false, '2027-03-27': true, '2027-03-28': true, '2027-03-29': false })) {
     assert.equal(isZichtbaar(affiche, datum), verwacht);

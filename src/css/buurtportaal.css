@@ -193,15 +193,7 @@
 .profielkop {
   margin-bottom: 2rem;
 }
-.profielkop.breed > figure {
-  margin-bottom: 1rem;
-}
-.profielkop.breed img {
-  width: 100%;
-  max-height: 27rem;
-  object-fit: cover;
-}
-.profielkop.naast {
+.profielkop.naast:has(figure) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.85fr);
   gap: 2rem;
@@ -279,7 +271,7 @@
   width: auto;
 }
 @media (max-width: 42rem) {
-  .profielkop.naast {
+  .profielkop.naast:has(figure) {
     grid-template-columns: 1fr;
   }
   .gidsfilters {
@@ -296,7 +288,3 @@
   border-radius: 0.6rem;
 }
 .gidskaart strong + span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-
-.gidsintro .gidsprent { width: min(100%, 16rem); height: auto; aspect-ratio: 1.85; object-fit: cover; border-radius: .65rem; }
-
-.profielkop .rubriekprent { display: block; width: min(100%, 20rem); height: auto; aspect-ratio: 1.85; object-fit: cover; border-radius: .65rem; }

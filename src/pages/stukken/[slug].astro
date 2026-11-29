@@ -3,7 +3,6 @@ import { z } from 'zod';
 import Site from '../../layouts/Site.astro';
 import { dorpspaginas, dorpspad } from '../../lib/dorp';
 import { dorpsbeeld } from '../../lib/dorpsbeelden';
-import { pad } from '../../lib/paden';
 import { maakDorpsweergave } from '../../lib/dorp-markdown.mjs';
 import '../../css/dorpsarchief.css';
 export function getStaticPaths() {
@@ -30,21 +29,20 @@ export function getStaticPaths() {
   });
 }
 const { stuk, pagina } = Astro.props;
-const beeld = dorpsbeeld(pagina.oudpad);
+const beeld = pagina.beeld ?? dorpsbeeld(pagina.oudpad);
 const tekst = maakDorpsweergave(import.meta.env.BASE_URL)(stuk.inhoud);
 ---
 
-<Site titel={stuk.titel + ' · 3012WD'}>
+<Site kopbeeld={beeld} titel={stuk.titel + ' · 3012WD'}>
   <article class="dorpsartikel">
     <nav class="dorpskruimels" aria-label="Kruimelpad">
       <a href={dorpspad(pagina.oudpad)}>{pagina.titel}</a>
     </nav>
-    <header class="kop-met-tekening">
+    <header class="artikelkop">
       <div>
         <p class="dorpsrubriek">{stuk.rubriek}</p>
         <h1>{stuk.titel}</h1>
       </div>
-      <img src={pad(beeld.bestand)} width="340" height="185" alt={beeld.alt} />
     </header>
     <div class="brontekst" set:html={tekst} />
   </article>

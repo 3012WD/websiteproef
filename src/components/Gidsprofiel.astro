@@ -2,12 +2,15 @@
 import Site from '../layouts/Site.astro';
 import {pad} from '../lib/paden';
 import {profielHtml} from '../lib/gidsweergave.mjs';
+import {profielprent} from '../lib/dorpsbeelden';
 import '../css/buurtportaal.css';
 const {profiel}=Astro.props;
 const fotos=(profiel.fotos||[]).map(f=>({...f,url:pad('gidsvoorbeelden/'+f.bestand+'.webp')}));
+const foto = profiel.indeling === 'breed' ? fotos[0] : undefined;
+const kopbeeld = foto ? { ...foto, bestand: 'gidsvoorbeelden/'+foto.bestand+'.webp' } : profielprent(profiel.soort, profiel.categorie);
 const claim=profiel.voorbeeld?'':pad('buurtportaal/?actie=claim&profiel='+profiel.id);
 ---
-<Site titel={profiel.titel+' · 3012WD'}><article class="breedte binnenpagina organisatieprofiel" data-basisprofiel={profiel.voorbeeld?'':profiel.id} set:html={profielHtml(profiel,{fotos,activiteiten:profiel.voorbeeldactiviteiten,claim,bron:!profiel.voorbeeld})}></article></Site>
+<Site kopbeeld={kopbeeld} titel={profiel.titel+' · 3012WD'}><article class="breedte binnenpagina organisatieprofiel" data-basisprofiel={profiel.voorbeeld?'':profiel.id} set:html={profielHtml(profiel,{fotos,activiteiten:profiel.voorbeeldactiviteiten,claim,bron:!profiel.voorbeeld})}></article></Site>
 <script>
  import {api,leesPubliekeBijdragen} from '../lib/portaal-publiek.mjs';
  import {bedienKaart} from '../lib/gidsweergave.mjs';

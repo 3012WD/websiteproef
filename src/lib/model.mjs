@@ -10,13 +10,18 @@ const tijd = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 const leeg = waarde => waarde == null || (typeof waarde === 'string' && waarde.trim() === '');
 const zonderLegeWaarde = waarde => leeg(waarde) ? undefined : waarde;
 const optioneel = veld => z.preprocess(zonderLegeWaarde, veld.optional());
-const optioneelBeeld = z.preprocess(waarde => {
+function zonderLeegBeeld(waarde) {
   if (leeg(waarde)) return undefined;
   if (typeof waarde === 'object' && !Array.isArray(waarde) &&
       Object.keys(waarde).every(sleutel => ['bestand', 'alt'].includes(sleutel)) &&
       leeg(waarde.bestand) && leeg(waarde.alt)) return undefined;
   return waarde;
-}, afbeelding.optional());
+}
+const optioneelBeeld = z.preprocess(zonderLeegBeeld, afbeelding.optional());
+const dorpsillustratie = z.object({
+  bestand: z.string().regex(/^\/(?:media|illustraties(?:\/(?:kaarten|koppen))?)\/[a-zA-Z0-9_-]+\.(?:png|webp|jpe?g|avif)$/),
+  alt: tekst,
+});
 
 const basis = z.object({ oefening: optioneel(z.boolean()), titel: tekst, intro: tekst, beeld: optioneelBeeld });
 const verhaalblok = z.discriminatedUnion('type', [
@@ -72,6 +77,15 @@ const startblok = z.union([
 ]);
 
 export const schema = {
+  dorp: z.object({
+    titel: tekst,
+    oudpad: z.string().regex(/^\/(?:[\p{Ll}0-9-]+\/)*[\p{Ll}0-9-]+$/u),
+    inhoud: z.string(),
+    beeld: z.preprocess(zonderLeegBeeld, dorpsillustratie.optional()),
+    galerij: z.preprocess(zonderLegeWaarde, z.array(dorpsillustratie.extend({
+      bijschrift: optioneel(z.string()),
+    })).default([])),
+  }),
   activiteit,
   dossier,
   werkgroep,

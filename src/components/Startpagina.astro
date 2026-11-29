@@ -12,7 +12,7 @@ import { isZichtbaar } from '../lib/model.mjs';
 import { pad } from '../lib/paden';
 import { dorpspaginas } from '../lib/dorp';
 import { maakDorpsweergave } from '../lib/dorp-markdown.mjs';
-const { stijl = startpagina.heroStijl } = Astro.props;
+
 import {werkgroepen,gidsen,dossiers} from '../lib/dorpsnavigatie';
 const publiek=(k)=>k.soort==='dorpspagina'||!vind(k.soort,k.pagina).oefening;
 const brontekst=dorpspaginas.find(p=>p.oudpad==='/3012wd')!.inhoud;
@@ -20,11 +20,11 @@ const introductie=brontekst.split(/\n\s*\n/).find(blok=>blok.trim() && !/^[#>-]/
 const kortWelkom=maakDorpsweergave(import.meta.env.BASE_URL)(introductie);
 const blokken=startpagina.blokken.filter(b=>isZichtbaar(b));
 ---
-<Site>
+<Site startpagina>
   {!blokken.some(b=>b.type==='beeldheader') && <h1 class="verborgen">3012WD</h1>}
   {blokken.map((blok,i)=>{
     switch(blok.type){
-      case 'beeldheader': return <Dorpsbeeld stijl={stijl} video={Astro.props.stijl ? undefined : startpagina.heroVideo} eigen={Astro.props.stijl ? undefined : startpagina.eigenDorpsbeeld} mobiel={Astro.props.stijl ? undefined : startpagina.eigenDorpsbeeldMobiel} eerste={blokken.findIndex(b=>b.type==='beeldheader')===i}/>;
+      case 'beeldheader': return <Dorpsbeeld video={startpagina.heroVideo} eigen={startpagina.eigenDorpsbeeld} mobiel={startpagina.eigenDorpsbeeldMobiel} eerste={blokken.findIndex(b=>b.type==='beeldheader')===i}/>;
       case 'agenda': return <div class="breedte dorpsintro">
         <section class="begroeting"><h2>Welkom bij <em>3012WD</em></h2>
           <div set:html={kortWelkom}/>
@@ -34,12 +34,12 @@ const blokken=startpagina.blokken.filter(b=>isZichtbaar(b));
       </div>;
       case 'uitgelicht': {
         const eigen=blok.kaarten.filter(publiek);
-        return <>{eigen.length>0 && <section class="dorpsnieuws"><div class="breedte"><div class="rijtitel"><h2>Uit ons dorp</h2><a class="tekstlink" href={pad('dorp/')}>Alle dorpspagina’s <Icoon naam="pijl" maat={17}/></a></div><div class="verhalen">{eigen.map(k=><Redactiekaart stijl={stijl} keuze={k}/>)}</div></div></section>}<AgendaKaarten/></>;
+        return <>{eigen.length>0 && <section class="dorpsnieuws"><div class="breedte"><div class="rijtitel"><h2>Uit ons dorp</h2><a class="tekstlink" href={pad('dorp/')}>Alle dorpspagina’s <Icoon naam="pijl" maat={17}/></a></div><div class="verhalen">{eigen.map(k=><Redactiekaart keuze={k}/>)}</div></div></section>}<AgendaKaarten/></>;
       }
       case 'affiche': {const p=vind('activiteit',blok.activiteit);return !p.oefening && <div class="breedte blok"><Affiche activiteit={p} bijschrift={blok.bijschrift}/></div>;}
       case 'artikels': {
         const rijen=blok.rijen.map(r=>({...r,kaarten:r.kaarten.filter(publiek)})).filter(r=>r.kaarten.length);
-        return rijen.length>0 && <section class="breedte blok"><h2>{blok.titel}</h2>{rijen.map(r=><div class:list={['artikelrij',r.indeling]} style={'--kaarten:'+r.kaarten.length}>{r.kaarten.map(k=><Redactiekaart stijl={stijl} keuze={k} variant={r.indeling==="beeld-naast" && r.kaarten.length===1?"naast":""}/>)}</div>)}</section>;
+        return rijen.length>0 && <section class="breedte blok"><h2>{blok.titel}</h2>{rijen.map(r=><div class:list={['artikelrij',r.indeling]} style={'--kaarten:'+r.kaarten.length}>{r.kaarten.map(k=><Redactiekaart keuze={k} variant={r.indeling==="beeld-naast" && r.kaarten.length===1?"naast":""}/>)}</div>)}</section>;
       }
       case 'werkgroepen': return <section class="breedte dorpsteams"><h2>Onze werkgroepen</h2><div class="kennismaking">{werkgroepen.map(g=><article><img loading="lazy" width="640" height="340" src={pad(g.beeld)} alt={g.alt}/><h3><a href={pad('dorp/werkgroepen/'+g.slug+'/')}>{g.titel}</a></h3><p>{g.intro}</p><address><strong>{g.naam}</strong><a href={'mailto:'+g.mail}>{g.mail}</a></address></article>)}</div></section>;
       case 'dorpsgids':return <section class="breedte gidsblok"><h2>Ons dorp</h2><div class="kennismaking gidskaarten">{gidsen.map(g=><article><img loading="lazy" width="640" height="340" src={pad(g.beeld)} alt={g.alt}/><h3><a href={pad(g.route)}>{g.titel}</a></h3><p>{g.intro}</p></article>)}</div><Ondernemerslogos stand={startpagina.logostrook}/></section>;

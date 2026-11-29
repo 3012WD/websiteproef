@@ -21,11 +21,17 @@ try {
         catch { return beeld.currentSrc; }
       }))).filter(Boolean));
     assert.deepEqual(gebroken, [], route);
+    if (!route.startsWith('beheer/')) {
+      assert.equal(await pagina.locator('main h1').count(), 1, route);
+      assert.equal(await pagina.locator('[data-paginabeeld]').count(), route ? 1 : 0, route);
+    }
+    assert.equal(await pagina.locator('body a[href*="/beeldrechten/"],body a[href*="/beeldbronnen/"]').count(), 0, route);
   }
   if (uitvoer) await mkdir(uitvoer, { recursive: true });
   for (const [naam, width, height] of [['desktop',1440,950],['mobiel',390,844],['klein',320,740]]) {
     await pagina.setViewportSize({width,height});
     await bezoek('');
+    const dorpsbeeld = await pagina.locator('[data-dorpsbeeld]').boundingBox();
     assert.equal(await pagina.locator('main h1').innerText(),'3012WD');
     assert.equal(await pagina.locator('.verhalen .dorpskaart').count(),3);
     const geenOverloop = () => pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
@@ -41,13 +47,25 @@ try {
     assert.equal(await pagina.evaluate(()=>document.documentElement.style.fontSize),'115%');
     assert.ok(await geenOverloop(),naam+' overloop na vergroten');
     await pagina.getByRole('button',{name:'Kleinere letters'}).click();
+    await bezoek('dorpscafe/');
+    const kopbeeld = await pagina.locator('[data-paginabeeld] img').boundingBox();
+    assert.ok(Math.abs(kopbeeld.width - dorpsbeeld.width) < 2, naam + ' breedte van de paginakop');
+    assert.ok(kopbeeld.height / dorpsbeeld.height >= .6 && kopbeeld.height / dorpsbeeld.height <= .75, naam + ' hoogte van de paginakop');
+    assert.ok(await geenOverloop(), naam + ' horizontale overloop op de evenementpagina');
   }
   await pagina.getByRole('button',{name:'Donker thema inschakelen'}).click();
   await bezoek('agenda/');
   assert.equal(await pagina.locator('html').getAttribute('data-thema'),'donker');
   await pagina.getByRole('button',{name:'Licht thema inschakelen'}).click();
-  for (const route of ['beeldrechten/', 'dorp/', 'privacy/', 'dorp/activiteiten/buurtmoestuin/', 'lid-worden/', 'vrijwilliger/', 'vragen/', 'ondernemers/', 'verenigingen/', 'buurtportaal/', 'nieuwsbrief/']) {
+  assert.equal((await context.request.get(new URL('beeldrechten/', basis).href)).status(), 404);
+  for (const route of ['dorp/', 'privacy/', 'dorp/activiteiten/buurtmoestuin/', 'lid-worden/', 'vrijwilliger/', 'vragen/', 'ondernemers/', 'verenigingen/', 'buurtportaal/', 'nieuwsbrief/']) {
     await bezoek(route);
+  }
+  for (const route of ['ondernemers/voorbeeld/', 'verenigingen/voorbeeld/']) {
+    await bezoek(route);
+    const afbeeldingen = pagina.locator('main figure');
+    assert.ok(await afbeeldingen.count() >= 2, route);
+    assert.doesNotMatch(await afbeeldingen.allTextContents().then(teksten => teksten.join(' ')), /fotobron|CC BY|Wikimedia|Panoramax|Onroerend Erfgoed/i);
   }
   await bezoek('');
   assert.equal(await pagina.locator('.kennismaking article').count(), 7);

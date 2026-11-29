@@ -6,6 +6,11 @@ import { cmsConfiguratie } from '../src/lib/cms.mjs';
 
 const leesJson = (pad) => JSON.parse(readFileSync(new URL(pad, import.meta.url), 'utf8'));
 const matrix = leesJson('../src/data/migratie.json');
+test('Een kop in de redactionele tekst blijft onder de paginatitel staan', () => {
+  const html = maakDorpsweergave()('# Een tussenkop\n\n### Een detail');
+  assert.match(html, /<h2>Een tussenkop<\/h2>/);
+  assert.match(html, /<h3>Een detail<\/h3>/);
+});
 const bronpaginas = matrix.map((item) => leesJson('../redactie/dorp/' + item.bestand + '.json'));
 const bijlagen = readdirSync(new URL('../redactie/stukken/', import.meta.url)).map((bestand) => ({
   slug: bestand.replace(/\.json$/, ''),

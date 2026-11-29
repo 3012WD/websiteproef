@@ -52,7 +52,7 @@ const lokaal = import.meta.env.DEV;
       CMS.registerPreviewTemplate('hoofdpagina', ({ entry, getAsset }) => {
         const data = entry.getIn(['data'])?.toJS();
         return html`<div class="wd-preview wd-startvoorbeeld"><div class="wd-menubalk">3012WD · Wilsele-Dorp</div>${(data?.blokken ?? []).map((blok) => {
-          if (blok.type === 'beeldheader') return html`<div class="wd-beeld"><img alt="Dorpscollage" src=${data.eigenDorpsbeeld?.bestand ? (getAsset(data.eigenDorpsbeeld.bestand)?.url || site + data.eigenDorpsbeeld.bestand.replace(/^\//,'')) : site + 'illustraties/' + (data.heroStijl || 'vlak') + '.webp'} /><strong>3012WD</strong><small>Vrijwilliger worden</small></div>`;
+          if (blok.type === 'beeldheader') return html`<div class="wd-beeld"><img alt="Dorpscollage" src=${data.eigenDorpsbeeld?.bestand ? (getAsset(data.eigenDorpsbeeld.bestand)?.url || site + data.eigenDorpsbeeld.bestand.replace(/^\//,'')) : site + 'illustraties/vlak.webp'} /><strong>3012WD</strong><small>Vrijwilliger worden</small></div>`;
           if (blok.type === 'agenda') return html`<div class="wd-kolommen"><div><b>3012WD</b><p>Onafhankelijk bewonersplatform</p></div><div><b>Dorpsagenda</b></div><div><b>Dorpsdossiers</b></div></div>`;
           if (blok.type === 'uitgelicht') return html`<section class="wd-blok"><h2>Uit het dorp</h2><div class="wd-voorbeeldkaarten">${(blok.kaarten || []).map(kaart)}</div></section>`;
           if (blok.type === 'artikels') return html`<section class="wd-blok"><h2>${blok.titel}</h2>${(blok.rijen || []).map(rij => html`<div class=${'wd-voorbeeldkaarten wd-' + rij.indeling}>${(rij.kaarten || []).map(kaart)}</div>`)}</section>`;
@@ -66,9 +66,9 @@ const lokaal = import.meta.env.DEV;
         CMS.registerPreviewTemplate(naam, ({ entry, getAsset, widgetFor }) => {
           const data = entry.getIn(['data'])?.toJS();
           const bestand = data?.beeld?.bestand;
-          return html`<article class="wd-preview"><div class=${data?.indeling === 'naast' ? 'wd-naast' : ''}>
-            <div><h1>${data?.titel}</h1><p>${data?.intro}</p></div>
-            ${bestand && data?.indeling !== 'tekst' ? html`<img src=${getAsset(bestand)?.url ?? bestand} alt=${data.beeld.alt ?? ''} />` : ''}</div>
+          return html`<article class="wd-preview">
+            ${bestand && html`<img class="wd-paginakop" src=${getAsset(bestand)?.url || site + bestand.replace(/^\//,'')} alt=${data.beeld.alt ?? ''} />`}
+            <h1>${data?.titel}</h1><p>${data?.intro}</p>
             ${widgetFor('blokken')}</article>`;
         });
       }

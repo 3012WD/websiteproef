@@ -8,6 +8,9 @@ export function maakDorpsweergave(basis = '/') {
   const lokaal = basis.replace(/\/$/, '');
   const markdown = new MarkdownIt({ html: false, linkify: false, typographer: false });
   markdown.disable('image');
+  markdown.core.ruler.after('block', 'paginatitel', ({ tokens }) => {
+    for (const token of tokens) if (token.tag === 'h1') token.tag = 'h2';
+  });
   markdown.validateLink = (waarde) => {
     if (waarde.startsWith('mailto:')) {
       const match = /^mailto:([^?]+)(?:\?subject=[^&]*)?$/i.exec(waarde);

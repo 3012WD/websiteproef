@@ -1,8 +1,6 @@
 .dorpscafe {margin-block:1.25rem 4rem}
 .cafe-terug {display:inline-block;margin:0 0 1rem}
-.cafe-kop {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.08fr);align-items:stretch;border:1px solid var(--lijn);background:var(--papier);border-radius:1.2rem;overflow:hidden}
-.cafe-kop>div {padding:clamp(1.25rem,3.25vw,3.2rem)}
-.cafe-kop>img {width:100%;height:100%;min-height:21rem;max-height:36rem;object-fit:cover;object-position:50% 56%}
+.cafe-kop {max-width:66rem;border-bottom:1px solid var(--lijn);padding-bottom:1.3rem}
 .cafe-kop h1 {font-size:clamp(3rem,7.2vw,6rem);line-height:1.03;letter-spacing:-.065em;margin:.15em 0}
 .cafe-datum {color:var(--accent);font-weight:750;margin:0}
 .cafe-datum::first-letter {text-transform:uppercase}
@@ -26,4 +24,4 @@
 .cafe-galerij img {width:100%;height:clamp(14rem,22vw,22rem);object-fit:contain;background:var(--papier);border:1px solid var(--lijn);border-radius:.75rem}
 .cafe-galerij figcaption {font-size:.94em;color:var(--sub);margin:.4rem .15rem}
 .cafe-status {font-weight:750;color:var(--accent)}
-@media(max-width:47rem){.cafe-kop,.cafe-programma{grid-template-columns:1fr}.cafe-kop>img{min-height:0;max-height:21rem;aspect-ratio:4/3;object-fit:cover}.cafe-programma{gap:1.2rem}.cafe-galerij img{height:auto;max-height:28rem}}
+@media(max-width:47rem){.cafe-programma{grid-template-columns:1fr}.cafe-programma{gap:1.2rem}.cafe-galerij img{height:auto;max-height:28rem}}

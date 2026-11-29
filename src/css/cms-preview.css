@@ -16,3 +16,5 @@
 .wd-voorbeeldkaarten {margin:.45rem 0;font-size:.85rem}
 .wd-kaart-breed>:first-child {flex:2}
 .wd-affiche {background:#efd8a8}
+
+.wd-preview img.wd-paginakop { display: block; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; border-radius: .6rem; }
