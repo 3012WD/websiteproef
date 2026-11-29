@@ -4,7 +4,7 @@
 
 De klikbare Astro-proef gebruikt Samen Het Onderdijks als referentie voor de compacte navigatie boven de grote afgeronde beeldheader, het kaartlogo, de vrijwilligerspin en de korte inhoudsblokken. Op 28 november 2026 koos de vereniging direct onder de collage haar eigen voorstelling, Agenda en Dorpsdossiers. Werkgroepen, activiteiten, de verenigingen- en ondernemersgids en nieuwsbrief krijgen een eigen ingang. De agenda opent als datumlijst en heeft ook een maandkalender. Dezelfde publicatie levert de activiteit, kaarten en agenda-export. [Websiteproef](WEBSITEPROEF.md) · [Samen Het Onderdijks](https://hetonderdijks.nl/)
 
-De eerste oplevering toont bestaande tekst in een nieuwe organisatie en vormgeving. Voor de 57 oorspronkelijke pagina’s bestaan leesversies, oude ingangen en een doorzoekbare index. Namen in de verenigingenlijst blijven historische bronvermeldingen tot een bevoegde vertegenwoordiger zich meldt. Afgeschermde contactkolommen, foto’s en bijlagen hebben een behandeling per bron. Oefenactiviteiten horen in de proefomgeving. [Inhoudsmigratie](INHOUDSMIGRATIE.md)
+De eerste oplevering toont bestaande tekst in een nieuwe organisatie en vormgeving. Van de 57 oorspronkelijke pagina’s zijn 45 openbaar en doorzoekbaar. Twaalf verborgen bronpagina’s zijn uitsluitend voor de bevoegde redactie opgenomen in het private archief. Namen in de verenigingenlijst blijven historische bronvermeldingen tot een bevoegde vertegenwoordiger zich meldt. Afgeschermde contactkolommen, foto’s en bijlagen hebben een behandeling per bron. Oefenactiviteiten horen in de proefomgeving. [Inhoudsmigratie](INHOUDSMIGRATIE.md)
 
 ## Volgorde van het vervolg
 

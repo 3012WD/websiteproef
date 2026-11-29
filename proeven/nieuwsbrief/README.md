@@ -1,4 +1,14 @@
-# Nieuwsbriefproef in de verenigingsomgeving
+# Nieuwsbriefbeheer voor 3012WD
+
+## Inschrijvingen op de vernieuwde site
+
+Het inschrijf- en afmeldformulier op de website verstuurt via een afzonderlijke Google Apps Script-webapp. Het script gebruikt het afgeschermde tabblad **Inschrijvingen**. Een inschrijving wordt actief nadat de eigenaar van het adres de bevestigingslink opent en zijn keuze bevestigt. Een afmelding vraagt ook een afzonderlijke bevestiging. Persoonlijke links zijn alleen bestemd voor de ontvanger.
+
+De GitHub Actions-variabele `PUBLIC_NIEUWSBRIEF_FORMULIER` bevat de openbare uitvoerings-URL van deze webapp. Alleen het Apps Script bevat de verwijzing naar het private Google-register. In de scriptinstellingen opent `MODUS=publiek` het formulier voor alle geldige adressen. Zonder die instelling blijft de webapp beperkt tot `TESTADRESSEN`.
+
+Zolang de oude Google Site haar eigen formulieren gebruikt, volgt de nieuwsbriefbeheerder ook de nieuwe antwoorden in die twee formulieren op. Controleer vooral afmeldingen vóór een verzending. De datum van een antwoord en eerdere afmeldingen blijven bewaard bij de bron. Gebruik de privécontrolelijst voor twijfelgevallen.
+
+## Interne verzendproef en campagnevoorbereiding
 
 De proef leest een gezamenlijk Google-document, zet de titel en alinea’s om naar een uniforme mail en controleert de versie die een verzender zelf heeft ontvangen. Twee bevoegde vrijwilligers kunnen dit onafhankelijk doen. Het formulier registreert bevestigingen en afmeldingen in Google. De bestaande nieuwsbriefpagina verwijst tijdens de proef naar de werkende verenigingsroute. De Google-aanvraag is op 28 november 2026 ingediend. Activering, identiteit van de afzender, werkelijk quotum en ontvangst vragen een proef in de verenigingsomgeving.
 

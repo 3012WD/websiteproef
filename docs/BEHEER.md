@@ -1,6 +1,14 @@
 # Beheer en overdracht
 
-## Stand op 28 november 2026
+## Actuele overdracht · 29 november 2026
+
+De vernieuwde site staat op [GitHub Pages](https://3012wd.github.io/websiteproef/). Voor wijzigingen aan een werkgroep, een praktisch dossier of de agenda start de redactie bij [Websitebeheer](https://3012wd.github.io/websiteproef/beheer/). De 45 openbare dorpspagina’s, 50 dossierstukken en het private archief zijn beschreven in [Inhoudsmigratie](INHOUDSMIGRATIE.md). Het portaal gebruikt de afzonderlijke openbare Worker met de 30 bestaande verenigingen. [Profielaanvragen, moderatie en herstel](../proeven/buurtportaal/README.md).
+
+De [QR-ingang op het eigen domein](https://www.3012wd.be/dorpscafe-2026) leidt met één klik naar de evenementpagina. De [drukwerkhandleiding](../scripts/drukwerk/LEESMIJ.md) beschrijft hoe de affiche wordt herbouwd bij een redactionele wijziging. De evenementpagina en de gedownloade A4-, A3- en webversie zijn gecontroleerd na de vervanging van de petanquetekening.
+
+De vereniging beslist nog over de omschakeling van het volledige domein en de eerste nieuwsbriefcampagne. Eigen dorpsfoto’s kunnen de tijdelijke goedgekeurde openingscollage later vervangen.
+
+## Historische stand op 28 november 2026
 
 | Onderdeel | Uitgevoerd en getoetst | Eerstvolgende stap en eigenaar |
 | --- | --- | --- |
@@ -69,3 +77,5 @@ De verenigingsaccount heeft op het bestaande domein een extra, verborgen topnive
 ## 29 november 2026 · petanque op de evenementpagina en de affiche
 
 Op verzoek van de vereniging is de sterk verzadigde petanqueprent vervangen. De nieuwe pentekening volgt de groepsfoto op de echte baan, met de witte pastorij en de kerktoren erachter. De hoge-resolutieversie in de private mediamap voedt de evenementpagina en de beide drukformaten. De QR-code is opnieuw softwarematig uit beide herbouwde PDF’s en het webbeeld gelezen en wijst naar de gepubliceerde dorpscafé-ingang. Bij een nieuwe versie van een evenementbeeld of affiche verandert de bestandslink zodat eerder gedownloade afbeeldingen in de browser worden vernieuwd.
+
+**29 november 2026 · nieuwsbriefbeheer.** De actieve lijst, aan- en afmeldformulieren en bijbehorende antwoordbladen zijn onder de verenigingsaccount vergeleken. Het bestaande private register telt 348 actieve adressen en 28 afgemelde adressen. Alle 376 geïmporteerde regels zijn in de Google-spreadsheet herlezen en met de afleiding vergeleken. De 24 twijfelgevallen staan apart op het private controletabblad. Aanmeldingsdatums en toestemmingen zijn alleen uit een beschikbare bron overgenomen. De publieke formuliermodus is ingeschakeld na de migratie. Er gingen uitsluitend de twee afgesproken testmails naar de verenigingsmailbox. Zolang op het oude domein ook de oude formulieren actief zijn, controleert de nieuwsbriefbeheerder hun nieuwe reacties vóór een verzending. [Beheer van het formulier](../proeven/nieuwsbrief/README.md)

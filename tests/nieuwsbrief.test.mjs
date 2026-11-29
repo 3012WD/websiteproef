@@ -37,7 +37,7 @@ function proef() {
     const code = brieven[0].body.split('code=')[1];
     publiek.doPost({parameter:{actie:'bevestigen',code}});
   }
-  return {stand,intern,publiek,brieven,rijen,aanmelden};
+  return {stand,intern,publiek,brieven,rijen,aanmelden,config};
 }
 test('Inschrijving vraagt afzonderlijke bevestiging en een linkscanner kan niet afmelden',()=>{
   const {publiek,brieven,rijen} = proef();
@@ -107,4 +107,24 @@ test('Een ingeschreven tester kan de persoonlijke afmeldlink één keer per uur 
   assert.ok(brieven.at(-1).body.endsWith('?actie=afmelden&code=' + rijen[1][7]));
   const vreemd = publiek.doPost({parameter:{actie:'uitschrijflink',adres:'vreemd@example.test'}});
   assert.equal(vreemd.html,publiek.doPost(vraag).html);
+});
+
+test('Het publieke formulier aanvaardt een nieuw adres pas met toestemming en houdt de bevestiging afzonderlijk',()=>{
+  const {config,publiek,brieven,rijen} = proef();
+  config.set('MODUS','publiek');
+  const post = p => publiek.doPost({parameter:p});
+  const aanvraag = {actie:'aanvragen',adres:'Nieuw@example.test'};
+  post(aanvraag);
+  post({...aanvraag,adres:'ongeldig',toestemming:'ja'});
+  assert.equal(brieven.length,0);
+  post({...aanvraag,toestemming:'ja'});
+  assert.equal(brieven.length,1);
+  assert.equal(brieven[0].to,'nieuw@example.test');
+  assert.equal(rijen[1][1],'in afwachting');
+  post({actie:'bevestigen',code:brieven[0].body.split('code=')[1]});
+  assert.equal(rijen[1][1],'actief');
+  post({actie:'uitschrijflink',adres:aanvraag.adres});
+  assert.equal(brieven.length,2);
+  post({actie:'afmelden',code:brieven[1].body.split('code=')[1]});
+  assert.equal(rijen[1][1],'afgemeld');
 });

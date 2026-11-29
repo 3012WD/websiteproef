@@ -116,7 +116,7 @@ const rubriekprenten = {
   'Sport en beweging': 'kaarten/sociaal',
   'Welzijn en solidariteit': 'kaarten/algemeen',
   'Natuur en voeding': 'moestuin-pastorij',
-  'Jeugd en onderwijs': 'voedselbos-plan',
+  'Jeugd en onderwijs': 'voedselbos-moerbei',
   'Cultuur en erfgoed': 'kerk-dorp',
   'Levensbeschouwing': 'kerk-dorp',
 };
