@@ -33,6 +33,14 @@ const bronnen = await Promise.all(inhoudsmappen.map(async (map) => {
   }
 }));
 const media = await leesMap('public/media', medianaam, 8_000_000);
+// Oudere inhoudscommits gebruiken de gebundelde privacytekst.
+const privacypad = 'redactie/vaste-paginas/privacy.json';
+const privacybron = await stat(join(bron, privacypad)).catch(fout => {
+  if (fout.code !== 'ENOENT') throw fout;
+});
+if (privacybron && (!privacybron.isFile() || privacybron.size > 200_000)) {
+  throw new Error('Ongeldig redactiebronbestand voor Privacy.');
+}
 
 for (const [map, bestanden] of bronnen) {
   if (!bestanden) continue;
@@ -40,6 +48,7 @@ for (const [map, bestanden] of bronnen) {
   await mkdir(map, { recursive: true });
   for (const naam of bestanden) await copyFile(join(bron, map, naam), join(map, naam));
 }
+if (privacybron) await copyFile(join(bron, privacypad), privacypad);
 for (const naam of media) {
   if (['vaart-bellefroid.webp', 'vaart-bellefroid-mobiel.webp'].includes(naam)) continue;
   await copyFile(join(bron, 'public/media', naam), join('public/media', naam));

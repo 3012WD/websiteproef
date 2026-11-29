@@ -65,8 +65,10 @@ const lokaal = import.meta.env.DEV;
           return html`<section class="wd-blok"><h2>${labels[blok.type] || blok.type}</h2>${blok.type === 'dorpsgids' && data.logostrook !== 'verborgen' ? html`<p>Ondernemerslogo’s · ${data.logostrook}</p>` : ''}</section>`;
         })}</div>`;
       });
-      CMS.registerPreviewTemplate('dorp', ({ entry, widgetFor }) => html`<article class="wd-preview">
-        <h1>${entry.getIn(['data', 'titel'])}</h1>${widgetFor('inhoud')}</article>`);
+      for (const naam of ['dorp', 'privacy']) {
+        CMS.registerPreviewTemplate(naam, ({ entry, widgetFor }) => html`<article class="wd-preview">
+          <h1>${entry.getIn(['data', 'titel'])}</h1>${widgetFor('inhoud')}</article>`);
+      }
       for (const naam of ['activiteiten', 'dossiers', 'werkgroepen']) {
         CMS.registerPreviewTemplate(naam, ({ entry, getAsset, widgetFor }) => {
           const data = entry.getIn(['data'])?.toJS();

@@ -88,6 +88,11 @@ export function cmsConfiguratie({ backend, site }) {
           startpagina,
         ] },
       ] },
+      { name: 'vaste-paginas', label: 'Vaste pagina’s', files: [
+        { name: 'privacy', label: 'Privacy', file: 'redactie/vaste-paginas/privacy.json', format: 'json', fields: [
+          veld('titel', 'Titel'), veld('inhoud', 'Inhoud', 'markdown'),
+        ] },
+      ] },
       { ...verzameling('dorp', 'Bestaande dorpspagina’s', [
         veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), beeld('beeld'), veld('inhoud', 'Inhoud', 'markdown'),
         veld('galerij','Getekende beelden','list',{required:false,fields:[veld('bestand','Tekening','image',{hint:beeldhulp}),veld('alt','Alternatieve tekst'),veld('bijschrift','Bijschrift','string',{required:false})]}),

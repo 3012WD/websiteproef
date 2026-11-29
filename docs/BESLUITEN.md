@@ -47,3 +47,5 @@ De tweede vergelijking leidde tot de keuze voor de startpagina van Samen Het Ond
 **29 november 2026 · vereniging en redactie.** De publieke subpagina’s krijgen een lagere panoramische beeldkop. De drie oorspronkelijke tuinbeelden zijn herwerkt in de vastgelegde huisstijl. Nieuwe illustraties worden rechtstreeks vergeleken met het vaste stijlblad van de goedgekeurde dorpscollage. De voettekening krijgt zachtere overgangen tussen haar bestaande aanzichten. De zoekpagina voor de dorpsinhoud heet Inhoud van de website.
 
 **29 november 2026 · vereniging en redactie.** Geef iedere zelfstandige publieke subpagina een eigen inhoudelijk passend hoofdbeeld. Ingangen naar hetzelfde evenement gebruiken de gekozen affiche- of activiteitstekening. De nieuwe bronfoto’s leveren ook de carrousel op de homepage. De oorspronkelijke schoolnaam blijft in de illustratie van Bleydenberg leesbaar en de tijdelijke nadarafsluitingen zijn verwijderd.
+
+**29 november 2026 · webredactie.** Privacy krijgt de ingang **Vaste pagina’s** in Websitebeheer zodat redacteurs de publiekstekst kunnen terugvinden en aanpassen. Het bestuur beoordeelt wijzigingen aan die tekst.

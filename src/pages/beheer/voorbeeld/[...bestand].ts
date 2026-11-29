@@ -11,6 +11,7 @@ export function getStaticPaths() {
     .filter((naam) => /^[a-zA-Z0-9_-]+\.(webp|avif|png|jpe?g|mp4|webm)$/.test(naam))
     .map((naam) => 'public/media/' + naam);
   const paden = [...inhoud, ...media];
+  paden.push('redactie/vaste-paginas/privacy.json');
   return [
     { params: { bestand: 'manifest.json' }, props: { manifest: paden } },
     ...paden.map((bestand) => ({ params: { bestand }, props: { bestand } })),
