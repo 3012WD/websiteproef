@@ -39,3 +39,5 @@ De tweede vergelijking leidde tot de keuze voor de startpagina van Samen Het Ond
 **29 november 2026 · vereniging.** De acht gesimuleerde themabeelden zijn afgewezen omdat ze afwijken van de tekenstijl van de dorpscollage. De goedgekeurde dorpscollage blijft de referentie. Voor WD Milieu is een uitsnede van de vijveroever naast het origineel voorgelegd. De keuze voor toekomstige kaartillustraties staat open.
 
 **29 november 2026 · vereniging.** Het kaartbeeld van WD Milieu is goedgekeurd. De andere kaarten krijgen eigen, thematisch passende illustraties in dezelfde huisstijl. De locatiebeelden volgen bronnen van de vereniging of een geografisch gecontroleerd aanzicht.
+
+**29 november 2026 · vereniging.** De drie homepagekaarten onder Ons dorp tonen de illustratie, de uitleg en de link naar de gids of accommodatiepagina. Het algemene contactadres is uit deze drie kaarten verwijderd. De vier werkgroepen tonen hun eigen aanspreekpunt.

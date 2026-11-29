@@ -51,6 +51,8 @@ try {
   }
   await bezoek('');
   assert.equal(await pagina.locator('.kennismaking article').count(), 7);
+  assert.equal(await pagina.locator('.gidskaarten a[href^="mailto:"]').count(), 0);
+  assert.equal(await pagina.locator('.dorpsteams address a[href^="mailto:"]').count(), 4);
   await pagina.setViewportSize({width:1200,height:800});
   await bezoek('');
   const vlak = await pagina.locator('[data-dorpsbeeld]').boundingBox();
