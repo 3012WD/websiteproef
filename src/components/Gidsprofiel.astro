@@ -16,6 +16,6 @@ const claim=profiel.voorbeeld?'':pad('buurtportaal/?actie=claim&profiel='+profie
  bedienKaart(root);
  if(root.dataset.basisprofiel){
    try{const alle=await leesPubliekeBijdragen();const p=alle.find(r=>r.id===root.dataset.basisprofiel);if(p)tekenProfiel(root,p,alle,true);else if(api){root.replaceChildren();const kop=document.createElement('h1');kop.textContent='Dit profiel is niet beschikbaar';root.append(kop);}}
-   catch{const status=document.createElement('p');status.textContent='De oorspronkelijke vermelding is zichtbaar. Wijzigingen zijn tijdelijk niet beschikbaar.';root.append(status);}
+   catch{const status=document.createElement('p');status.textContent='Je ziet de opgeslagen vermelding. Recente wijzigingen zijn tijdelijk niet beschikbaar.';root.append(status);}
  }
 </script>

@@ -96,12 +96,20 @@ summary::-webkit-details-marker{display:none}.dorpkeus>div{position:absolute;top
 @media(max-width:35rem){.kennismaking,.kennismaking.gidskaarten{grid-template-columns:1fr}.met-script #hoofdmenu.menu-open{display:flex;align-items:stretch;flex-direction:column}.dorpkeus>div{position:static;width:100%;box-shadow:none}.toekomstrand img{max-height:none}.landschap{margin-bottom:2.1rem}}
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :where(button, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief) {
+  :where(button, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief, .kaart, .affiche, .keuzerij article, .dorpsgroepen section, .gidsdeel, .profielalbum figure) {
     transition: translate .16s ease-out, box-shadow .16s ease-out;
   }
-  :where(button:enabled, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief):hover {
+  :where(button:enabled, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief, .kaart, .affiche, .keuzerij article, .dorpsgroepen section, .gidsdeel, .profielalbum figure):hover {
     translate: 0 -2px;
   }
 }
 
 .kennismaking article > img { width: calc(100% + 2rem); max-width: none; height: auto; aspect-ratio: 1.9; object-fit: cover; margin: -1rem -1rem .9rem; }
+
+.briefkeuzes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem}
+.briefkeuzes section {padding:1.15rem;border:1px solid var(--lijn);border-radius:1rem;background:var(--papier)}
+.briefkeuzes h2 {margin-top:0}
+.briefkeuzes form {display:grid;gap:.8rem;justify-items:start}
+.briefkeuzes input[type=email] {width:100%;max-width:none;box-sizing:border-box;padding:.55rem;font:inherit;border:1px solid var(--sub);border-radius:.4rem;background:var(--papier);color:var(--inkt)}
+.briefkeuzes .brieftoestemming {display:flex;align-items:baseline;gap:.45rem}
+.briefkeuzes p {font-size:.9em;margin:0}

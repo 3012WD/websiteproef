@@ -9,7 +9,7 @@ const lokaal = !import.meta.env.PUBLIC_BUURTPORTAAL_API;
 ---
 <Site titel="Buurtportaal · 3012WD">
 <article class="breedte blok portaal" id="portaal">
-  <h1>Buurtportaal</h1>
+  <header class="kop-met-tekening"><h1>Buurtportaal</h1><img src={pad('illustraties/kaarten/algemeen.webp')} width="340" height="185" alt="Overleg rond een stratenplan van het dorp"/></header>
   <section id="aanmelden">
     <div id="lokale-start" hidden={!lokaal}><h2>Probeer het buurtportaal</h2><p>Gebruik fictieve gegevens. Je kunt in dit tabblad als bewoner iets indienen, als redacteur beoordelen en als vereniging een profiel bijwerken.</p>
     <div class="portaalacties" id="proefaccounts"></div></div>

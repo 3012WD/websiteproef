@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import Icoon from '../../components/Icoon.astro';
 import { pad } from '../../lib/paden';
 ---
-<Site titel="Lid worden · 3012WD"><section class="breedte binnenpagina"><h1>Lid worden</h1>
+<Site titel="Lid worden · 3012WD"><section class="breedte binnenpagina"><header class="kop-met-tekening"><h1>Lid worden</h1><img src={pad('media/dorpscafe-lange-tafel.webp')} width="340" height="185" alt="Een plek aan de lange tafel in de pastorij"/></header>
 <div class="keuzerij">
   <article><Icoon naam="persoon" maat={32}/><h2>Buurtaccount</h2><p>Een activiteit indienen of de pagina van je vereniging of onderneming beheren.</p><a class="knop" href={pad('buurtportaal/?actie=registreren')}>Buurtaccount maken</a></article>
   <article><Icoon naam="hart" maat={32}/><h2>Lid van de vzw</h2><p>Iedereen die zich aan de beginselverklaring houdt, kan participeren. Vraag de vzw naar de mogelijkheden om aan te sluiten.</p><a class="knop" href="mailto:3012wd@gmail.com?subject=Aanvraag%20lidmaatschap%20vzw%203012WD">Vraag het aan de vzw</a></article>

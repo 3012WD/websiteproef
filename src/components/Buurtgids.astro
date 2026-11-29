@@ -12,12 +12,12 @@ const rijen=vereniging?[...basis].sort((a,b)=>a.titel.localeCompare(b.titel,'nl-
 <Site titel={titel+' · 3012WD'}><article class="breedte binnenpagina buurtgids" data-gids={soort}>
  <header class="gidsintro"><div><h1>{titel}</h1><p>{vereniging?'Ontdek het verenigingsleven in Wilsele-Dorp en Kareelveld.':'Ontdek lokale ondernemers in Wilsele-Dorp en Kareelveld.'}</p></div>
  <div class="portaalacties"><a id="gidsportaal" class="knop" href={pad('buurtportaal/?actie=profiel&soort='+soort)}>Een profiel aanvragen</a>
- <a href={pad(gids+'/voorbeeld/')}>Bekijk een fictief voorbeeld</a></div></header>
+ <a href={pad(gids+'/voorbeeld/')}>Bekijk een fictief voorbeeld</a></div><img class="gidsprent" width="340" height="185" src={pad(vereniging?'illustraties/kaarten/verenigingen.webp':'illustraties/kaarten/handel.webp')} alt={vereniging?'Samenspel tijdens een muziekrepetitie':'Een fietsenmaker aan het werk'}/></header>
  <div class="gidsfilters"><label>Zoeken<input id="gidszoek" type="search" placeholder="Naam of trefwoord" autocomplete="off" /></label>
  <label>Categorie<select id="gidscategorie"><option value="">Alle categorieën</option>{categorieen[soort].map(c=><option>{c}</option>)}</select></label></div>
  <p id="gidsmelding" role="status">{rijen.length?rijen.length+' verenigingen':'Er zijn nog geen ondernemersprofielen gepubliceerd.'}</p>
  <ul class="gidsraster" id="gidslijst" set:html={rijen.map(p=>gidskaart(p,pad('verenigingen/'+slug(p.titel)+'/'))).join('')}></ul>
- {vereniging&&<p class="gidsbron"><a href={pad('dorp/in-ons-dorp/verenigingen/')}>Oorspronkelijke verenigingslijst</a></p>}
+ {vereniging&&<p class="gidsbron"><a href={pad('dorp/in-ons-dorp/verenigingen/')}>Verenigingen per rubriek</a></p>}
  </article></Site>
 <script>
  import basis from '../data/basisverenigingen.json';

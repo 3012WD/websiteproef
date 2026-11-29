@@ -111,6 +111,16 @@ function bezoek(p) {
   }
   return alinea(p.adres) + alinea(p.toegankelijkheid) + kaart;
 }
+const rubriekprenten = {
+  'Buurt en ontmoeting': 'kaarten/algemeen',
+  'Sport en beweging': 'kaarten/sociaal',
+  'Welzijn en solidariteit': 'kaarten/algemeen',
+  'Natuur en voeding': 'moestuin-pastorij',
+  'Jeugd en onderwijs': 'voedselbos-plan',
+  'Cultuur en erfgoed': 'kerk-dorp',
+  'Levensbeschouwing': 'kerk-dorp',
+};
+
 export function profielHtml(p, { fotos = [], activiteiten = [], claim = '', bron = false } = {}) {
   const layout = Object.hasOwn(indelingen, p.indeling) ? p.indeling : 'compact';
   const openingsbeeld = layout !== 'compact' && fotos.length ? fotos[0] : null;
@@ -135,6 +145,7 @@ export function profielHtml(p, { fotos = [], activiteiten = [], claim = '', bron
   };
   const gids = p.soort === 'vereniging' ? 'verenigingen' : 'ondernemers',
     naam = p.soort === 'vereniging' ? 'Verenigingen' : 'Ondernemers';
+  const rubriekprent = p.soort === 'ondernemer' ? 'kaarten/handel' : rubriekprenten[p.categorie] || 'kaarten/milieu';
   const kop =
     '<div><p class="gidsrubriek">' +
     onts(p.categorie || 'Overig') +
@@ -155,12 +166,13 @@ export function profielHtml(p, { fotos = [], activiteiten = [], claim = '', bron
     '">' +
     (layout === 'breed' ? figuur(openingsbeeld) : '') +
     kop +
+    (!fotos.length ? '<img class="rubriekprent" width="340" height="185" alt="" src="' + onts(portaalPad('illustraties/' + rubriekprent + '.webp')) + '"/>' : '') +
     (layout === 'naast' ? figuur(openingsbeeld) : '') +
     '</header>' +
     (p.blokken || Object.keys(bloknamen)).map((b) => sectie(bloknamen[b], delen[b])).join('') +
     (bron
       ? '<p>' +
-        a('Oorspronkelijke verenigingslijst', portaalPad('dorp/in-ons-dorp/verenigingen/')) +
+        a('Verenigingen per rubriek', portaalPad('dorp/in-ons-dorp/verenigingen/')) +
         '</p>'
       : '') +
     (claim ? '<p>' + a('Beheer van dit profiel aanvragen', claim, 'knop') + '</p>' : '') +

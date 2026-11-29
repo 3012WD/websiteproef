@@ -8,7 +8,7 @@ const groepen = gegroepeerd(redactieAgenda.filter(item => item.datum >= vandaag(
 ---
 <Site titel="Agenda · 3012WD">
   <div class="agenda-pagina breedte blok" data-volledige-agenda data-agenda={JSON.stringify(redactieAgenda)}>
-    <header><h1>Agenda</h1><a id="agenda-indienen" class="knop" href={pad('buurtportaal/?actie=activiteit')}>Activiteit indienen</a></header>
+    <header class="kop-met-tekening"><div><h1>Agenda</h1><a id="agenda-indienen" class="knop" href={pad('buurtportaal/?actie=activiteit')}>Activiteit indienen</a></div><img src={pad('illustraties/kaarten/sociaal.webp')} alt="Petanquespelers bij de pastorij" width="340" height="185"/></header>
     <nav class="agenda-keuzes" aria-label="Agendaweergave" hidden>
       <button type="button" data-lijst aria-pressed="true">Datumlijst</button>
       <button type="button" data-kalender aria-pressed="false">Maandkalender</button>

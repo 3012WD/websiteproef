@@ -51,7 +51,7 @@ Het kerkgebouw aan de Pastoor Legrandstraat heeft rood baksteenmetselwerk, licht
 
 ## Publicatie van de fotogebaseerde collage
 
-De fotocompositie en de getekende bewerking combineren vier afzonderlijke aanzichten. Hans Thomas fotografeerde de kerk voor het Agentschap Onroerend Erfgoed. Mizuna maakte het 360°-beeld van de Vaart onder de E314. Liedewij Elsen fotografeerde de Marie-Thumassite voor het Agentschap Onroerend Erfgoed. AndrDery fotografeerde de oever van Bellefroid. De montage en haar getekende afgeleide vallen onder CC BY-SA 4.0. Afzonderlijke foto’s behouden hun eigen licentie. Bij overname in een affiche of drukwerk horen de vier makers en de licentie in de drukversie of in een goed vindbaar colofon. [Fotovergelijking en individuele bronlinks](https://3012wd.github.io/websiteproef/beeldbronnen/) · [Licentie](https://creativecommons.org/licenses/by-sa/4.0/deed.nl)
+De fotocompositie en de getekende bewerking combineren vier afzonderlijke aanzichten. Hans Thomas fotografeerde de kerk voor het Agentschap Onroerend Erfgoed. Mizuna maakte het 360°-beeld van de Vaart onder de E314. Liedewij Elsen fotografeerde de Marie-Thumassite voor het Agentschap Onroerend Erfgoed. AndrDery fotografeerde de oever van Bellefroid. De montage en haar getekende afgeleide vallen onder CC BY-SA 4.0. Afzonderlijke foto’s behouden hun eigen licentie. Bij overname in een affiche of drukwerk horen de vier makers en de licentie in de drukversie of in een goed vindbaar colofon. [Bronvermelding en beeldrechten](https://3012wd.github.io/websiteproef/beeldrechten/) · [Licentie](https://creativecommons.org/licenses/by-sa/4.0/deed.nl)
 
 ## Kaartillustraties, 29 november 2026
 
