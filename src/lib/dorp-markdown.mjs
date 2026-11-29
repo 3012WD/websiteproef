@@ -1,4 +1,6 @@
 import MarkdownIt from 'markdown-it';
+import contacten from '../data/contacten.json' with { type: 'json' };
+const contactadressen = new Set(['3012wd@gmail.com', ...Object.values(contacten).map(p => p.mail)]);
 
 // Brontekst en redactietekst delen één weergave. HTML en externe afbeeldingen
 // horen niet bij het gecontroleerde tekstarchief.
@@ -7,7 +9,10 @@ export function maakDorpsweergave(basis = '/') {
   const markdown = new MarkdownIt({ html: false, linkify: false, typographer: false });
   markdown.disable('image');
   markdown.validateLink = (waarde) => {
-    if (/^mailto:3012wd@gmail\.com(?:\?subject=[^&]*)?$/i.test(waarde)) return true;
+    if (waarde.startsWith('mailto:')) {
+      const match = /^mailto:([^?]+)(?:\?subject=[^&]*)?$/i.exec(waarde);
+      return Boolean(match && contactadressen.has(match[1].toLowerCase()));
+    }
     if (/^\/(?!\/)/.test(waarde)) return !/[\\\u0000-\u001f]/.test(waarde);
     if (waarde.startsWith('#')) return true;
     try {

@@ -3,7 +3,11 @@ import { dorpspaginas, dorpspad } from '../lib/dorp';
 import { eigenIngangen, functies } from '../lib/migratieroutes.mjs';
 import { pad } from '../lib/paden';
 export function getStaticPaths() {
-  return dorpspaginas.filter((pagina) => !eigenIngangen.has(pagina.oudpad)).map((pagina) => ({
+  const paden = new Map(dorpspaginas.map(({ oudpad, titel }) => [oudpad, { oudpad, titel }]));
+  for (const [oudpad, functie] of Object.entries(functies)) {
+    if (!paden.has(oudpad)) paden.set(oudpad, { oudpad, titel: functie.label });
+  }
+  return [...paden.values()].filter((pagina) => !eigenIngangen.has(pagina.oudpad)).map((pagina) => ({
     params: { oudpad: pagina.oudpad.slice(1) }, props: { pagina },
   }));
 }

@@ -1,6 +1,7 @@
 import { Opslag } from './opslag.mjs';
 import { eis, isId, Portaalfout } from './model.mjs';
 import { aanmeldPagina, aanmeldScript } from './aanmelden.mjs';
+import { uploadFoto, leesFoto } from './fotos.mjs';
 const lijst = (waarde) =>
   (waarde || '')
     .split(',')
@@ -71,7 +72,7 @@ async function leesInvoer(request) {
     const { done, value } = await lezer.read();
     if (done) break;
     grootte += value.byteLength;
-    if (grootte > 16000) {
+    if (grootte > 65536) {
       await lezer.cancel();
       throw new Portaalfout(413, 'De bijdrage is te lang.');
     }
@@ -125,6 +126,14 @@ export default {
             : await opslag.publiek(),
         );
       }
+      const fotopad = url.pathname.match(/^\/foto\/([a-f0-9-]+)$/);
+      if (request.method === 'GET' && fotopad && !url.searchParams.has('concept')) {
+        eis(isId(fotopad[1]), 404, 'Foto niet beschikbaar.');
+        if (env.MODUS === 'interne-proef')
+          eis(url.searchParams.get('proef') === '1', 404, 'Foto niet beschikbaar.');
+        const beeld = await leesFoto(env.DB, fotopad[1], url.searchParams.get('maat') === 'klein');
+        return new Response(beeld, { headers: { ...headers, 'Content-Type': 'image/jpeg' } });
+      }
       if (request.method === 'GET' && url.pathname === '/aanmelden.js')
         return new Response(aanmeldScript, {
           headers: { ...headers, 'Content-Type': 'text/javascript;charset=utf-8' },
@@ -153,6 +162,16 @@ export default {
         );
       }
       const u = await gebruiker(request, env);
+      if (fotopad && request.method === 'GET' && url.searchParams.has('concept')) {
+        const beeld = await leesFoto(env.DB, fotopad[1], url.searchParams.get('maat') === 'klein', u);
+        return new Response(beeld, { headers: { ...headers, 'Content-Type': 'image/jpeg' } });
+      }
+      if (url.pathname === '/foto' && request.method === 'POST') {
+        return antwoord(
+          { id: await uploadFoto(env.DB, opslag, u, url.searchParams.get('profiel'), request) },
+          201,
+        );
+      }
       if (url.pathname === '/overzicht' && request.method === 'GET')
         return antwoord({
           gebruiker: u,

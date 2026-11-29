@@ -1,0 +1,60 @@
+const beelden = {
+  dorp: ['vlak', 'Getekende collage van Sint-Martinus, de Vaart en de vijvers van Bellefroid'],
+  kerk: ['kerk-dorp', 'Sint-Martinus in Wilsele-Dorp, getekend naar een lokaal aanzicht'],
+  vaart: ['vaart-dorp', 'De Vaart en de kade in Wilsele-Dorp'],
+  brug: ['viaduct-dorp', 'Het E314-viaduct langs de Vaart in Wilsele-Dorp'],
+  vijvers: ['bellefroid-lucht', 'Getekende vijvers van Bellefroid'],
+  tuin: ['moestuin-pastorij', 'De groenten in de ommuurde pastorijtuin met het kerkkoor op de achtergrond'],
+  bos: ['voedselbos-plan', 'Situering van de plantvakken in het voedselbos op het René Verbeeckplein'],
+  wonen: ['schorenshof-lucht', 'Getekend bovenaanzicht van de gebouwen en het groen van Schorenshof'],
+  ruimte: ['ruimte-voorstel', 'Getekende studie voor een buurtcentrum met een plein'],
+  petanque: ['petanque-pastorijtuin', 'Petanquebaan, pastorij en Sint-Martinuskerk in Wilsele-Dorp'],
+} as const;
+
+export function dorpsbeeld(pad: string) {
+  const deel = pad.split('/').at(-1) ?? '';
+  const opNaam: Record<string, keyof typeof beelden> = {
+    buurtmoestuin: 'tuin',
+    petanque: 'petanque',
+    activiteiten: 'petanque',
+    fotos: 'petanque',
+    voedselbos: 'bos',
+    transitie: 'bos',
+    'vijvers-van-bellefroid': 'vijvers',
+    verslagen: 'vijvers',
+    'wd-milieu': 'vijvers',
+    'wd-sociaal': 'petanque',
+    'wd-ruimte': 'ruimte',
+    'kolonel-begaultlaan': 'vaart',
+    autodelen: 'brug',
+    mobiliteit: 'brug',
+    geluidsoverlast: 'brug',
+    accommodaties: 'ruimte',
+    verenigingen: 'tuin',
+    contact: 'kerk',
+    'vzw-3012wd': 'kerk',
+    'ontstaan-visie': 'kerk',
+    '1-buurtcentrum': 'ruimte',
+    '2-pleintjes': 'bos',
+    '3-vergaderruimte': 'ruimte',
+    '4-jongeren': 'petanque',
+    '5-scholen': 'dorp',
+    '6-handel': 'vaart',
+    '7-van-eyck-site': 'ruimte',
+    '8-woonvormen': 'wonen',
+    '9-zorgzaam-wd': 'tuin',
+    '10-schorenshof': 'wonen',
+    '11-mobiliteit': 'brug',
+    '12-verbinding': 'vaart',
+    '13-participatie': 'tuin',
+    '14-wd-in-leuven': 'dorp',
+    '15-overkapping-ring': 'brug',
+    '16-vaartzone': 'vaart',
+    '17-groene-rand': 'vijvers',
+  };
+  const [bestand, alt] = beelden[opNaam[deel] ?? 'dorp'];
+  return {
+    bestand: (bestand === 'petanque-pastorijtuin' ? 'media/' : 'illustraties/') + bestand + '.webp',
+    alt,
+  };
+}

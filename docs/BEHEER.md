@@ -51,3 +51,13 @@ Op de oorspronkelijke beheer-pc kan de verantwoordelijke de tool [Toon-Proefwach
 ## Praktijktest van het online CMS
 
 Op 28 november 2026 heeft de technische proefbeheerder in het online CMS één gemarkeerde oefenactiviteit bewerkt en via hetzelfde scherm weer hersteld. De inhoudscommits zijn `d99d0fed` en `ad86bf05`. De controle op het bestand, de oefenstatus en de afgeschermde commitgegevens slaagde. Bij opslaan schrijft Sveltia sommige lege velden als null of een lege tekst. De inhoudsvalidatie accepteert beide vormen. Het herstelbestand is ook in de lokale begininhoud opgenomen. Het bestuur en de twee aangewezen vrijwilligers kunnen nu de eigen werkwijze toetsen. In de proef haalt GitHub wijzigingen op bij de eerstvolgende periodieke bouw (elk halfuur gepland) of bij een handmatige bouw door een beheerder.
+
+## 29 november 2026 · correctie van de kaartillustraties
+
+De acht afgewezen afbeeldingen voor de werkgroepen, dorpsgids en nieuwsbrief zijn uit de lokale publieke bronmap gehaald. De kaarten behouden hun beschrijvingen en contactgegevens. Het afzonderlijke voorbeeld voor WD Milieu staat lokaal onder `tmp/beeldvoorstel-wd-milieu.png`. Het gebruikt dezelfde pixels als de collage en staat buiten de website. De vereniging beoordeelt de richting voor volgende kleine illustraties.
+
+## 29 november 2026 · illustraties, portaal en mailtest
+
+De startpagina toont de goedgekeurde Bellefroid-uitsnede en zes andere thematische kaarten. De nieuwsbrief heeft een eigen illustratie. De lokale productieopbouw met Pages-basispad maakte 260 pagina’s. De dertig geautomatiseerde tests slaagden, evenals de browsercontrole op desktop en twee mobiele breedten. De openbare buurtportaal-Worker levert de 30 historische verenigingen. De rol voor het beheer van nieuwe profielen hoort bij de geverifieerde verenigingsidentiteit.
+
+De vereniging heeft het eigen Apps Script geautoriseerd. De webapp is geïmplementeerd onder de verenigingsaccount. De bevestigingsmail en de afmeldmail gingen elk één keer naar de verenigingsmailbox. Beide persoonlijke links zijn in een uitgelogde browser geopend, bevestigd en aan de getoonde eindstatus getoetst. De bestaande contactgroep en de oude formulieren worden afzonderlijk met het privéregister vergeleken. Bij oplevering vraagt het bestuur nog de domeinomschakeling voor de gehele site en de eerste campagne vrij te geven.

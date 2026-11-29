@@ -2,7 +2,7 @@
 
 Nederlandstalige websiteproef voor het onafhankelijke bewonersplatform van Wilsele-Dorp en Kareelveld. De startpagina volgt de opbouw van Samen Het Onderdijks, met eigen dorpsillustraties en het kaartlogo van de vereniging. De 57 oorspronkelijke pagina’s van de Google Site zijn doorzoekbaar. De website toont overgenomen verenigingsinhoud en vrijgegeven bijdragen.
 
-[Open de proefsite](https://3012wd.github.io/websiteproef/) · [Vergelijk de collage met de vier bronfoto’s](https://3012wd.github.io/websiteproef/beeldbronnen/) · [Agenda](https://3012wd.github.io/websiteproef/agenda/) · [Alle dorpspagina’s](https://3012wd.github.io/websiteproef/dorp/) · [Websitebeheer](https://3012wd.github.io/websiteproef/beheer/) · [Buurtportaal](https://3012wd.github.io/websiteproef/buurtportaal/)
+[Open de proefsite](https://3012wd.github.io/websiteproef/) · [Agenda](https://3012wd.github.io/websiteproef/agenda/) · [Alle dorpspagina’s](https://3012wd.github.io/websiteproef/dorp/) · [Websitebeheer](https://3012wd.github.io/websiteproef/beheer/) · [Buurtportaal](https://3012wd.github.io/websiteproef/buurtportaal/)
 
 De bestaande [Google Site van de vereniging](https://www.3012wd.be/) blijft de operationele website tot de vereniging beslist over de domeinomschakeling. De vereniging beoordeelt eerst de beeldtaal en de werkstroom voor de redactie. De actuele stand van de online koppelingen en de eerstvolgende toets staan in [Beheer en overdracht](docs/BEHEER.md).
 

@@ -1,3 +1,5 @@
+import { fotoUrl } from './profiel-links.mjs';
+import { profielEditor, lokaalBeeld } from './profiel-formulier.mjs';
 import { api, portaalPad } from './portaal-publiek.mjs';
 import { proefaccounts, proefOverzicht, proefPubliek, proefSchrijf } from './portaal-demo.mjs';
 import { isOrganisatie, magBeheren } from '../../proeven/buurtportaal/model.mjs';
@@ -14,6 +16,19 @@ let gebruiker = null,
   bewerkt = null,
   soort = '',
   bezig = false;
+const editor = profielEditor(formulier, () => token);
+const parameters = new URLSearchParams(location.search);
+function openStart() {
+  if (startactie === 'activiteit') invoer('activiteit');
+  if (startactie === 'profiel') invoer('profiel');
+  if (startactie === 'claim') {
+    const eigen = rijen.find(
+      (r) => r.id === parameters.get('profiel') && isOrganisatie(r) && r.eigenaar === gebruiker.uid,
+    );
+    if (eigen) invoer(eigen.soort, eigen);
+    else invoer('aanspraak');
+  }
+}
 function element(tag, tekst) {
   const n = document.createElement(tag);
   if (tekst) n.textContent = tekst;
@@ -88,6 +103,8 @@ function invoer(type, rij = null) {
   soort = type;
   formulier.reset();
   formulier.hidden = false;
+  if (type === 'profiel' && ['ondernemer', 'vereniging'].includes(parameters.get('soort')))
+    formulier.elements.soort.value = parameters.get('soort');
   const event = type === 'activiteit',
     claim = type === 'aanspraak';
   const groepen = event
@@ -96,6 +113,7 @@ function invoer(type, rij = null) {
         (r) => isOrganisatie(r) && !rijen.some((e) => e.id === r.id && e.eigenaar === gebruiker.uid),
       );
   const zicht = {
+    profiel: !event && !claim,
     soort: !event && !claim && !rij,
     organisatie: !rij && (claim || (event && groepen.length > 0)),
     titel: !claim,
@@ -105,6 +123,7 @@ function invoer(type, rij = null) {
   };
   for (const p of formulier.querySelectorAll('[data-veld]')) {
     p.hidden = !zicht[p.dataset.veld];
+    if (p.tagName === 'FIELDSET') p.disabled = p.hidden;
     for (const veld of p.querySelectorAll('input,select')) veld.disabled = p.hidden;
   }
   const keuze = formulier.elements.organisatie;
@@ -113,6 +132,8 @@ function invoer(type, rij = null) {
   if (event) optie(keuze, '', 'Mezelf');
   if (claim) optie(keuze, '', 'Kies een organisatie');
   for (const g of groepen) optie(keuze, g.id, g.publiek?.titel || g.titel);
+  if (claim && groepen.some((g) => g.id === parameters.get('profiel')))
+    keuze.value = parameters.get('profiel');
   el('orglabel').textContent = claim ? 'Organisatie' : 'Publiceren namens';
   el('tekstlabel').textContent = claim
     ? 'Hoe kan de redactie je bevoegdheid controleren?'
@@ -126,6 +147,8 @@ function invoer(type, rij = null) {
         : 'Een profiel aanvragen';
   for (const [k, v] of Object.entries(rij?.voorstel || {}))
     if (formulier.elements[k]) formulier.elements[k].value = v;
+  if (!event && !claim) editor.open(type, rij, rij?.id || aanvraag);
+  else editor.sluit();
   if (claim && groepen.length === 0)
     toonMelding(
       'Er zijn momenteel geen profielen die je kunt overnemen. Je kunt wel een profiel aanvragen.',
@@ -156,6 +179,54 @@ function tekenOverzicht() {
         ),
       );
     if (isOrganisatie(r) && r.voorstel.website) kaart.append(element('p', r.voorstel.website));
+    if (isOrganisatie(r)) {
+      const details = element('details'),
+        samenvatting = element('summary', 'Volledig profiel beoordelen');
+      details.append(samenvatting);
+      const p = r.voorstel;
+      for (const [naam, waarde] of Object.entries({
+        Categorie: p.categorie,
+        Indeling: p.indeling,
+        Voorstelling: p.verhaal,
+        Contactpersoon: p.contactpersoon,
+        'Publiek e-mailadres': p.contactmail,
+        Telefoon: p.telefoon,
+        Adres: p.adres,
+        Kaartpunt: p.punt && [p.punt.lat, p.punt.lon].join(', '),
+        Uren: p.uren,
+        Toegankelijkheid: p.toegankelijkheid,
+        'Sociale links': p.sociaal?.join(' · '),
+      }))
+        if (waarde) details.append(element('p', naam + ' · ' + waarde));
+      details.addEventListener('toggle', async () => {
+        if (!details.open || details.dataset.geladen) return;
+        details.dataset.geladen = '1';
+        for (const f of p.fotos || []) {
+          const fig = element('figure'),
+            img = element('img');
+          img.width = 200;
+          img.alt = f.alt;
+          fig.append(img, element('figcaption', [f.alt, f.bijschrift].filter(Boolean).join(' · ')));
+          details.append(fig);
+          try {
+            if (!api) {
+              img.src = lokaalBeeld(f.id, true);
+              continue;
+            }
+            const resp = await fetch(fotoUrl(f.id, true, true), {
+              headers: { Authorization: 'Bearer ' + token },
+            });
+            if (!resp.ok) throw Error();
+            const object = URL.createObjectURL(await resp.blob());
+            img.onload = () => URL.revokeObjectURL(object);
+            img.src = object;
+          } catch {
+            fig.append(element('p', 'Deze foto kon niet worden geladen.'));
+          }
+        }
+      });
+      kaart.append(details);
+    }
     if (gebruiker.redacteur && r.email) kaart.append(element('p', 'Aanvrager: ' + r.email));
     const acties = element('div');
     acties.className = 'portaalacties';
@@ -207,6 +278,7 @@ formulier.addEventListener('submit', (e) => {
   handel(async () => {
     const f = new FormData(formulier),
       inhoud = Object.fromEntries(f);
+    if (!['activiteit', 'aanspraak'].includes(soort)) Object.assign(inhoud, editor.lees());
     if (!('logo' in inhoud) && bewerkt?.voorstel?.logo) inhoud.logo = bewerkt.voorstel.logo;
     const i = {
       id: bewerkt?.id,
@@ -224,6 +296,7 @@ formulier.addEventListener('submit', (e) => {
   });
 });
 function uitloggen() {
+  editor.sluit();
   gebruiker = null;
   token = null;
   rijen = [];
@@ -260,7 +333,7 @@ function login(actie) {
     token = e.data.token;
     handel(async () => {
       await herlaad();
-      if (startactie === 'activiteit') invoer('activiteit');
+      openStart();
     });
   }
   function opruimen() {
@@ -284,12 +357,13 @@ if (!api) {
           gebruiker = u;
           toonMelding('');
           await herlaad();
-          if (startactie === 'activiteit') invoer('activiteit');
+          openStart();
         }),
       ),
     );
 } else {
   el('login').addEventListener('click', () => login(startactie));
+  el('registreer').addEventListener('click', () => login('registreren'));
 }
 el('afmelden').addEventListener('click', uitloggen);
 el('nieuwe-activiteit').addEventListener('click', () => invoer('activiteit'));

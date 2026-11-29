@@ -35,3 +35,7 @@ De tweede vergelijking leidde tot de keuze voor de startpagina van Samen Het Ond
 ## Proefbesluit over de private inhoudsrepository
 
 **28 november 2026 · technische beheerder.** De Pages-bouw gebruikt een persoonlijke Sveltia-dienstgebruiker met de rol viewer voor uitsluitend de inhoudsrepository. De GitHub-organisatie ondersteunt hier geen alleen-lezen deploysleutel. De live leestoets bevestigde de afbakening tot één repository en de intrekking na afmelding. De twee redacteurs gebruiken een niet-persoonlijk commitadres. [Uitvoering en herstel](WEBSITEPROEF.md)
+
+**29 november 2026 · vereniging.** De acht gesimuleerde themabeelden zijn afgewezen omdat ze afwijken van de tekenstijl van de dorpscollage. De goedgekeurde dorpscollage blijft de referentie. Voor WD Milieu is een uitsnede van de vijveroever naast het origineel voorgelegd. De keuze voor toekomstige kaartillustraties staat open.
+
+**29 november 2026 · vereniging.** Het kaartbeeld van WD Milieu is goedgekeurd. De andere kaarten krijgen eigen, thematisch passende illustraties in dezelfde huisstijl. De locatiebeelden volgen bronnen van de vereniging of een geografisch gecontroleerd aanzicht.

@@ -1,10 +1,11 @@
 import { join, resolve } from 'node:path';
+import openbarePaginas from '../src/data/migratie.json' with { type: 'json' };
 import { copyFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
 
 const bron = resolve(process.argv[2] || '.cms-inhoud');
 if (bron === process.cwd()) throw new Error('Geef een afzonderlijke map met proefinhoud op.');
 
-const inhoudsmappen = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'nieuwsbrieven'];
+const inhoudsmappen = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'stukken', 'nieuwsbrieven'];
 const jsonnaam = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const medianaam = /^[a-zA-Z0-9_-]+\.(?:webp|avif|png|jpe?g|mp4|webm)$/;
 
@@ -21,9 +22,13 @@ async function leesMap(map, patroon, maxBytes) {
 const bronnen = await Promise.all(inhoudsmappen.map(async (map) => {
   const pad = 'redactie/' + map;
   try {
-    return [pad, await leesMap(pad, jsonnaam, map === 'dorp' ? 1_000_000 : 200_000)];
+    const namen = await leesMap(pad, jsonnaam, ['dorp', 'stukken'].includes(map) ? 1_000_000 : 200_000);
+    if (map !== 'dorp') return [pad, namen];
+    const openbaar = openbarePaginas.map(item => item.bestand + '.json');
+    if (!openbaar.every(naam => namen.includes(naam))) throw new Error('Er ontbreekt een vrijgegeven dorpspagina.');
+    return [pad, openbaar];
   } catch (fout) {
-    if (['dorp', 'nieuwsbrieven'].includes(map) && fout.code === 'ENOENT') return [pad, null];
+    if (['stukken', 'nieuwsbrieven'].includes(map) && fout.code === 'ENOENT') return [pad, null];
     throw fout;
   }
 }));

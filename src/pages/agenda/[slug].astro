@@ -1,4 +1,5 @@
 ---
+import Dorpscafe from '../../components/Dorpscafe.astro';
 import Site from '../../layouts/Site.astro';
 import { redactieAgenda } from '../../lib/agenda-inhoud';
 import { inhoud } from '../../lib/inhoud';
@@ -10,11 +11,12 @@ const { item } = Astro.props;
 const pagina = inhoud.activiteiten.find(p => p.id === item.id)!;
 ---
 <Site titel={item.titel + ' · 3012WD'}>
-  <article class="breedte blok leespagina">
+  {item.id === 'dorpscafe-2026' ? <Dorpscafe pagina={pagina}/> : <article class="breedte blok leespagina">
     <a href={pad('agenda/')}>Agenda</a><h1>{item.titel}</h1>
     <p><time datetime={item.datum}>{datumtekst(item.datum)}</time> · {item.aanvang}{item.einde && ' – ' + item.einde} · {item.locatie}</p>
     {item.status !== 'gepland' && <p><strong>{item.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</strong></p>}
-    <p>{item.intro}</p>
+    <p>{item.intro}</p>{pagina.toegang && <p><strong>{pagina.toegang}</strong></p>}
+    {pagina.programma.length > 0 && <ul>{pagina.programma.map(onderdeel=><li>{onderdeel}</li>)}</ul>}
     {pagina.beeld && <img src={pad(pagina.beeld.bestand)} alt={pagina.beeld.alt} />}
     {pagina.blokken.map(blok => {
       if (blok.type === 'tekst') return <section>{blok.titel && <h2>{blok.titel}</h2>}<p>{blok.tekst}</p></section>;
@@ -23,5 +25,5 @@ const pagina = inhoud.activiteiten.find(p => p.id === item.id)!;
       return <aside>{blok.tekst} <a href={pad('werkgroepen/' + blok.werkgroep + '/')}>Naar de werkgroep</a></aside>;
     })}
     <a class="knop" href={pad('agenda/' + item.id + '.ics')} download>In mijn agenda bewaren</a>
-  </article>
+  </article>}
 </Site>

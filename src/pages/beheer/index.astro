@@ -1,7 +1,9 @@
 ---
 import { pad } from '../../lib/paden';
 const dorpsbronnen = import.meta.glob('../../../redactie/dorp/*.json', { eager:true, import:'default' });
-const titels = Object.fromEntries(Object.entries(dorpsbronnen).map(([pad, data]) =>
+import dorpsindex from '../../data/migratie.json';
+const vrijgegeven = new Set(dorpsindex.map(p => p.bestand + '.json'));
+const titels = Object.fromEntries(Object.entries(dorpsbronnen).filter(([pad]) => vrijgegeven.has(pad.split('/').at(-1)!)).map(([pad, data]) =>
   [pad.split('/').at(-1)!.replace(/\.json$/, ''), (data as {titel:string}).titel]));
 const repo = process.env.CMS_INHOUD_REPO || '';
 const worker = process.env.CMS_ADDITIONS_URL || '';

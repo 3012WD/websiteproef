@@ -1,38 +1,74 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { maakDorpsweergave } from '../src/lib/dorp-markdown.mjs';
+import { cmsConfiguratie } from '../src/lib/cms.mjs';
 
 const leesJson = (pad) => JSON.parse(readFileSync(new URL(pad, import.meta.url), 'utf8'));
 const matrix = leesJson('../src/data/migratie.json');
 const bronpaginas = matrix.map((item) => leesJson('../redactie/dorp/' + item.bestand + '.json'));
+const bijlagen = readdirSync(new URL('../redactie/stukken/', import.meta.url)).map((bestand) => ({
+  slug: bestand.replace(/\.json$/, ''),
+  ...leesJson('../redactie/stukken/' + bestand),
+}));
 
-test('alle 57 bronpaden zijn uniek, bewerkbaar en intern bereikbaar', () => {
-  const paden = new Set(bronpaginas.map((pagina) => pagina.oudpad));
-  assert.equal(matrix.length, 57);
-  assert.equal(paden.size, matrix.length);
-  for (const [index, pagina] of bronpaginas.entries()) {
-    assert.equal(pagina.oudpad, matrix[index].oudpad);
-    assert.ok(pagina.titel.length > 0);
-    assert.ok(pagina.inhoud.length || matrix[index].insluitingen, pagina.oudpad);
-    for (const link of pagina.inhoud.matchAll(/\]\(\/dorp(\/[^)\s]+?)\/\)/g)) {
-      assert.ok(paden.has(decodeURI(link[1])), pagina.oudpad + ' verwijst naar ' + link[1]);
-    }
+test('de vrijgavelijst bevat alle 45 openbare bronpagina’s en hun links blijven lokaal geldig', () => {
+  const publicFiles = readdirSync(new URL('../redactie/dorp/', import.meta.url)).sort();
+  assert.deepEqual(publicFiles, matrix.map((item) => item.bestand + '.json').sort());
+  const paden = new Set(bronpaginas.map((p) => p.oudpad));
+  assert.equal(paden.size, 45);
+  const stukken = new Set(bijlagen.map((s) => s.slug));
+  for (const [i, p] of bronpaginas.entries()) {
+    assert.equal(p.oudpad, matrix[i].oudpad);
+    assert.ok(p.inhoud.length, p.oudpad);
+    assert.doesNotMatch(p.inhoud, /sites\.google\.com|www\.3012wd\.be\/(?:3012wd|werkgroepen|activiteiten)/i);
+    for (const link of p.inhoud.matchAll(/\]\(\/dorp(\/[^)\s]+?)\/\)/g))
+      assert.ok(paden.has(decodeURI(link[1])), p.oudpad + ' → ' + link[1]);
+    for (const link of p.inhoud.matchAll(/\]\(\/stukken\/([^)/]+)\/\)/g))
+      assert.ok(stukken.has(link[1]), p.oudpad + ' → ' + link[1]);
+  }
+  assert.ok(bijlagen.every((s) => paden.has(s.houder) && s.inhoud.length > 0));
+  assert.equal(bijlagen.filter((s) => s.slug.startsWith('verslag-')).length, 31);
+});
+
+test('afgeschermde CMS-collectie vereist de gekoppelde afgeschermde backend', () => {
+  const namen = (backend) =>
+    cmsConfiguratie({ backend, site: 'https://voorbeeld.invalid' }).collections.map((c) => c.name);
+  assert.ok(!namen({ name: 'test-repo' }).includes('privaat-dorp'));
+  assert.ok(!namen({ name: 'github', repo: 'lokaal' }).includes('privaat-dorp'));
+  assert.ok(!namen({ name: 'github', repo: '3012WD/websiteproef', auth_type: 'additions' }).includes('privaat-dorp'));
+  assert.ok(
+    namen({ name: 'github', repo: '3012WD/websiteproef-inhoud', auth_type: 'additions' }).includes(
+      'privaat-dorp',
+    ),
+  );
+});
+
+test('dorpspagina’s gebruiken alleen bevestigde aanspreekpunten en openbare albumlinks', () => {
+  const contacten = Object.values(leesJson('../src/data/contacten.json'));
+  const toegestaan = new Set(['3012wd@gmail.com', ...contacten.map((p) => p.mail)]);
+  const albums = leesJson('../src/data/fotoalbums.json');
+  assert.equal(albums.length, 9);
+  assert.ok(
+    albums.every(
+      (a) => new URL(a.url).hostname === 'photos.google.com' && new URL(a.url).pathname.startsWith('/share/'),
+    ),
+  );
+  for (const p of bronpaginas) {
+    const adressen = p.inhoud.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi) || [];
+    assert.ok(
+      adressen.every((mail) => toegestaan.has(mail.toLowerCase())),
+      p.oudpad,
+    );
+    assert.doesNotMatch(p.inhoud, /(?:drive|docs)\.google\.com|resourcekey=|googleusercontent\.com/i);
   }
 });
 
-test('de migratie publiceert alleen het verenigingsadres en vrijgegeven bestandsverwijzingen', () => {
-  for (const pagina of bronpaginas) {
-    const adressen = pagina.inhoud.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi) || [];
-    assert.ok(adressen.every((mail) => mail.toLowerCase() === '3012wd@gmail.com'), pagina.oudpad);
-    assert.doesNotMatch(pagina.inhoud, /(?:drive|docs|photos)\.google\.com|photos\.app\.goo\.gl|resourcekey=|lh\d[^/]*\.googleusercontent\.com/i);
-  }
-});
-
-test('de weergave behoudt de projectbasis en behandelt ingevoerde HTML als tekst', () => {
+test('brontekst, mailto en projectbasispad worden veilig weergegeven', () => {
   const toon = maakDorpsweergave('/websiteproef/');
   const html = toon('[Voedselbos](/dorp/werkgroepen/wd-milieu/voedselbos/)\n\n<aside>tekst</aside>');
   assert.ok(html.includes('href="/websiteproef/dorp/werkgroepen/wd-milieu/voedselbos/"'));
   assert.ok(html.includes('&lt;aside&gt;tekst&lt;/aside&gt;'));
-  assert.ok(!toon('[Verwijzing](about:blank)').includes('href='));
+  assert.ok(!toon('[Onbekend](mailto:niemand@example.test)').includes('href='));
+  assert.ok(toon('[Contact](mailto:3012wd@gmail.com)').includes('href='));
 });

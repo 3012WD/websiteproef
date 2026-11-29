@@ -4,5 +4,5 @@ import { opDatum } from './agenda.mjs';
 
 export const redactieAgenda = opDatum(inhoud.activiteiten.filter(item => !item.oefening)).map(item => ({
   id: item.id, titel: item.titel, intro: item.intro, locatie: item.locatie, datum: item.datum,
-  aanvang: item.aanvang, einde: item.einde, status: item.status, url: pad('agenda/' + item.id + '/'),
+  aanvang: item.aanvang, einde: item.einde, status: item.status, toegang: item.toegang, programma: item.programma, url: pad('agenda/' + item.id + '/'),
 }));

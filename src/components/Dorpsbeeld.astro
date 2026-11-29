@@ -10,7 +10,7 @@ for (const bestand of [eigen?.bestand, mobiel?.bestand, video].filter(Boolean)) 
 }
 const bron=eigen ? pad(eigen.bestand) : pad('illustraties/'+stijl+'.webp');
 const mobielPad=eigen ? (mobiel ? pad(mobiel.bestand) : '') : stijl === 'vlak' ? pad('illustraties/dorpscollage-mobiel.webp') : '';
-const alternatief=eigen?.alt || (stijl==='vlak' ? 'Vier zichten op Wilsele-Dorp: Sint-Martinuskerk, Vaart onder de E314, Marie-Thumassite en de oever van Bellefroid.' : 'Eerdere vrije techniekstudie van de Vaart en Bellefroid.');
+const alternatief=eigen?.alt || (stijl==='vlak' ? 'De Sint-Martinuskerk, de Vaart onder de E314, de Marie-Thumassite en de oever van Bellefroid.' : 'Getekend dorpsbeeld met de Vaart en Bellefroid.');
 ---
 <section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp en Kareelveld">
   <div class="beeldvlak" data-dorpsbeeld>
@@ -19,7 +19,6 @@ const alternatief=eigen?.alt || (stijl==='vlak' ? 'Vier zichten op Wilsele-Dorp:
     <div class="zegelplaats"><div class="dorpszegel"><Kaartmerk/><div><span>Wilsele-Dorp</span>{eerste?<h1>3012<span>WD</span></h1>:<strong>3012<span>WD</span></strong>}<span>Kareelveld</span></div></div></div>
   </div>
   <a class="vrijwilligerspin" href={pad('vrijwilliger/')}><span class="pinvorm"></span><span class="pininhoud"><Icoon naam="hart" maat={23}/><strong>Vrijwilligers<br/>gezocht</strong><span>Doe mee <Icoon naam="pijl" maat={13}/></span></span></a>
-  <div class="beeldvoet"><span><Icoon naam="plaats" maat={14}/> {eigen?"Dorpsbeeld van 3012WD":stijl==="vlak"?"Wilsele-Dorp in vier zichten":"Vrije compositie uit de eerste stijlronde"}</span><a href={pad(stijl==="vlak"?"beeldbronnen/":"proef/")}><Icoon naam="penseel" maat={14}/> {eigen?"Bronnen van de proefcollage":stijl==="vlak"?"Bronfoto’s en tekening":"Bekijk de tekenstijlen"}</a></div>
 </section>
 <script>
   const voorkeur=matchMedia('(prefers-reduced-motion: reduce)');

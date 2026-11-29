@@ -9,7 +9,25 @@ export function publieksarchief(data) {
     .map((r) => {
       eis(r && isId(r.id) && !gezien.has(r.id), 400, 'Ongeldige of dubbele bijdrage.');
       gezien.add(r.id);
-      return { id: r.id, soort: r.soort, ...voorstel(r.soort, r) };
+      const inhoud = voorstel(r.soort, r);
+      if (r.soort === 'activiteit')
+        return {
+          id: r.id,
+          soort: r.soort,
+          ...(isId(r.organisatie) ? { organisatie: r.organisatie } : {}),
+          ...inhoud,
+        };
+      // Vrijgegeven contactgegevens en foto's worden vanuit D1 beheerd zodat
+      // de vereniging ze van de website kan halen zonder Git-geschiedenis te herschrijven.
+      return {
+        id: r.id,
+        soort: r.soort,
+        titel: inhoud.titel,
+        intro: inhoud.intro,
+        categorie: inhoud.categorie,
+        website: inhoud.website,
+        logo: inhoud.logo,
+      };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
   return JSON.stringify(veilig, null, 2) + '\n';

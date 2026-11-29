@@ -9,6 +9,16 @@ CREATE TABLE IF NOT EXISTS bijdragen (
   fase TEXT NOT NULL CHECK (fase IN ('ingediend', 'gepubliceerd', 'afgewezen')),
   versie INTEGER NOT NULL DEFAULT 1
 );
+CREATE TABLE IF NOT EXISTS foto (
+  id TEXT PRIMARY KEY,
+  eigenaar TEXT NOT NULL,
+  profiel TEXT NOT NULL,
+  gemaakt INTEGER NOT NULL DEFAULT (unixepoch()),
+  groot BLOB NOT NULL,
+  klein BLOB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS foto_profiel ON foto(profiel);
+CREATE INDEX IF NOT EXISTS foto_eigenaar_datum ON foto(eigenaar,gemaakt);
 CREATE INDEX IF NOT EXISTS bijdragen_eigenaar ON bijdragen(eigenaar);
 CREATE INDEX IF NOT EXISTS bijdragen_organisatie ON bijdragen(organisatie);
 CREATE INDEX IF NOT EXISTS bijdragen_wachtrij ON bijdragen(fase);

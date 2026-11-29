@@ -13,15 +13,12 @@ import { pad } from '../lib/paden';
 import { dorpspaginas } from '../lib/dorp';
 import { maakDorpsweergave } from '../lib/dorp-markdown.mjs';
 const { stijl = startpagina.heroStijl } = Astro.props;
-const milieu='dorp/werkgroepen/wd-milieu/';
-const dossiers=[{titel:'Vijvers van Bellefroid',route:milieu+'vijvers-van-bellefroid/'},{titel:'Voedselbos',route:milieu+'voedselbos/'}];
+import {werkgroepen,gidsen,dossiers} from '../lib/dorpsnavigatie';
 const publiek=(k)=>k.soort==='dorpspagina'||!vind(k.soort,k.pagina).oefening;
 const brontekst=dorpspaginas.find(p=>p.oudpad==='/3012wd')!.inhoud;
 const introductie=brontekst.split(/\n\s*\n/).find(blok=>blok.trim() && !/^[#>-]/.test(blok)) ?? '';
-const zinnen=[...new Intl.Segmenter('nl-BE',{granularity:'sentence'}).segment(introductie)];
-const kortWelkom=maakDorpsweergave(import.meta.env.BASE_URL)(zinnen.slice(0,2).map(s=>s.segment).join('').trim());
+const kortWelkom=maakDorpsweergave(import.meta.env.BASE_URL)(introductie);
 const blokken=startpagina.blokken.filter(b=>isZichtbaar(b));
-const groepen=[['WD Milieu','wd-milieu','blad'],['WD Sociaal','wd-sociaal','groep'],['WD Ruimte','wd-ruimte','plaats'],['WD Algemeen','wd-algemeen','vlag']];
 ---
 <Site>
   {!blokken.some(b=>b.type==='beeldheader') && <h1 class="verborgen">3012WD</h1>}
@@ -33,19 +30,19 @@ const groepen=[['WD Milieu','wd-milieu','blad'],['WD Sociaal','wd-sociaal','groe
           <div set:html={kortWelkom}/>
           <a class="tekstlink" href={pad('dorp/3012wd/ontstaan-visie/')}>Over de vereniging <Icoon naam="pijl" maat={17}/></a></section>
         <section class="kortvak agenda-vak"><div class="vaktitel"><Icoon naam="agenda" maat={24}/><h2>Agenda</h2></div><AgendaKort/><a class="vaklink" href={pad('agenda/')}>Hele agenda <Icoon naam="pijl" maat={16}/></a></section>
-        <section class="kortvak dossier-vak"><div class="vaktitel"><Icoon naam="map" maat={24}/><h2>Dorpsdossiers</h2></div><ul class="dossierlinks">{dossiers.map(n=><li><a href={pad(n.route)}>{n.titel}<Icoon naam="schuin" maat={14}/></a></li>)}</ul><a class="vaklink" href={pad('dossiers/')}>Alle dossiers <Icoon naam="pijl" maat={16}/></a></section>
+        <section class="kortvak dossier-vak"><div class="vaktitel"><Icoon naam="map" maat={24}/><h2>Dorpsdossiers</h2></div><ul class="dossierlinks">{dossiers.map(([titel,route])=><li><a href={pad(route)}>{titel}<Icoon naam="schuin" maat={14}/></a></li>)}</ul></section>
       </div>;
       case 'uitgelicht': {
         const eigen=blok.kaarten.filter(publiek);
-        return <>{eigen.length>0 && <section class="dorpsnieuws"><div class="breedte"><div class="rijtitel"><h2>Uit het dorp</h2><a class="tekstlink" href={pad('dorp/')}>Alle dorpspagina’s <Icoon naam="pijl" maat={17}/></a></div><div class="verhalen">{eigen.map(k=><Redactiekaart stijl={stijl} keuze={k}/>)}</div></div></section>}<AgendaKaarten/></>;
+        return <>{eigen.length>0 && <section class="dorpsnieuws"><div class="breedte"><div class="rijtitel"><h2>Uit ons dorp</h2><a class="tekstlink" href={pad('dorp/')}>Alle dorpspagina’s <Icoon naam="pijl" maat={17}/></a></div><div class="verhalen">{eigen.map(k=><Redactiekaart stijl={stijl} keuze={k}/>)}</div></div></section>}<AgendaKaarten/></>;
       }
       case 'affiche': {const p=vind('activiteit',blok.activiteit);return !p.oefening && <div class="breedte blok"><Affiche activiteit={p} bijschrift={blok.bijschrift}/></div>;}
       case 'artikels': {
         const rijen=blok.rijen.map(r=>({...r,kaarten:r.kaarten.filter(publiek)})).filter(r=>r.kaarten.length);
         return rijen.length>0 && <section class="breedte blok"><h2>{blok.titel}</h2>{rijen.map(r=><div class:list={['artikelrij',r.indeling]} style={'--kaarten:'+r.kaarten.length}>{r.kaarten.map(k=><Redactiekaart stijl={stijl} keuze={k} variant={r.indeling==="beeld-naast" && r.kaarten.length===1?"naast":""}/>)}</div>)}</section>;
       }
-      case 'werkgroepen': return <section class="breedte dorpsteams"><div class="rijtitel"><h2>Onze werkgroepen</h2><a class="tekstlink" href={pad('werkgroepen/')}>Alle werkgroepen <Icoon naam="pijl" maat={17}/></a></div><div class="teamrij">{groepen.map(([naam,slug,icoon])=><a href={pad('dorp/werkgroepen/'+slug+'/')}><Icoon naam={icoon} maat={26}/>{naam}<Icoon naam="schuin" maat={15}/></a>)}</div></section>;
-      case 'dorpsgids':return <section class="breedte gidsblok"><h2>Ons dorp</h2><div class="gidsrij">{[['Verenigingen','verenigingen/','groep'],['Ondernemers','ondernemers/','winkel'],['Accommodaties','dorp/in-ons-dorp/accommodaties/','plaats']].map(([naam,route,icoon])=><a href={pad(route)}><Icoon naam={icoon} maat={28}/><h3>{naam}</h3><Icoon naam="pijl"/></a>)}</div><Ondernemerslogos stand={startpagina.logostrook}/></section>;
+      case 'werkgroepen': return <section class="breedte dorpsteams"><h2>Onze werkgroepen</h2><div class="kennismaking">{werkgroepen.map(g=><article><img loading="lazy" width="640" height="340" src={pad(g.beeld)} alt={g.alt}/><h3><a href={pad('dorp/werkgroepen/'+g.slug+'/')}>{g.titel}</a></h3><p>{g.intro}</p><address><strong>{g.naam}</strong><a href={'mailto:'+g.mail}>{g.mail}</a></address></article>)}</div></section>;
+      case 'dorpsgids':return <section class="breedte gidsblok"><h2>Ons dorp</h2><div class="kennismaking gidskaarten">{gidsen.map(g=><article><img loading="lazy" width="640" height="340" src={pad(g.beeld)} alt={g.alt}/><h3><a href={pad(g.route)}>{g.titel}</a></h3><p>{g.intro}</p><address>Contact via vzw 3012WD<br/><a href="mailto:3012wd@gmail.com">3012wd@gmail.com</a></address></article>)}</div><Ondernemerslogos stand={startpagina.logostrook}/></section>;
       case 'nieuwsbrief':return <section class="breedte dorpsbrief"><Icoon naam="mail" maat={44}/><div><h2>Nieuwsbrief</h2><p>Blijf op de hoogte van 3012WD activiteiten</p></div><a class="knop" href={pad('nieuwsbrief/')}>Inschrijven <Icoon naam="pijl" maat={17}/></a></section>;
     }
   })}

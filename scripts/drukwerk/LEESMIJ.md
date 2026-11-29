@@ -1,0 +1,18 @@
+# Dorpscafé op 20 december 2026
+
+De agenda, de knop op de startpagina, de gebeurtenispagina, de kalenderdownload, de twee drukaffiches en het webbeeld gebruiken [het evenementrecord](../../redactie/activiteiten/dorpscafe-2026.json). Een redacteur opent **Activiteiten → Dorpscafé**. Programmaonderdelen, toegangsprijs, tijd, locatie, uitnodiging en afbeeldingen zijn apart bewerkbaar. De datum en uren zijn lokaal voor Wilsele.
+
+Het openingsbeeld is de eerste affiche-illustratie. Vink bij precies één afbeelding in de galerij **Als tweede beeld op de dorpscafé-affiche** aan. In deze editie is dit de petanquebaan. De zeven tekeningen van het interieur zijn gebaseerd op de opnamen die de vereniging aanleverde uit het gesprek met Peter Vansina. De achtste tekening toont de echte petanquebaan. Op de werkkopieën is alleen de belichting en kleur aangepast vóór de getekende omzetting. Gezichten zijn in de tekening onherkenbaar. De oorspronkelijke opnamen blijven buiten de publieke opslag.
+
+## Drukwerk maken
+
+Gebruik Python 3.12 en voer vanuit de projectmap na het ophalen van de actuele redactie-inhoud uit:
+
+```sh
+python -m pip install -r scripts/drukwerk/requirements.txt
+python scripts/drukwerk/dorpscafe.py
+```
+
+De uitvoer staat in [public/affiches/dorpscafe-2026](../../public/affiches/dorpscafe-2026/). Kies `dorpscafe-a4.pdf` of `dorpscafe-a3.pdf` bij afdrukken op werkelijke grootte. `dorpscafe-web.png` is een versie van 1500 pixels breed voor schermen. De PDF-bestanden bevatten doorzoekbare tekst, ingebedde lettertypen en een vector-QR met vrije rand.
+
+De QR wijst naar `https://www.3012wd.be/dorpscafe-2026`. De nieuwe site kent dat pad en de zelfstandige ingang `/dorpscafe/`. De momenteel actieve domeinbeheerder richt de doorgang vanaf het bestaande domein in. Open het definitieve adres en scan een fysieke proefdruk op een telefoon vóór verspreiding.

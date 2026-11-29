@@ -1,10 +1,11 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { extname } from 'node:path';
+import dorpsindex from '../../../data/migratie.json';
 
 export function getStaticPaths() {
-  const inhoud = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'nieuwsbrieven'].filter(map => existsSync('redactie/' + map))
+  const inhoud = ['start', 'activiteiten', 'dossiers', 'werkgroepen', 'dorp', 'stukken', 'nieuwsbrieven'].filter(map => existsSync('redactie/' + map))
     .flatMap((map) => readdirSync('redactie/' + map)
-      .filter((naam) => /^[a-z0-9-]+\.json$/.test(naam))
+      .filter((naam) => /^[a-z0-9-]+\.json$/.test(naam) && (map !== 'dorp' || dorpsindex.some(item => item.bestand + '.json' === naam)))
       .map((naam) => 'redactie/' + map + '/' + naam));
   const media = readdirSync('public/media')
     .filter((naam) => /^[a-zA-Z0-9_-]+\.(webp|avif|png|jpe?g|mp4|webm)$/.test(naam))

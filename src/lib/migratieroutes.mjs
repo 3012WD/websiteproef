@@ -2,6 +2,9 @@
 export const functies = {
   '/3012wd': { route: '', label: 'Naar de startpagina' },
   '/3012wd/nieuwsbrief': { route: 'nieuwsbrief/', label: 'Naar de nieuwsbrief' },
+  '/3012wd/privacy': { route: 'privacy/', label: 'Privacy' },
+  '/activiteiten/dorpscafé': { route: 'dorpscafe/', label: 'Dorpscafé' },
+  '/activiteiten/fotos': { route: 'fotoalbums/', label: 'Fotoalbums' },
   '/3012wd/uitschrijven': { route: 'nieuwsbrief/#uitschrijven', label: 'Uitschrijven voor de nieuwsbrief' },
   '/activiteiten/agenda': { route: 'agenda/', label: 'Bekijk de agenda' },
   '/in-ons-dorp/verenigingen': { route: 'verenigingen/', label: 'Bekijk de verenigingengids' },

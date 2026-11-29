@@ -21,7 +21,7 @@ const optioneelBeeld = z.preprocess(waarde => {
 const basis = z.object({ oefening: optioneel(z.boolean()), titel: tekst, intro: tekst, beeld: optioneelBeeld });
 const verhaalblok = z.discriminatedUnion('type', [
   z.object({ type: z.literal('tekst'), titel: optioneel(tekst), tekst }),
-  z.object({ type: z.literal('beeld'), beeld: afbeelding, bijschrift: optioneel(tekst) }),
+  z.object({ type: z.literal('beeld'), beeld: afbeelding, bijschrift: optioneel(tekst), opAffiche: optioneel(z.boolean()) }),
   z.object({ type: z.literal('citaat'), tekst, naam: optioneel(tekst) }),
   z.object({ type: z.literal('oproep'), tekst, werkgroep: id }),
 ]);
@@ -30,6 +30,8 @@ const activiteit = basis.extend({
   datum,
   aanvang: tijd,
   einde: optioneel(tijd),
+  toegang: optioneel(tekst),
+  programma: z.preprocess(zonderLegeWaarde, z.array(tekst).default([])),
   locatie: tekst,
   status: z.enum(['gepland', 'verplaatst', 'afgelast']),
   werkgroep: id,

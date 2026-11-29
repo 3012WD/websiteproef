@@ -1,0 +1,80 @@
+{
+  "oefening": false,
+  "titel": "Dorpscafé",
+  "intro": "Alle dorpsbewoners zijn welkom in de vernieuwde pastorij.",
+  "beeld": {
+    "bestand": "/media/dorpscafe-voorkamer.webp",
+    "alt": "Twee hoge ramen, een tafel en de rood-witte tegelvloer in de vernieuwde pastorij."
+  },
+  "datum": "2026-12-20",
+  "aanvang": "15:00",
+  "einde": "20:00",
+  "locatie": "Vernieuwde pastorij, Pastoor Legrandstraat 20, 3012 Wilsele",
+  "toegang": "Gratis",
+  "programma": [
+    "Hapjes en drankjes",
+    "Gezellig samenzijn",
+    "Winterpetanque op de banen in de pastorijtuin"
+  ],
+  "status": "gepland",
+  "werkgroep": "wd-sociaal",
+  "blokken": [
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/dorpscafe-inkom.webp",
+        "alt": "De open voordeur, de tegelvloer en de gebogen houten trap van de pastorij."
+      },
+      "bijschrift": "De inkomhal"
+    },
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/dorpscafe-keuken.webp",
+        "alt": "Getekende bezoekers bij het aanrecht van de vernieuwde pastorij."
+      },
+      "bijschrift": "Bij het aanrecht"
+    },
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/dorpscafe-ontmoeting.webp",
+        "alt": "Twee kamers met gedekte tafels, plafondbalken en enkele bezoekers."
+      },
+      "bijschrift": "De kamers naast elkaar"
+    },
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/dorpscafe-samen.webp",
+        "alt": "Bezoekers staan bij de deur van de kamer met de gedekte tafel."
+      },
+      "bijschrift": "Rond de tafel"
+    },
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/dorpscafe-lange-tafel.webp",
+        "alt": "Een lange tafel met groene placemats, in de kamer met de rode wand."
+      },
+      "bijschrift": "De lange tafel"
+    },
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/dorpscafe-schouw.webp",
+        "alt": "Een tafel bij het hoge raam en de natuurstenen schouw."
+      },
+      "bijschrift": "De schouw"
+    },
+    {
+      "type": "beeld",
+      "beeld": {
+        "bestand": "/media/petanque-pastorijtuin.webp",
+        "alt": "Petanque in de pastorijtuin, met het witte gebouw en de kerktoren op de achtergrond."
+      },
+      "bijschrift": "Winterpetanque in de pastorijtuin",
+      "opAffiche": true
+    }
+  ]
+}

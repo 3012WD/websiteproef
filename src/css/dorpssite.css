@@ -85,3 +85,23 @@ summary::-webkit-details-marker{display:none}.dorpkeus>div{position:absolute;top
 @media(max-width:24rem){.teamrij{grid-template-columns:1fr}.voetinhoud{grid-template-columns:repeat(2,minmax(0,1fr))}.voetinhoud a{overflow-wrap:anywhere}.lintbinnen{flex-wrap:wrap;justify-content:space-between}}
 .beeldvlak{aspect-ratio:20/7}.panorama img{width:100%;height:100%;object-fit:cover}.landschap .panorama img{z-index:auto}
 @media(max-width:39rem){.beeldvlak{aspect-ratio:990/618;height:auto}.dorpszegel{scale:.84}.zegelplaats{translate:4% -5%}.vrijwilligerspin{width:5.25rem;bottom:2.75rem;right:3%}}
+.dorpszegel{background:rgb(255 244 219 / .79)}
+.landschap{margin-bottom:3rem}.vrijwilligerspin{bottom:0}.toekomstrand{margin:2rem 0 0;background:var(--grond)}.toekomstrand img{display:block;width:100%;max-height:26rem;object-fit:cover;object-position:center 58%}.toekomstrand figcaption{background:var(--boven);color:var(--opboven);padding:.45rem 5%;font-size:.77rem;text-align:right}
+#hoofdmenu{gap:clamp(.4rem,1vw,1rem)}.subkeus{border-top:1px solid var(--lijn);padding:.45rem .1rem}.subkeus small{color:var(--sub);padding:.4rem;font-weight:650}.subkeus a{margin-left:.6rem}
+.kennismaking{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}.kennismaking.gidskaarten{grid-template-columns:repeat(3,minmax(0,1fr))}.kennismaking article{display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border:1px solid var(--lijn);border-radius:1rem;background:var(--papier);padding:1rem}.kennismaking h3{margin:.2rem 0 .45rem}.kennismaking p{font-size:.95rem}.kennismaking address{font-style:normal;font-size:.88rem;overflow-wrap:anywhere;margin-top:auto}.kennismaking address strong,.kennismaking address a{display:block}
+.dorpsintro{margin-block:2.6rem 3rem}.begroeting p{font-size:1.04rem}.kortvak{padding:1.4rem}.vaktitel h2{font-size:1.6rem}.dossierlinks a{padding:.24rem 0}.vrijwilligerspin,.lidknop,#hoofdmenu .inloggen,.dorpsbrief .knop,.knop{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}.lidknop,#hoofdmenu .inloggen,.dorpsbrief .knop{outline:2px solid var(--papier);outline-offset:1px;box-shadow:0 2px 4px #26190c32}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.vrijwilligerspin,.lidknop,#hoofdmenu .inloggen,.dorpsbrief .knop,.knop):hover{transform:perspective(500px) translateY(-3px) rotateX(4deg) scale(1.045);filter:drop-shadow(2px 6px 3px #392d2445)}}
+@media(max-width:72rem){.hoofdbalk{flex-wrap:wrap}.met-script .menuknop{display:flex}.met-script #hoofdmenu:not(.menu-open){display:none}#hoofdmenu{width:100%;flex-wrap:wrap;justify-content:flex-start;padding:.65rem 0}}
+@media(max-width:52rem){.kennismaking,.kennismaking.gidskaarten{grid-template-columns:repeat(2,minmax(0,1fr))}.dorpkeus>div{left:0;right:auto}}
+@media(max-width:35rem){.kennismaking,.kennismaking.gidskaarten{grid-template-columns:1fr}.met-script #hoofdmenu.menu-open{display:flex;align-items:stretch;flex-direction:column}.dorpkeus>div{position:static;width:100%;box-shadow:none}.toekomstrand img{max-height:none}.landschap{margin-bottom:2.1rem}}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(button, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief) {
+    transition: translate .16s ease-out, box-shadow .16s ease-out;
+  }
+  :where(button:enabled, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief):hover {
+    translate: 0 -2px;
+  }
+}
+
+.kennismaking article > img { width: calc(100% + 2rem); max-width: none; height: auto; aspect-ratio: 1.9; object-fit: cover; margin: -1rem -1rem .9rem; }

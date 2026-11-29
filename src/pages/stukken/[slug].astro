@@ -1,0 +1,51 @@
+---
+import { z } from 'zod';
+import Site from '../../layouts/Site.astro';
+import { dorpspaginas, dorpspad } from '../../lib/dorp';
+import { dorpsbeeld } from '../../lib/dorpsbeelden';
+import { pad } from '../../lib/paden';
+import { maakDorpsweergave } from '../../lib/dorp-markdown.mjs';
+import '../../css/dorpsarchief.css';
+export function getStaticPaths() {
+  const bestanden = import.meta.glob('../../../redactie/stukken/*.json', { eager: true, import: 'default' });
+  const schema = z.object({
+    titel: z.string().min(1),
+    rubriek: z.string().min(1),
+    houder: z.string().min(1),
+    inhoud: z.string().min(1),
+  });
+  return Object.entries(bestanden).map(([naam, data]) => {
+    const stuk = schema.parse(data);
+    const pagina = dorpspaginas.find((p) => p.oudpad === stuk.houder);
+    if (!pagina) throw new Error('Stuk heeft geen openbare dossierpagina: ' + naam);
+    return {
+      params: {
+        slug: naam
+          .split('/')
+          .at(-1)!
+          .replace(/\.json$/, ''),
+      },
+      props: { stuk, pagina },
+    };
+  });
+}
+const { stuk, pagina } = Astro.props;
+const beeld = dorpsbeeld(pagina.oudpad);
+const tekst = maakDorpsweergave(import.meta.env.BASE_URL)(stuk.inhoud);
+---
+
+<Site titel={stuk.titel + ' · 3012WD'}>
+  <article class="dorpsartikel">
+    <nav class="dorpskruimels" aria-label="Kruimelpad">
+      <a href={dorpspad(pagina.oudpad)}>{pagina.titel}</a>
+    </nav>
+    <header class="kop-met-tekening">
+      <div>
+        <p class="dorpsrubriek">{stuk.rubriek}</p>
+        <h1>{stuk.titel}</h1>
+      </div>
+      <img src={pad(beeld.bestand)} width="340" height="185" alt={beeld.alt} />
+    </header>
+    <div class="brontekst" set:html={tekst} />
+  </article>
+</Site>

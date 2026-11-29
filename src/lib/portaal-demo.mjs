@@ -8,6 +8,19 @@ import {
   eis,
 } from '../../proeven/buurtportaal/model.mjs';
 
+import basis from '../data/basisverenigingen.json' with { type: 'json' };
+const basisRijen = () =>
+  basis.map(({ id, soort, ...p }) => ({
+    id,
+    soort,
+    eigenaar: null,
+    email: null,
+    organisatie: null,
+    voorstel: p,
+    publiek: p,
+    fase: 'gepubliceerd',
+    versie: 1,
+  }));
 const sleutel = '3012wd-lokale-buurtproef-v1';
 export const proefaccounts = [
   { uid: 'buurtproef', naam: 'Proefbewoner', email: 'bewoner@example.invalid' },
@@ -38,7 +51,9 @@ function begin() {
 }
 export function proefRijen() {
   const inhoud = sessionStorage.getItem(sleutel);
-  return inhoud === null ? begin() : JSON.parse(inhoud);
+  const rijen = inhoud === null ? begin() : JSON.parse(inhoud);
+  const ids = new Set(rijen.map((r) => r.id));
+  return [...rijen, ...basisRijen().filter((r) => !ids.has(r.id))];
 }
 export function proefPubliek() {
   const rijen = proefRijen();

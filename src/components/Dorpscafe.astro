@@ -1,0 +1,30 @@
+---
+import { pad } from '../lib/paden';
+import '../css/dorpscafe.css';
+const { pagina } = Astro.props;
+const datum = new Intl.DateTimeFormat('nl-BE', { timeZone:'Europe/Brussels', weekday:'long', day:'numeric', month:'long', year:'numeric' })
+  .format(new Date(pagina.datum+'T12:00:00Z'));
+const uren = [pagina.aanvang,pagina.einde].filter(Boolean).map(u => u.replace(/:00$/,'').replace(':','.') ).join(' tot ') + ' uur';
+const plaatjes = pagina.blokken.filter(blok => blok.type === 'beeld');
+const pdfpad = (bestand:string) => pad('affiches/dorpscafe-2026/'+bestand);
+---
+<article class="breedte dorpscafe">
+  <a class="cafe-terug" href={pad('agenda/')}>← Agenda</a>
+  <header class="cafe-kop">
+    <div><p class="cafe-datum"><time datetime={pagina.datum}>{datum}</time></p>
+      <h1>{pagina.titel}</h1><p class="cafe-intro">{pagina.intro}</p>
+      <dl class="cafe-praktisch"><div><dt>Wanneer</dt><dd>{uren}</dd></div><div><dt>Waar</dt><dd>{pagina.locatie}</dd></div>
+        {pagina.toegang && <div><dt>Toegang</dt><dd>{pagina.toegang}</dd></div>}
+      </dl>
+      {pagina.status !== 'gepland' && <p class="cafe-status">{pagina.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</p>}
+      <a class="knop" href={pad('agenda/dorpscafe-2026.ics')} download>In mijn agenda bewaren</a>
+    </div>
+    {pagina.beeld && <img width="880" height="660" src={pad(pagina.beeld.bestand)} alt={pagina.beeld.alt}/>}
+  </header>
+  <div class="cafe-programma"><section><h2>Op het programma</h2><ul>{pagina.programma.map(tekst => <li>{tekst}</li>)}</ul></section>
+    <section><h2>De affiche</h2><p class="cafe-downloads"><a href={pdfpad('dorpscafe-a4.pdf')} download>A4-pdf</a><a href={pdfpad('dorpscafe-a3.pdf')} download>A3-pdf</a><a href={pdfpad('dorpscafe-web.png')} download>Affiche voor het web</a></p></section>
+  </div>
+  {plaatjes.length > 0 && <section class="cafe-galerij"><h2>In de pastorij en de tuin</h2>
+    <div>{plaatjes.map(blok => <figure><img loading="lazy" decoding="async" src={pad(blok.beeld.bestand)} alt={blok.beeld.alt}/>{blok.bijschrift && <figcaption>{blok.bijschrift}</figcaption>}</figure>)}</div>
+  </section>}
+</article>

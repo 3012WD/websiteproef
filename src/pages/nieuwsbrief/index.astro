@@ -6,14 +6,17 @@ const proef = process.env.PUBLIC_NIEUWSBRIEF_FORMULIER || '';
 if (proef && !/^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[\w.-]+\/s)\/[\w-]+\/exec$/.test(proef)) {
   throw new Error('Verwacht de openbare uitvoerings-URL van de Google-inschrijfproef.');
 }
-const inschrijven = proef || 'https://sites.google.com/view/3012wd/3012wd/nieuwsbrief';
-const uitschrijven = proef ? proef + '?actie=uitschrijflink' : 'https://sites.google.com/view/3012wd/3012wd/uitschrijven';
+const inschrijven = proef || 'https://docs.google.com/forms/d/e/1FAIpQLScXfKHNOsr8FSOGCGCCoV7Div8mL-Ojgw2ayzGxLpjJzcFy_Q/viewform';
+const uitschrijven = proef ? proef + '?actie=uitschrijflink' : 'https://docs.google.com/forms/d/e/1FAIpQLSdmVMEaZc1hThjEHSSoaRZuhQpqj2RbgDKG2izIN_W7lekSow/viewform';
 ---
 <Site titel="Nieuwsbrief · 3012WD">
   <article class="breedte blok leespagina">
-    <h1>Nieuwsbrief</h1>
+    <header class="kop-met-tekening"><h1>Nieuwsbrief</h1><img src={pad('illustraties/kaarten/nieuwsbrief.webp')} width="340" height="185" alt="Een nieuwsbrief in de maak aan een schrijftafel"/></header>
+    <p class="intro">Wat staat er te gebeuren in Wilsele-Dorp en Kareelveld? 3012WD mailt regelmatig over ontmoetingen, activiteiten en dossiers die het dorp aangaan.</p>
+    <p>Zo lees je over een nieuw speelplein, een feest in de tuin of een natuuractiviteit. Ook een openbaar onderzoek, zoals dat over de Marie-Thumassite, kan aanleiding zijn voor een editie. We sturen de nieuwsbrief wanneer er nieuws is.</p>
+    <p>Gebruik hetzelfde e-mailadres om je berichten te ontvangen of stop te zetten. Een buurtaccount is daarvoor niet nodig.</p>
     <p><a class="knop" href={inschrijven}>Inschrijven op de nieuwsbrief</a></p>
-    <p><a id="uitschrijven" href={uitschrijven}>Uitschrijven</a> · <a href={pad('dorp/3012wd/privacy/')}>Privacyverklaring</a></p>
+    <p><a id="uitschrijven" href={uitschrijven}>Uitschrijven</a> · <a href={pad('privacy/')}>Privacyverklaring</a></p>
     {nieuwsbrieven.length > 0 && <section><h2>Vorige edities</h2>
       <ul>{nieuwsbrieven.map(editie => <li><time datetime={editie.datum}>{datumtekst(editie.datum)}</time> · <a href={pad('nieuwsbrief/' + editie.id + '/')}>{editie.titel}</a></li>)}</ul>
     </section>}

@@ -13,10 +13,15 @@ function proefdb() {
     prepare(sql) {
       const statement = db.prepare(sql);
       const met = (waarden) => ({
-        bind: (...args) => met(args),
+        bind: (...args) => met(args.map((x) => (x instanceof ArrayBuffer ? new Uint8Array(x) : x))),
         first: () => statement.get(...waarden),
         all: () => ({ results: statement.all(...waarden) }),
-        run: () => ({ meta: statement.run(...waarden) }),
+        run: () => {
+          const totaal = () => db.prepare('SELECT total_changes() AS n').get().n;
+          const begin = totaal();
+          statement.run(...waarden);
+          return { meta: { changes: totaal() - begin } };
+        },
       });
       return met([]);
     },
@@ -154,7 +159,10 @@ test('worker weigert ongeconfigureerde en onbevoegde toegang; de interne proef v
   assert.deepEqual(await (await worker.fetch(req('/publiek'), zonderFirebase)).json(), []);
   assert.equal((await worker.fetch(req('/overzicht'), zonderFirebase)).status, 401);
   assert.equal((await worker.fetch(req('/aanmelden'), zonderFirebase)).status, 503);
-  assert.equal((await worker.fetch(req('/publiek'), { ...zonderFirebase, MODUS: 'publiek' })).status, 503);
+  assert.equal(
+    (await worker.fetch(req('/publiek'), { ...zonderFirebase, MODUS: 'publiek' })).status,
+    503,
+  );
   assert.equal((await worker.fetch(req('/overzicht'), env)).status, 401);
   assert.equal(
     (await worker.fetch(req('/overzicht', { headers: { Origin: 'https://ander.example.org' } }), env))
@@ -215,4 +223,75 @@ test('Firebase-introspectie en interne UID-lijst bepalen toegang en redactiebevo
   firebaseGeldig = false;
   assert.equal((await worker.fetch(aanvraag(), env)).status, 401);
   assert.equal(check.mock.callCount(), 5);
+});
+
+test('foto’s zijn privé tot goedkeuring en volgen eigendomsoverdracht en verbergen', async () => {
+  const { uploadFoto, leesFoto, schoneJpeg } = await import('../proeven/buurtportaal/fotos.mjs');
+  const db = proefdb(),
+    s = new Opslag(db),
+    id = crypto.randomUUID();
+  // Kleine baseline-segmenten met controleerbare EXIF-marker en beeldafmetingen.
+  const jpg = Uint8Array.from([
+    255, 216, 255, 225, 0, 9, 69, 120, 105, 102, 0, 0, 99, 255, 192, 0, 11, 8, 0, 1, 0, 1, 1, 1, 17, 0,
+    255, 218, 0, 8, 1, 1, 0, 0, 63, 0, 7, 255, 217,
+  ]);
+  const schoon = schoneJpeg(jpg, 320, 24000);
+  assert(!Buffer.from(schoon).includes('Exif'));
+  assert.throws(() => schoneJpeg(Uint8Array.from([...jpg, 43]), 320, 24000));
+  const pakket = Buffer.alloc(4);
+  pakket.writeUInt32BE(jpg.length);
+  const request = () =>
+    new Request('https://example.org/foto', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream' },
+      body: Buffer.concat([pakket, jpg, jpg]),
+    });
+  const beeld = await uploadFoto(db, s, bewoner, id, request());
+  const inhoud = {
+    ...profiel,
+    indeling: 'naast',
+    categorie: 'Buurt en ontmoeting',
+    fotos: [{ id: beeld, alt: 'Bomen langs de Vaart.', bijschrift: 'Eigen werk' }],
+  };
+  await assert.rejects(
+    s.opslaan(ander, { aanvraag: crypto.randomUUID(), soort: 'vereniging', inhoud }),
+    { status: 400 },
+  );
+  await s.opslaan(bewoner, { aanvraag: id, soort: 'vereniging', inhoud });
+  await assert.rejects(leesFoto(db, beeld, false), { status: 404 });
+  assert.deepEqual(await leesFoto(db, beeld, true, bewoner), schoon);
+  await assert.rejects(leesFoto(db, beeld, true, ander), { status: 404 });
+  await s.beslis(redactie, { id, versie: 1, actie: 'goedkeuren' });
+  assert.deepEqual(await leesFoto(db, beeld, false), schoon);
+  await assert.rejects(uploadFoto(db, s, ander, id, request()), { status: 403 });
+  const claim = await s.opslaan(ander, {
+    soort: 'aanspraak',
+    organisatie: id,
+    inhoud: { intro: 'Mijn bestuursmandaat is controleerbaar.' },
+  });
+  await s.beslis(redactie, { id: claim.id, versie: 1, actie: 'goedkeuren' });
+  await assert.rejects(uploadFoto(db, s, bewoner, id, request()), { status: 403 });
+  assert.deepEqual(await leesFoto(db, beeld, true, ander), schoon);
+  await s.beslis(redactie, { id, versie: 3, actie: 'verbergen' });
+  await assert.rejects(leesFoto(db, beeld, false), { status: 404 });
+});
+test('de 30 oorspronkelijke namen hebben unieke claim-IDs en volledige profielen bewaren de blokvolgorde', async () => {
+  const { voorstel } = await import('../proeven/buurtportaal/model.mjs');
+  const links = JSON.parse(
+    readFileSync(new URL('../src/data/basisverenigingen.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(links.length, 30);
+  assert.equal(new Set(links.map((p) => p.id)).size, 30);
+  for (const r of links) assert.equal(voorstel('vereniging', r).titel, r.titel);
+  const p = voorstel('vereniging', {
+    ...profiel,
+    indeling: 'breed',
+    contactmail: 'bestuur@example.invalid',
+    punt: { lat: 50.9, lon: 4.7 },
+    blokken: ['uren', 'contact', 'activiteiten', 'fotos', 'verhaal', 'bezoek'],
+  });
+  assert.equal(p.blokken[0], 'uren');
+  assert.equal(p.punt.lon, 4.7);
+  assert.throws(() => voorstel('vereniging', { ...p, sociaal: ['javascript:alert(1)'] }));
+  assert.throws(() => voorstel('vereniging', { ...p, blokken: ['uren', 'uren'] }));
 });

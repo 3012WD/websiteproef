@@ -8,6 +8,7 @@ import {
   publiekVan,
 } from './model.mjs';
 
+import { controleerFotos } from './fotos.mjs';
 const velden = 'id, soort, eigenaar, email, organisatie, voorstel, publiek, fase, versie';
 function leesRij(rij) {
   return (
@@ -35,7 +36,7 @@ export class Opslag {
   async publiek() {
     const { results } = await this.db
       .prepare(
-        "SELECT id,soort,publiek FROM bijdragen WHERE publiek IS NOT NULL AND (soort<>'activiteit' OR organisatie IS NULL OR organisatie IN (SELECT id FROM bijdragen WHERE publiek IS NOT NULL)) ORDER BY id",
+        "SELECT id,soort,organisatie,publiek FROM bijdragen WHERE publiek IS NOT NULL AND (soort<>'activiteit' OR organisatie IS NULL OR organisatie IN (SELECT id FROM bijdragen WHERE publiek IS NOT NULL)) ORDER BY id",
       )
       .all();
     return results.map((rij) => publiekVan({ ...rij, publiek: JSON.parse(rij.publiek) }));
@@ -69,6 +70,7 @@ export class Opslag {
     const rij = nieuw
       ? nieuweBijdrage(gebruiker, invoer, org, aanvraag)
       : wijzigBijdrage(oud, gebruiker, invoer, org);
+    await controleerFotos(this.db, rij);
     // De controle op de organisatieversie gebeurt samen met de schrijfopdracht.
     // Een gelijktijdige overdracht of intrekking verwerpt de verouderde opdracht.
     const guard = org ? ' AND EXISTS (SELECT 1 FROM bijdragen WHERE id=? AND versie=?)' : '';
@@ -153,7 +155,8 @@ export class Opslag {
         .prepare('UPDATE bijdragen SET publiek=?,fase=?,versie=versie+1 WHERE id=? AND versie=?')
         .bind(json(rij.publiek), rij.fase, rij.id, oud.versie)
         .run();
-      eis(r.meta.changes === 1, 409, 'Deze aanvraag is al behandeld.');
+      // Cloudflare D1 telt ook de overdracht in de SQLite-trigger mee.
+      eis(r.meta.changes > 0, 409, 'Deze aanvraag is al behandeld.');
     } catch (fout) {
       if (String(fout).includes('profiel intussen gewijzigd'))
         eis(false, 409, 'Het profiel is intussen gewijzigd.');

@@ -5,7 +5,8 @@ import Kaartmerk from '../components/Kaartmerk.astro';
 import Icoon from '../components/Icoon.astro';
 import { pad } from '../lib/paden';
 const { titel = '3012WD · Wilsele-Dorp & Kareelveld' } = Astro.props;
-const links = [['Agenda','agenda/'],['Dorpsdossiers','dossiers/'],['Werkgroepen','werkgroepen/']];
+import MenuKeuze from '../components/MenuKeuze.astro';
+import { werkgroepen, dossiers, verkiezingen, activiteiten, overOns } from '../lib/dorpsnavigatie';
 const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(route).replace(/\/$/, '');
 ---
 <!doctype html>
@@ -34,22 +35,24 @@ const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(r
     <a href={pad()} class="woordmerk" aria-label="3012WD, startpagina"><Kaartmerk klein/><span><b>3012<span>WD</span></b><small>Wilsele-Dorp &amp; Kareelveld</small></span></a>
     <button class="menuknop" type="button" aria-controls="hoofdmenu" aria-expanded="false"><Icoon naam="menu"/> Menu</button>
     <nav id="hoofdmenu" aria-label="Hoofdnavigatie">
-      <a href={pad()} aria-current={actief('')?'page':undefined}>Start</a>
-      {links.map(([naam,route])=><a href={pad(route)} aria-current={actief(route)?'page':undefined}>{naam}</a>)}
-      <details class="dorpkeus"><summary>Ons dorp <Icoon naam="chevron" maat={14}/></summary><div>
-        {[['Alle dorpspagina’s','dorp/'],['Activiteiten','dorp/activiteiten/'],['Verenigingen','verenigingen/'],['Ondernemers','ondernemers/'],['Accommodaties','dorp/in-ons-dorp/accommodaties/'],['Over de vzw','dorp/3012wd/ontstaan-visie/']].map(([naam,route])=><a href={pad(route)}>{naam}</a>)}
-      </div></details>
+      <a href={pad('agenda/')} aria-current={actief('agenda/')?'page':undefined}>Agenda</a>
+      <MenuKeuze titel="Activiteiten" links={activiteiten}/>
+      <MenuKeuze titel="Werkgroepen" links={werkgroepen.map(g=>[g.titel,'dorp/werkgroepen/'+g.slug+'/'])}><div class="subkeus"><small>WD Algemeen</small>{verkiezingen.map(([naam,route])=><a href={pad(route)}>{naam}</a>)}</div></MenuKeuze>
+      <MenuKeuze titel="Dorpsdossiers" links={dossiers}/>
+      <a href={pad('verenigingen/')}>Verenigingen</a><a href={pad('ondernemers/')}>Ondernemers</a>
+      <MenuKeuze titel="Over ons" links={overOns}/>
       <a class="inloggen" href={pad('buurtportaal/')}><Icoon naam="persoon" maat={16}/> Inloggen</a>
       <a class="lidknop" href={pad('lid-worden/')}>Lid worden <Icoon naam="pijl" maat={15}/></a>
     </nav>
   </div>
 </header>
 <main id="inhoud" tabindex="-1"><slot name="kop"/><slot/></main>
+<figure class="toekomstrand"><img src={pad("illustraties/dorp-toekomst.webp")} alt="Een groener Wilsele-Dorp met een plein bij Sint-Martinus, fietsers aan de Vaart en een faunafort bij Bellefroid." loading="lazy" width="2160" height="720"/><figcaption>Wilsele-Dorp, een toekomstbeeld</figcaption></figure>
 <footer class="dorpsvoet"><div class="breedte voetinhoud"><div><a href={pad()} class="woordmerk"><Kaartmerk klein/><span><b>3012WD</b><small>Wilsele-Dorp &amp; Kareelveld</small></span></a><p>Onafhankelijk bewonersplatform</p></div>
 <div><h2>Ons dorp</h2><a href={pad('dorp/')}>Alle dorpspagina’s</a><a href={pad('verenigingen/')}>Verenigingen</a><a href={pad('ondernemers/')}>Ondernemers</a></div>
 <div><h2>Meedoen</h2><a href={pad('buurtportaal/?actie=activiteit')}>Activiteit indienen</a><a href={pad('lid-worden/')}>Lid worden</a><a href={pad('nieuwsbrief/')}>Nieuwsbrief en uitschrijven</a></div>
-<div><h2>3012WD</h2><a href={pad('dorp/3012wd/contact/')}>Contact</a><a href={pad('proef/')}>Vergelijk de tekenstijlen</a><a href={pad('beheer/')}>Websitebeheer</a></div></div>
-<div class="breedte voetregel"><span>vzw 3012WD</span><a href={pad('dorp/3012wd/privacy/')}>Privacyverklaring</a></div>
+<div><h2>3012WD</h2><a href={pad('dorp/3012wd/contact/')}>Contact</a><a href={pad('beeldrechten/')}>Beeldrechten</a><a href={pad('beheer/')}>Websitebeheer</a></div></div>
+<div class="breedte voetregel"><span>vzw 3012WD</span><a href={pad('privacy/')}>Privacyverklaring</a></div>
 </footer>
 <script>
   const html = document.documentElement;
@@ -72,8 +75,9 @@ const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(r
   const menu=document.querySelector<HTMLElement>('#hoofdmenu')!, knop=document.querySelector<HTMLButtonElement>('.menuknop')!;
   document.documentElement.classList.add('met-script');
   knop.onclick=()=>{const open=knop.getAttribute('aria-expanded')!=='true';knop.setAttribute('aria-expanded',String(open));menu.classList.toggle('menu-open',open);};
-  const details=document.querySelector<HTMLDetailsElement>('.dorpkeus')!;
-  document.addEventListener('click',e=>{if(!details.contains(e.target as Node))details.open=false;});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(details.open){details.open=false;details.querySelector('summary')?.focus();}else if(menu.classList.contains('menu-open')){knop.click();knop.focus();}}});
+  const keuzen=[...document.querySelectorAll<HTMLDetailsElement>('.dorpkeus')];
+  for(const keuze of keuzen) keuze.addEventListener('toggle',()=>{if(keuze.open)for(const ander of keuzen)if(ander!==keuze)ander.open=false;});
+  document.addEventListener('click',e=>{for(const keuze of keuzen)if(!keuze.contains(e.target as Node))keuze.open=false;});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=keuzen.find(k=>k.open);if(open){open.open=false;open.querySelector('summary')?.focus();}else if(menu.classList.contains('menu-open')){knop.click();knop.focus();}});
 </script>
 </body></html>

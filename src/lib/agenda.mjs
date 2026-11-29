@@ -75,7 +75,8 @@ export function ics(activiteit, nu = new Date()) {
   const regels = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//3012WD//Dorpsagenda//NL', 'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT', 'UID:' + ontsnap(id) + '@3012wd.be', 'DTSTAMP:' + stempel(nu), start];
   if (einde) regels.push('DTEND:' + stempel(utcTijd(datum, einde)));
-  regels.push('SUMMARY:' + ontsnap(titel), 'DESCRIPTION:' + ontsnap(intro), 'LOCATION:' + ontsnap(locatie),
+  const beschrijving = [intro, ...(activiteit.programma || []), activiteit.toegang].filter(Boolean).join('\n');
+  regels.push('SUMMARY:' + ontsnap(titel), 'DESCRIPTION:' + ontsnap(beschrijving), 'LOCATION:' + ontsnap(locatie),
     'STATUS:' + (status === 'afgelast' ? 'CANCELLED' : 'CONFIRMED'), 'END:VEVENT', 'END:VCALENDAR');
   return regels.map(vouw).join('\r\n') + '\r\n';
 }

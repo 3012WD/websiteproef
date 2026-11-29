@@ -19,7 +19,8 @@ const verhaal = veld('blokken', 'Inhoudsblokken', 'list', {
   required: false, typeKey: 'type',
   types: [
     sectie('tekst', 'Tekst', [veld('titel', 'Tussenkop', 'string', { required: false }), veld('tekst', 'Tekst', 'text')]),
-    sectie('beeld', 'Afbeelding', [beeld('beeld', true), veld('bijschrift', 'Bijschrift', 'string', { required: false })]),
+    sectie('beeld', 'Afbeelding', [beeld('beeld', true), veld('bijschrift', 'Bijschrift', 'string', { required: false }),
+      veld('opAffiche', 'Als tweede beeld op de dorpscafé-affiche', 'boolean', { required:false, default:false })]),
     sectie('citaat', 'Citaat', [veld('tekst', 'Citaat', 'text'), veld('naam', 'Bron', 'string', { required: false })]),
     sectie('oproep', 'Oproep', [veld('tekst', 'Uitnodiging', 'text'), groep]),
   ],
@@ -61,6 +62,8 @@ const verzameling = (name, label, fields) => ({
 });
 
 export function cmsConfiguratie({ backend, site }) {
+  const interneRedactie = backend.name === 'github' && backend.auth_type === 'additions' &&
+    backend.repo?.toLowerCase() === '3012wd/websiteproef-inhoud';
   return {
     load_config_file: false, backend, site_url: site, display_url: site,
     locale: 'nl', publish_mode: 'simple', media_folder: 'public/media', public_folder: '/media',
@@ -76,13 +79,22 @@ export function cmsConfiguratie({ backend, site }) {
         ] },
       ] },
       { ...verzameling('dorp', 'Bestaande dorpspagina’s', [
-        veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), veld('inhoud', 'Inhoud', 'markdown'),
+        veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), beeld('beeld'), veld('inhoud', 'Inhoud', 'markdown'),
+        veld('galerij','Getekende beelden','list',{required:false,fields:[veld('bestand','Tekening','image'),veld('alt','Alternatieve tekst'),veld('bijschrift','Bijschrift','string',{required:false})]}),
       ]), create: false, delete: false },
+      ...(interneRedactie ? [{ ...verzameling('privaat-dorp', 'Intern dorpsarchief', [
+        veld('titel', 'Titel'), veld('oudpad', 'Oorspronkelijk pad', 'hidden'), veld('inhoud', 'Afgeschermde inhoud', 'markdown'),
+        veld('beelden', 'Interne beelden', 'list', { required:false, fields:[veld('bestand','Beeld','image'),veld('beschrijving','Beschrijving')] }),
+        veld('bronnen', 'Oorspronkelijke insluitingen', 'list', { required:false, fields:[veld('titel','Titel'),veld('soort','Soort'),veld('url','Interne bronverwijzing')] }),
+      ]), media_folder: '/intern/beeld', public_folder: '/intern/beeld', create: false, delete: false }] : []),
+      { ...verzameling('stukken', 'Dossierstukken en verslagen', [veld('titel', 'Titel'), veld('rubriek', 'Rubriek'), veld('houder', 'Bijbehorende dorpspagina', 'hidden'), veld('inhoud', 'Leesversie', 'markdown')]), create: false, delete: false },
       verzameling('nieuwsbrieven', 'Nieuwsbriefarchief', [
         veld('titel', 'Titel'), datum('datum', 'Editiedatum'), veld('inhoud', 'Gecontroleerde publieksversie', 'markdown'),
       ]),
       verzameling('activiteiten', 'Activiteiten', [...paginavelden, datum('datum', 'Datum'),
         veld('aanvang', 'Aanvang (uu:mm)'), veld('einde', 'Einde (uu:mm)', 'string', { required: false }), veld('locatie', 'Locatie'),
+        veld('toegang', 'Toegang of prijs', 'string', { required:false }),
+        veld('programma', 'Programma', 'list', { required:false, field:veld('onderdeel','Onderdeel') }),
         keuze('status', 'Status', [['gepland', 'Gepland'], ['verplaatst', 'Verplaatst'], ['afgelast', 'Afgelast']], 'gepland'),
         groep, verhaal,
       ]),

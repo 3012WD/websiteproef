@@ -1,3 +1,5 @@
+import { profielvelden } from './profiel.mjs';
+
 export class Portaalfout extends Error {
   constructor(status, message) {
     super(message);
@@ -24,7 +26,10 @@ function veld(data, naam, lengte, verplicht = true) {
 }
 export function voorstel(soort, data) {
   eis(data && typeof data === 'object', 400, 'De bijdrage ontbreekt.');
-  const inhoud = { titel: veld(data, 'titel', 110), intro: veld(data, 'intro', 2000) };
+  const inhoud = {
+    titel: veld(data, 'titel', 110),
+    intro: veld(data, 'intro', 2000, soort === 'activiteit'),
+  };
   if (soort === 'activiteit') {
     const datum = veld(data, 'datum', 10);
     const aanvang = veld(data, 'aanvang', 5, false);
@@ -61,11 +66,13 @@ export function voorstel(soort, data) {
     400,
     'Kies een logo uit het webbeeldarchief.',
   );
-  return { ...inhoud, website, logo };
+  return { ...inhoud, website, logo, ...profielvelden(soort, data, { veld, eis, isId }) };
 }
 export function publiekVan(rij) {
   if (!rij.publiek || rij.soort === 'aanspraak') return null;
-  return { id: rij.id, soort: rij.soort, ...voorstel(rij.soort, rij.publiek) };
+  const koppeling =
+    rij.soort === 'activiteit' && isId(rij.organisatie) ? { organisatie: rij.organisatie } : {};
+  return { id: rij.id, soort: rij.soort, ...koppeling, ...voorstel(rij.soort, rij.publiek) };
 }
 export const magBeheren = (rij, gebruiker, org) =>
   rij.soort === 'activiteit' && rij.organisatie
@@ -98,6 +105,7 @@ export function nieuweBijdrage(gebruiker, invoer, org, id) {
     };
   }
   const inhoud = voorstel(soort, invoer.inhoud);
+  eis(inhoud.intro, 400, 'Geef een korte beschrijving.');
   const alsOrganisatie = !!invoer.organisatie;
   if (alsOrganisatie)
     eis(

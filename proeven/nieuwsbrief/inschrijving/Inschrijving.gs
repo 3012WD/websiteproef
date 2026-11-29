@@ -1,4 +1,4 @@
-/** Afzonderlijke publieke Google-webapp. De proef kent uitsluitend de ingestelde testadressen. */
+/** Afzonderlijke webapp voor nieuwsbriefkeuzes. Zonder expliciete publieke modus zijn alleen testadressen toegelaten. */
 const kolommen = ['E-mailadres','Status','Aangevraagd','Bevestigd','Afgemeld','Bevestigingshash','Vervalt','Afmeldcode','Herkomst'];
 
 function instellingen_() { return PropertiesService.getScriptProperties(); }
@@ -37,9 +37,14 @@ function register_() {
   if (blad.getRange(1,1,1,kolommen.length).getValues()[0].join('|') !== kolommen.join('|')) throw new Error('Onverwachte registerindeling.');
   return blad;
 }
+function adresToegelaten_(adres) {
+  if (adres.length > 254 || !/^[a-z0-9][a-z0-9._+%-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(adres)) return false;
+  const opties = instellingen_();
+  if (opties.getProperty('MODUS') === 'publiek') return true;
+  return (opties.getProperty('TESTADRESSEN') || '').split(',').some(s => s.trim().toLowerCase() === adres);
+}
 function verwerkAanvraag_(adres, blad, rijen, nu) {
-  const toegestaan = (instellingen_().getProperty('TESTADRESSEN') || '').split(',').map(s => s.trim().toLowerCase());
-  if (!toegestaan.includes(adres) || !/^[a-z0-9][a-z0-9._+%-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(adres)) return;
+  if (!adresToegelaten_(adres)) return;
   const positie = rijen.findIndex(rij => rij[0] === adres);
   const oud = rijen[positie];
   if (oud && (oud[1] === 'actief' || (nu - new Date(oud[2]).getTime() < 3600000))) return;
@@ -49,17 +54,16 @@ function verwerkAanvraag_(adres, blad, rijen, nu) {
   if (positie < 0) blad.appendRow(regel);
   else blad.getRange(positie + 2,1,1,kolommen.length).setValues([regel]);
   SpreadsheetApp.flush();
-  MailApp.sendEmail({to:adres,subject:'[PROEF 3012WD] Bevestig je inschrijving', name:'3012WD',body:'Bevestig je inschrijving binnen 48 uur via ' + formulierUrl_() + '?actie=bevestigen&code=' + code});
+  MailApp.sendEmail({to:adres,subject:'[3012WD] Bevestig je inschrijving', name:'3012WD',body:'Bevestig je inschrijving binnen 48 uur via ' + formulierUrl_() + '?actie=bevestigen&code=' + code});
 }
 function stuurAfmeldlink_(adres, rijen, nu) {
   const rij = rijen.find(r => r[0] === adres && r[1] === 'actief' && r[7]);
   if (!rij || !MailApp.getRemainingDailyQuota()) return;
-  const toegestaan = (instellingen_().getProperty('TESTADRESSEN') || '').split(',').map(s => s.trim().toLowerCase());
-  if (!toegestaan.includes(adres)) return;
+  if (!adresToegelaten_(adres)) return;
   const sleutel = 'afmeldvraag_' + hash_(adres);
   if (nu - Number(instellingen_().getProperty(sleutel) || 0) < 3600000) return;
   instellingen_().setProperty(sleutel,String(nu));
-  MailApp.sendEmail({to:adres,subject:'[PROEF 3012WD] Persoonlijke afmeldlink', name:'3012WD',body:'Via deze link kun je je uitschrijven: ' + formulierUrl_() + '?actie=afmelden&code=' + rij[7]});
+  MailApp.sendEmail({to:adres,subject:'[3012WD] Persoonlijke afmeldlink', name:'3012WD',body:'Via deze link kun je je uitschrijven: ' + formulierUrl_() + '?actie=afmelden&code=' + rij[7]});
 }
 function verwerkKeuze_(actie, code, blad, rijen, nu) {
   if (!/^[a-f0-9]{64}$/.test(code)) return false;
@@ -84,11 +88,11 @@ function doPost(e) {
     const rijen = blad.getDataRange().getValues().slice(1);
     if (p.actie === 'uitschrijflink') {
       stuurAfmeldlink_(String(p.adres || '').trim().toLowerCase(),rijen,Date.now());
-      return pagina_('Uitschrijven','<p>Als dit adres een actieve inschrijving voor de proef heeft, ontvang je een persoonlijke afmeldlink.</p>');
+      return pagina_('Uitschrijven','<p>Als dit adres een actieve inschrijving heeft, ontvang je een persoonlijke afmeldlink.</p>');
     }
     if (p.actie === 'aanvragen' && p.toestemming === 'ja') {
       verwerkAanvraag_(String(p.adres || '').trim().toLowerCase(),blad,rijen,Date.now());
-      return pagina_('Nieuwsbrief','<p>Als je adres voor deze proef in aanmerking komt, kun je de inschrijving bevestigen via de mail.</p>');
+      return pagina_('Nieuwsbrief','<p>Als je inschrijving nog moet worden bevestigd, ontvang je hiervoor een e-mail. Controleer ook je map met ongewenste berichten.</p>');
     }
     if ((p.actie === 'bevestigen' || p.actie === 'afmelden') && verwerkKeuze_(p.actie,String(p.code || ''),blad,rijen,Date.now())) {
       return pagina_('Nieuwsbrief',p.actie === 'bevestigen' ? '<p>Je inschrijving is bevestigd.</p>' : '<p>Je bent uitgeschreven.</p>');

@@ -48,6 +48,11 @@ jobs:
         run: node scripts/neem-proefinhoud-over.mjs .cms-inhoud
       - run: npm ci
       - run: npm test
+      - name: Affiches vanuit de actuele redactie-inhoud opmaken
+        run: |
+          python3 -m venv "$RUNNER_TEMP/drukwerk"
+          "$RUNNER_TEMP/drukwerk/bin/pip" install -r scripts/drukwerk/requirements.txt
+          "$RUNNER_TEMP/drukwerk/bin/python" scripts/drukwerk/dorpscafe.py
       - run: npm run build
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:

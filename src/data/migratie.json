@@ -1,25 +1,19 @@
 [
   {
     "oudpad": "/3012wd",
-    "bestand": "3012wd",
-    "beelden": 1,
-    "contactregels": 3
+    "bestand": "3012wd"
   },
   {
     "oudpad": "/3012wd/nieuwsbrief",
-    "bestand": "3012wd-nieuwsbrief",
-    "insluitingen": 1
+    "bestand": "3012wd-nieuwsbrief"
   },
   {
     "oudpad": "/3012wd/ontstaan-visie",
-    "bestand": "3012wd-ontstaan-visie",
-    "beelden": 1,
-    "documentenOvergenomen": 1
+    "bestand": "3012wd-ontstaan-visie"
   },
   {
     "oudpad": "/3012wd/contact",
-    "bestand": "3012wd-contact",
-    "contactregels": 4
+    "bestand": "3012wd-contact"
   },
   {
     "oudpad": "/activiteiten",
@@ -27,19 +21,15 @@
   },
   {
     "oudpad": "/activiteiten/buurtmoestuin",
-    "bestand": "activiteiten-buurtmoestuin",
-    "beelden": 3
+    "bestand": "activiteiten-buurtmoestuin"
   },
   {
     "oudpad": "/activiteiten/petanque",
-    "bestand": "activiteiten-petanque",
-    "verwijzingen": 1,
-    "insluitingen": 1
+    "bestand": "activiteiten-petanque"
   },
   {
     "oudpad": "/activiteiten/fotos",
-    "bestand": "activiteiten-fotos",
-    "verwijzingen": 8
+    "bestand": "activiteiten-fotos"
   },
   {
     "oudpad": "/in-ons-dorp",
@@ -47,17 +37,11 @@
   },
   {
     "oudpad": "/in-ons-dorp/accommodaties",
-    "bestand": "in-ons-dorp-accommodaties",
-    "beelden": 1,
-    "documentenOvergenomen": 1,
-    "contactkolommen": true
+    "bestand": "in-ons-dorp-accommodaties"
   },
   {
     "oudpad": "/in-ons-dorp/verenigingen",
-    "bestand": "in-ons-dorp-verenigingen",
-    "beelden": 1,
-    "documentenOvergenomen": 1,
-    "contactkolommen": true
+    "bestand": "in-ons-dorp-verenigingen"
   },
   {
     "oudpad": "/werkgroepen",
@@ -65,15 +49,11 @@
   },
   {
     "oudpad": "/werkgroepen/wd-milieu",
-    "bestand": "werkgroepen-wd-milieu",
-    "verwijzingen": 1,
-    "contactregels": 2
+    "bestand": "werkgroepen-wd-milieu"
   },
   {
     "oudpad": "/werkgroepen/wd-milieu/autodelen",
-    "bestand": "werkgroepen-wd-milieu-autodelen",
-    "insluitingen": 1,
-    "beelden": 1
+    "bestand": "werkgroepen-wd-milieu-autodelen"
   },
   {
     "oudpad": "/werkgroepen/wd-milieu/mobiliteit",
@@ -89,24 +69,19 @@
   },
   {
     "oudpad": "/werkgroepen/wd-milieu/vijvers-van-bellefroid",
-    "bestand": "werkgroepen-wd-milieu-vijvers-van-bellefroid",
-    "insluitingen": 3,
-    "beelden": 4
+    "bestand": "werkgroepen-wd-milieu-vijvers-van-bellefroid"
   },
   {
     "oudpad": "/werkgroepen/wd-milieu/voedselbos",
-    "bestand": "werkgroepen-wd-milieu-voedselbos",
-    "beelden": 1
+    "bestand": "werkgroepen-wd-milieu-voedselbos"
   },
   {
     "oudpad": "/werkgroepen/wd-milieu/verslagen",
-    "bestand": "werkgroepen-wd-milieu-verslagen",
-    "insluitingen": 1
+    "bestand": "werkgroepen-wd-milieu-verslagen"
   },
   {
     "oudpad": "/werkgroepen/wd-ruimte",
-    "bestand": "werkgroepen-wd-ruimte",
-    "beelden": 2
+    "bestand": "werkgroepen-wd-ruimte"
   },
   {
     "oudpad": "/werkgroepen/wd-ruimte/kolonel-begaultlaan",
@@ -114,36 +89,27 @@
   },
   {
     "oudpad": "/werkgroepen/wd-sociaal",
-    "bestand": "werkgroepen-wd-sociaal",
-    "contactregels": 2
+    "bestand": "werkgroepen-wd-sociaal"
   },
   {
     "oudpad": "/werkgroepen/wd-algemeen",
-    "bestand": "werkgroepen-wd-algemeen",
-    "contactregels": 2
+    "bestand": "werkgroepen-wd-algemeen"
   },
   {
     "oudpad": "/werkgroepen/vzw-3012wd",
-    "bestand": "werkgroepen-vzw-3012wd",
-    "insluitingen": 1,
-    "beelden": 1,
-    "contactregels": 1
+    "bestand": "werkgroepen-vzw-3012wd"
   },
   {
     "oudpad": "/werkgroepen/verkiezingen-2024",
-    "bestand": "werkgroepen-verkiezingen-2024",
-    "verwijzingen": 7
+    "bestand": "werkgroepen-verkiezingen-2024"
   },
   {
     "oudpad": "/werkgroepen/verkiezingen-2018",
-    "bestand": "werkgroepen-verkiezingen-2018",
-    "verwijzingen": 3,
-    "beelden": 1
+    "bestand": "werkgroepen-verkiezingen-2018"
   },
   {
     "oudpad": "/werkgroepen/verkiezingen-2018/0-publieksvragen",
-    "bestand": "werkgroepen-verkiezingen-2018-0-publieksvragen",
-    "verwijzingen": 2
+    "bestand": "werkgroepen-verkiezingen-2018-0-publieksvragen"
   },
   {
     "oudpad": "/werkgroepen/verkiezingen-2018/1-buurtcentrum",
@@ -212,61 +178,5 @@
   {
     "oudpad": "/werkgroepen/verkiezingen-2018/17-groene-rand",
     "bestand": "werkgroepen-verkiezingen-2018-17-groene-rand"
-  },
-  {
-    "oudpad": "/3012wd/uitschrijven",
-    "bestand": "3012wd-uitschrijven",
-    "insluitingen": 1
-  },
-  {
-    "oudpad": "/3012wd/privacy",
-    "bestand": "3012wd-privacy",
-    "beelden": 1,
-    "documentenOvergenomen": 1
-  },
-  {
-    "oudpad": "/activiteiten/dorpscafé",
-    "bestand": "activiteiten-dorpscafe",
-    "beelden": 1
-  },
-  {
-    "oudpad": "/activiteiten/agenda",
-    "bestand": "activiteiten-agenda",
-    "insluitingen": 1
-  },
-  {
-    "oudpad": "/activiteiten/halloweentocht",
-    "bestand": "activiteiten-halloweentocht"
-  },
-  {
-    "oudpad": "/activiteiten/oogstfeest",
-    "bestand": "activiteiten-oogstfeest"
-  },
-  {
-    "oudpad": "/activiteiten/voetbaltoernooi",
-    "bestand": "activiteiten-voetbaltoernooi"
-  },
-  {
-    "oudpad": "/werkgroepen/wd-milieu/voedselbos/eiland-1",
-    "bestand": "werkgroepen-wd-milieu-voedselbos-eiland-1"
-  },
-  {
-    "oudpad": "/werkgroepen/wd-milieu/voedselbos/eiland-2",
-    "bestand": "werkgroepen-wd-milieu-voedselbos-eiland-2",
-    "beelden": 7
-  },
-  {
-    "oudpad": "/werkgroepen/wd-milieu/voedselbos/eiland-3",
-    "bestand": "werkgroepen-wd-milieu-voedselbos-eiland-3",
-    "beelden": 4
-  },
-  {
-    "oudpad": "/werkgroepen/wd-milieu/voedselbos/eiland-4",
-    "bestand": "werkgroepen-wd-milieu-voedselbos-eiland-4"
-  },
-  {
-    "oudpad": "/werkgroepen/wd-milieu/voedselbos/koken-met-kruiden",
-    "bestand": "werkgroepen-wd-milieu-voedselbos-koken-met-kruiden",
-    "beelden": 4
   }
 ]

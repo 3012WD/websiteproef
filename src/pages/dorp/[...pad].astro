@@ -1,38 +1,72 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { dorpspaginas, dorpspad, bronUrl, groepVan } from '../../lib/dorp';
+import { dorpspaginas, dorpspad, groepVan } from '../../lib/dorp';
+import { dorpsbeeld } from '../../lib/dorpsbeelden';
 import { maakDorpsweergave } from '../../lib/dorp-markdown.mjs';
 import { pad } from '../../lib/paden';
-import { startpagina } from '../../lib/inhoud';
 import { functies } from '../../lib/migratieroutes.mjs';
-import inventaris from '../../data/migratie.json';
 import '../../css/dorpsarchief.css';
-
 export function getStaticPaths() {
   return dorpspaginas.map((pagina) => ({ params: { pad: pagina.oudpad.slice(1) }, props: { pagina } }));
 }
 const { pagina } = Astro.props;
 const functie = functies[pagina.oudpad];
 const groep = groepVan(pagina.oudpad);
-const hoofdstukken = dorpspaginas.filter((item) => item.oudpad.slice(0, item.oudpad.lastIndexOf('/')) === pagina.oudpad);
-const boven = dorpspaginas.find((item) => item.oudpad === pagina.oudpad.slice(0, pagina.oudpad.lastIndexOf('/')));
-const stand = inventaris.find((item) => item.oudpad === pagina.oudpad)!;
-const illustratie = pagina.oudpad.includes('voedselbos') ? 'voedselbos' : pagina.oudpad.includes('buurtmoestuin') ? 'moestuin' : pagina.oudpad.includes('bellefroid') ? 'bellefroid' : '';
+const hoofdstukken = dorpspaginas.filter(
+  (item) => item.oudpad.slice(0, item.oudpad.lastIndexOf('/')) === pagina.oudpad,
+);
+const boven = dorpspaginas.find(
+  (item) => item.oudpad === pagina.oudpad.slice(0, pagina.oudpad.lastIndexOf('/')),
+);
+const beeld = pagina.beeld ?? dorpsbeeld(pagina.oudpad);
 const html = maakDorpsweergave(import.meta.env.BASE_URL)(pagina.inhoud);
 ---
+
 <Site titel={pagina.titel + ' · 3012WD'}>
   <article class="dorpsartikel">
     <nav class="dorpskruimels" aria-label="Kruimelpad">
-      <a href={pad('dorp/')}>Inhoud van de vereniging</a>
-      {boven && <><span aria-hidden="true">/</span><a href={dorpspad(boven.oudpad)}>{boven.titel}</a></>}
+      <a href={pad('dorp/')}>Ons dorp</a>
+      {boven && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={dorpspad(boven.oudpad)}>{boven.titel}</a>
+        </>
+      )}
     </nav>
-    <header class:list={[{ "kop-met-tekening": illustratie }]}><div><p class="dorpsrubriek">{groep.titel}</p><h1>{pagina.titel}</h1></div>{illustratie && <img width="220" height="120" alt="" src={pad("illustraties/"+illustratie+(startpagina.heroStijl==="vlak"?"":"-"+startpagina.heroStijl)+".webp")} />}</header>
-    {functie && <p><a href={pad(functie.route)}>{functie.label}</a></p>}
+    <header class="kop-met-tekening">
+      <div>
+        <p class="dorpsrubriek">{groep.titel}</p>
+        <h1>{pagina.titel}</h1>
+      </div>
+      <img width="340" height="185" src={pad(beeld.bestand)} alt={beeld.alt} />
+    </header>
+    {functie && (
+      <p>
+        <a href={pad(functie.route)}>{functie.label}</a>
+      </p>
+    )}
     <div class="brontekst" set:html={html} />
-    {hoofdstukken.length > 0 && <section class="dorpverder"><h2>Meer over {pagina.titel}</h2><ul>{hoofdstukken.map((item) => <li><a href={dorpspad(item.oudpad)}>{item.titel}</a></li>)}</ul></section>}
-    <footer class="dorpsbron">
-      {(stand.insluitingen || stand.verwijzingen || stand.beelden) && <p>De oorspronkelijke pagina bevat ook beeldmateriaal, een formulier of bijlagen. De vereniging beoordeelt welke onderdelen naar deze site kunnen overgaan.</p>}
-      <a href={bronUrl(pagina.oudpad)}>Bekijk de oorspronkelijke pagina op Google Sites ↗</a>
-    </footer>
+    {pagina.galerij.length > 0 && (
+      <div class="dorpsbeeldreeks">
+        {pagina.galerij.map((illustratie) => (
+          <figure>
+            <img loading="lazy" src={pad(illustratie.bestand)} alt={illustratie.alt} />
+            {illustratie.bijschrift && <figcaption>{illustratie.bijschrift}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+    {hoofdstukken.length > 0 && (
+      <section class="dorpverder">
+        <h2>Meer over {pagina.titel}</h2>
+        <ul>
+          {hoofdstukken.map((item) => (
+            <li>
+              <a href={dorpspad(item.oudpad)}>{item.titel}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </article>
 </Site>

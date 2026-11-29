@@ -7,3 +7,12 @@
 .dorpszoeken{display:grid;gap:.4rem;max-width:34rem;margin:1.6rem 0}.dorpszoeken label{font-weight:650}.dorpszoeken input{width:100%;font:inherit;padding:.65em .9em;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.5rem}
 .dorpsgroepen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.6rem}.dorpsgroepen section{border-top:1px solid currentColor;padding-top:1.2rem}.dorpsgroepen h2{font-size:1.35rem}
 .dorpsgroepen ul,.dorpverder ul{padding-inline-start:1.1rem}.dorpsgroepen li,.dorpverder li{margin:.4em 0}
+.dorpsbeeldreeks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+.dorpsbeeldreeks figure { margin: 0; }
+.dorpsbeeldreeks img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.dorpsbeeldreeks figcaption { margin-block-start: .5rem; font-size: .94rem; }

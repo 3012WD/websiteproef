@@ -46,16 +46,11 @@ try {
   await bezoek('agenda/');
   assert.equal(await pagina.locator('html').getAttribute('data-thema'),'donker');
   await pagina.getByRole('button',{name:'Licht thema inschakelen'}).click();
-  for(const route of ['beeldbronnen/','dorp/','dorp/3012wd/privacy/','dorp/activiteiten/buurtmoestuin/','lid-worden/','vrijwilliger/','vragen/','ondernemers/','verenigingen/','buurtportaal/','nieuwsbrief/','proef/']) await bezoek(route);
-  assert.equal(await pagina.locator('.staal').count(),3);
-  for(const stijl of ['vlak','aquarel','drukinkt']) {
-    await bezoek('proef/'+stijl+'/');
-    assert.ok((await pagina.locator('.panorama img').first().getAttribute('src')).endsWith('/'+stijl+'.webp'));
-    await bezoek('proef/affiche/'+stijl+'/');
-    await pagina.emulateMedia({media:'print'});
-    assert.equal(await pagina.locator('nav').isVisible(),false);
-    await pagina.emulateMedia({media:'screen'});
+  for (const route of ['beeldrechten/', 'dorp/', 'privacy/', 'dorp/activiteiten/buurtmoestuin/', 'lid-worden/', 'vrijwilliger/', 'vragen/', 'ondernemers/', 'verenigingen/', 'buurtportaal/', 'nieuwsbrief/']) {
+    await bezoek(route);
   }
+  await bezoek('');
+  assert.equal(await pagina.locator('.kennismaking article').count(), 7);
   await pagina.setViewportSize({width:1200,height:800});
   await bezoek('');
   const vlak = await pagina.locator('[data-dorpsbeeld]').boundingBox();
@@ -66,7 +61,7 @@ try {
   await bezoek('beheer/?zandbak');
   await pagina.getByRole('button',{name:/demo starten|start demo|testrepository|test repository/i}).first().waitFor({timeout:30000});
   assert.deepEqual(fouten,[]);
-  console.log('Desktop en mobiel, drie stijlen, kaartlogo, beweging, thema, lettergrootte, routes, affiche en CMS gecontroleerd.');
+  console.log('Desktop en mobiel, kennismakingskaarten, kaartlogo, beweging, thema, lettergrootte, routes en CMS gecontroleerd.');
 } finally {
   await browser.close();
 }
