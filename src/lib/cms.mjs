@@ -45,7 +45,7 @@ const startpagina = veld('blokken', 'Volgorde van de startpagina', 'list', {
   min: 1, typeKey: 'type',
   types: [
     sectie('beeldheader', 'Beeldheader', []),
-    sectie('agenda', 'Agenda en dorpsdossiers', []),
+    sectie('agenda', 'Dorpsagenda en dorpsdossiers', []),
     sectie('uitgelicht', 'Uit het dorp', [kaarten(0)]),
     sectie('affiche', 'Affiche', [relatie('activiteit', 'Activiteit', 'activiteiten'), veld('bijschrift', 'Bijschrift'), datum('vanaf', 'Zichtbaar vanaf', false), datum('totEnMet', 'Zichtbaar tot en met', false)]),
     sectie('artikels', 'Uitgelichte artikels', [veld('titel', 'Titel'), rijen]),

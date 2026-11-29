@@ -29,7 +29,7 @@ const blokken=startpagina.blokken.filter(b=>isZichtbaar(b));
         <section class="begroeting"><h2>Welkom bij <em>3012WD</em></h2>
           <div set:html={kortWelkom}/>
           <a class="tekstlink" href={pad('dorp/3012wd/ontstaan-visie/')}>Over de vereniging <Icoon naam="pijl" maat={17}/></a></section>
-        <section class="kortvak agenda-vak"><div class="vaktitel"><Icoon naam="agenda" maat={24}/><h2>Agenda</h2></div><AgendaKort/><a class="vaklink" href={pad('agenda/')}>Hele agenda <Icoon naam="pijl" maat={16}/></a></section>
+        <section class="kortvak agenda-vak"><div class="vaktitel"><Icoon naam="agenda" maat={24}/><h2>Dorpsagenda</h2></div><AgendaKort/><a class="vaklink" href={pad('agenda/')}>Hele dorpsagenda <Icoon naam="pijl" maat={16}/></a></section>
         <section class="kortvak dossier-vak"><div class="vaktitel"><Icoon naam="map" maat={24}/><h2>Dorpsdossiers</h2></div><ul class="dossierlinks">{dossiers.map(([titel,route])=><li><a href={pad(route)}>{titel}<Icoon naam="schuin" maat={14}/></a></li>)}</ul></section>
       </div>;
       case 'uitgelicht': {

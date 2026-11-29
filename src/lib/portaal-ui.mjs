@@ -141,7 +141,7 @@ function invoer(type, rij = null) {
   el('formtitel').textContent = rij
     ? 'Bijdrage wijzigen'
     : event
-      ? 'Activiteit indienen'
+      ? 'Eigen activiteit indienen'
       : claim
         ? 'Bestaand profiel beheren'
         : 'Een profiel aanvragen';

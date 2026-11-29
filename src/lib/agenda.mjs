@@ -26,6 +26,12 @@ export function kalenderdagen(maand) {
   });
 }
 
+export function tijdvak(aanvang, einde) {
+  if (!aanvang) return '';
+  const kort = uur => uur.replace(/:00$/, '').replace(':', '.');
+  return (einde ? kort(aanvang) + ' tot ' + kort(einde) : kort(aanvang)) + ' uur';
+}
+
 export function opDatum(activiteiten) {
   return [...activiteiten].sort((a, b) => a.datum.localeCompare(b.datum) ||
     a.aanvang.localeCompare(b.aanvang) || a.titel.localeCompare(b.titel, 'nl'));

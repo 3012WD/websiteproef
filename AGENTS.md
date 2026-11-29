@@ -1,6 +1,6 @@
 # Werken aan 3012WD
 
-3012WD is het onafhankelijke bewonersplatform voor Wilsele-Dorp en Kareelveld. Gebruik Nederlands voor communicatie, documentatie, publieke teksten, bedieningslabels en voorbeelden. Behandel Wilsele-Putkapel als een afzonderlijk buurdorp.
+3012WD is het onafhankelijke bewonersplatform voor Wilsele-Dorp. Gebruik Nederlands voor communicatie, documentatie, publieke teksten, bedieningslabels en voorbeelden. Behandel Wilsele-Putkapel als een afzonderlijk buurdorp.
 
 ## Begin hier
 

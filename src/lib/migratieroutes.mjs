@@ -6,7 +6,7 @@ export const functies = {
   '/activiteiten/dorpscafé': { route: 'dorpscafe/', label: 'Dorpscafé' },
   '/activiteiten/fotos': { route: 'fotoalbums/', label: 'Fotoalbums' },
   '/3012wd/uitschrijven': { route: 'nieuwsbrief/#uitschrijven', label: 'Uitschrijven voor de nieuwsbrief' },
-  '/activiteiten/agenda': { route: 'agenda/', label: 'Bekijk de agenda' },
+  '/activiteiten/agenda': { route: 'agenda/', label: 'Bekijk de dorpsagenda' },
   '/in-ons-dorp/verenigingen': { route: 'verenigingen/', label: 'Bekijk de verenigingengids' },
 };
 

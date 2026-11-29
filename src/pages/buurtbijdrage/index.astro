@@ -32,7 +32,7 @@ import '../../css/buurtportaal.css';
        window.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});
      } else if(item.website){link('Website van de organisatie',item.website);}
      const terug=activiteit?'agenda':item.soort==='vereniging'?'verenigingen':'ondernemers';
-     link(activiteit?'Naar de agenda':'Naar de gids',proefLink(portaalPad(terug+'/')));
+     link(activiteit?'Naar de dorpsagenda':'Naar de gids',proefLink(portaalPad(terug+'/')));
    }
  } catch {melding.textContent='De buurtbijdrage kon niet worden opgehaald. Probeer later opnieuw.';}
 </script>

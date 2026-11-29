@@ -19,7 +19,7 @@ const lokaal = !import.meta.env.PUBLIC_BUURTPORTAAL_API;
   <p class="portaalmelding" id="portaalmelding" role="status"></p>
   <section id="werkruimte" hidden>
     <div class="portaalacties"><strong id="account"></strong><button type="button" id="afmelden">{lokaal?'Wissel van proefrol':'Uitloggen'}</button></div>
-    <div class="portaalacties"><button type="button" id="nieuwe-activiteit">Activiteit indienen</button><button type="button" id="nieuw-profiel">Profiel aanvragen</button><button type="button" id="claim">Bestaand profiel beheren</button></div>
+    <div class="portaalacties"><button type="button" id="nieuwe-activiteit">Eigen activiteit indienen</button><button type="button" id="nieuw-profiel">Profiel aanvragen</button><button type="button" id="claim">Bestaand profiel beheren</button></div>
     <form id="bijdrage" hidden>
       <h2 id="formtitel"></h2>
       <label data-veld="soort">Type organisatie<select name="soort"><option value="vereniging">Vereniging</option><option value="ondernemer">Ondernemer</option></select></label>

@@ -3,8 +3,8 @@
   "titel": "Dorpscafé",
   "intro": "Alle dorpsbewoners zijn welkom in de vernieuwde pastorij.",
   "beeld": {
-    "bestand": "/media/dorpscafe-voorkamer.webp",
-    "alt": "Twee hoge ramen, een tafel en de rood-witte tegelvloer in de vernieuwde pastorij."
+    "bestand": "/media/dorpscafe-ontmoeting.webp",
+    "alt": "Twee kamers met gedekte tafels, plafondbalken en enkele bezoekers."
   },
   "datum": "2026-12-20",
   "aanvang": "15:00",
@@ -38,10 +38,10 @@
     {
       "type": "beeld",
       "beeld": {
-        "bestand": "/media/dorpscafe-ontmoeting.webp",
-        "alt": "Twee kamers met gedekte tafels, plafondbalken en enkele bezoekers."
+        "bestand": "/media/dorpscafe-voorkamer.webp",
+        "alt": "Twee hoge ramen, een tafel en de rood-witte tegelvloer in de vernieuwde pastorij."
       },
-      "bijschrift": "De kamers naast elkaar"
+      "bijschrift": "De voorkamer"
     },
     {
       "type": "beeld",
@@ -71,7 +71,7 @@
       "type": "beeld",
       "beeld": {
         "bestand": "/media/petanque-pastorijtuin.webp",
-        "alt": "Petanque in de pastorijtuin, met het witte gebouw en de kerktoren op de achtergrond."
+        "alt": "Petanquespel langs de tuinmuur, met de speelballen op de baan."
       },
       "bijschrift": "Winterpetanque in de pastorijtuin",
       "opAffiche": true

@@ -14,7 +14,12 @@
 .cafe-programma {display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;padding:1.7rem 0;border-bottom:1px solid var(--lijn)}
 .cafe-programma h2,.cafe-galerij h2 {color:var(--water);font-size:clamp(1.65rem,3vw,2.7rem);letter-spacing:-.04em;line-height:1.1;margin:.3rem 0 1rem}
 .cafe-programma ul {padding-left:1.2em;margin:0}
-.cafe-downloads {display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
+.cafe-affiche {max-width:24rem}
+.cafe-affichelink {display:block;width:fit-content;max-width:100%;font-weight:700}
+.cafe-affichelink img {display:block;width:min(100%,17rem);height:auto;border:1px solid var(--lijn);box-shadow:var(--schaduw)}
+.cafe-affichelink:hover img,.cafe-affichelink:focus-visible img {outline:2px solid var(--accent);outline-offset:2px}
+.cafe-affichelink span,.cafe-webaffiche {display:inline-block;margin-top:.55rem}
+.cafe-webaffiche {font-size:.95em}
 .cafe-galerij {margin-top:2rem}
 .cafe-galerij>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.35rem}
 .cafe-galerij figure {margin:0}

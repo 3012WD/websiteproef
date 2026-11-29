@@ -12,7 +12,7 @@ const pagina = inhoud.activiteiten.find(p => p.id === item.id)!;
 ---
 <Site titel={item.titel + ' · 3012WD'}>
   {item.id === 'dorpscafe-2026' ? <Dorpscafe pagina={pagina}/> : <article class="breedte blok leespagina">
-    <a href={pad('agenda/')}>Agenda</a><h1>{item.titel}</h1>
+    <a href={pad('agenda/')}>Dorpsagenda</a><h1>{item.titel}</h1>
     <p><time datetime={item.datum}>{datumtekst(item.datum)}</time> · {item.aanvang}{item.einde && ' – ' + item.einde} · {item.locatie}</p>
     {item.status !== 'gepland' && <p><strong>{item.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</strong></p>}
     <p>{item.intro}</p>{pagina.toegang && <p><strong>{pagina.toegang}</strong></p>}

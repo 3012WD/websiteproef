@@ -4,7 +4,7 @@ import '../css/dorpssite.css';
 import Kaartmerk from '../components/Kaartmerk.astro';
 import Icoon from '../components/Icoon.astro';
 import { pad } from '../lib/paden';
-const { titel = '3012WD · Wilsele-Dorp & Kareelveld' } = Astro.props;
+const { titel = '3012WD · Wilsele-Dorp' } = Astro.props;
 import MenuKeuze from '../components/MenuKeuze.astro';
 import { werkgroepen, dossiers, verkiezingen, activiteiten, overOns } from '../lib/dorpsnavigatie';
 const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(route).replace(/\/$/, '');
@@ -13,7 +13,7 @@ const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(r
 <html lang="nl-BE"><head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex,nofollow"/><meta name="theme-color" content="#244b3f"/>
-  <meta name="description" content="3012WD, het onafhankelijke bewonersplatform van Wilsele-Dorp en Kareelveld."/>
+  <meta name="description" content="3012WD, het onafhankelijke bewonersplatform van Wilsele-Dorp."/>
   <link rel="icon" href={pad('favicon.svg')} type="image/svg+xml"/><title>{titel}</title>
   <style is:inline set:html={`@font-face{font-family:Dorpskop;src:url("${pad('letters/bricolage-grotesque.woff2')}") format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Dorpstekst;src:url("${pad('letters/dm-sans.woff2')}") format("woff2");font-weight:100 1000;font-display:swap}`} />
   <script is:inline>
@@ -32,10 +32,10 @@ const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(r
     <div class="hulplinks"><a href={pad('vragen/')}>FAQ</a><a href={pad('dorp/3012wd/contact/')}>Contact</a><i></i><button id="thema" type="button" aria-label="Donker thema inschakelen"><Icoon naam="maan" maat={16}/></button><button type="button" id="kleiner" aria-label="Kleinere letters">A−</button><button type="button" id="groter" aria-label="Grotere letters">A+</button></div>
   </div></div>
   <div class="breedte hoofdbalk">
-    <a href={pad()} class="woordmerk" aria-label="3012WD, startpagina"><Kaartmerk klein/><span><b>3012<span>WD</span></b><small>Wilsele-Dorp &amp; Kareelveld</small></span></a>
+    <a href={pad()} class="woordmerk" aria-label="3012WD, startpagina"><Kaartmerk klein/><span><b>3012<span>WD</span></b><small>Wilsele-Dorp</small></span></a>
     <button class="menuknop" type="button" aria-controls="hoofdmenu" aria-expanded="false"><Icoon naam="menu"/> Menu</button>
     <nav id="hoofdmenu" aria-label="Hoofdnavigatie">
-      <a href={pad('agenda/')} aria-current={actief('agenda/')?'page':undefined}>Agenda</a>
+      <a href={pad('agenda/')} aria-current={actief('agenda/')?'page':undefined}>Dorpsagenda</a>
       <MenuKeuze titel="Activiteiten" links={activiteiten}/>
       <MenuKeuze titel="Werkgroepen" links={werkgroepen.map(g=>[g.titel,'dorp/werkgroepen/'+g.slug+'/'])}><div class="subkeus"><small>WD Algemeen</small>{verkiezingen.map(([naam,route])=><a href={pad(route)}>{naam}</a>)}</div></MenuKeuze>
       <MenuKeuze titel="Dorpsdossiers" links={dossiers}/>
@@ -47,10 +47,15 @@ const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(r
   </div>
 </header>
 <main id="inhoud" tabindex="-1"><slot name="kop"/><slot/></main>
-<figure class="toekomstrand"><img src={pad("illustraties/dorp-toekomst.webp")} alt="Een groener Wilsele-Dorp met een plein bij Sint-Martinus, fietsers aan de Vaart en een faunafort bij Bellefroid." loading="lazy" width="2160" height="720"/><figcaption>Wilsele-Dorp, een toekomstbeeld</figcaption></figure>
-<footer class="dorpsvoet"><div class="breedte voetinhoud"><div><a href={pad()} class="woordmerk"><Kaartmerk klein/><span><b>3012WD</b><small>Wilsele-Dorp &amp; Kareelveld</small></span></a><p>Onafhankelijk bewonersplatform</p></div>
+<figure class="toekomstrand">
+  <picture>
+    <source media="(max-width: 40rem)" width="850" height="990" srcset={pad('illustraties/dorpsgezichten-toekomst-mobiel.webp')}/>
+    <img src={pad('illustraties/dorpsgezichten-toekomst.webp')} alt="Het kruispunt bij Sint-Martinus met het lage oorlogsmonument, de Vaart ter hoogte van Marie Thumas en de beboste oever van de vijvers van Bellefroid." loading="lazy" width="3454" height="664"/>
+  </picture><figcaption>Wilsele-Dorp, een toekomstbeeld</figcaption>
+</figure>
+<footer class="dorpsvoet"><div class="breedte voetinhoud"><div><a href={pad()} class="woordmerk"><Kaartmerk klein/><span><b>3012WD</b><small>Wilsele-Dorp</small></span></a><p>Onafhankelijk bewonersplatform</p></div>
 <div><h2>Ons dorp</h2><a href={pad('dorp/')}>Alle dorpspagina’s</a><a href={pad('verenigingen/')}>Verenigingen</a><a href={pad('ondernemers/')}>Ondernemers</a></div>
-<div><h2>Meedoen</h2><a href={pad('buurtportaal/?actie=activiteit')}>Activiteit indienen</a><a href={pad('lid-worden/')}>Lid worden</a><a href={pad('nieuwsbrief/')}>Nieuwsbrief en uitschrijven</a></div>
+<div><h2>Meedoen</h2><a href={pad('buurtportaal/?actie=activiteit')}>Eigen activiteit indienen</a><a href={pad('lid-worden/')}>Lid worden</a><a href={pad('nieuwsbrief/')}>Nieuwsbrief en uitschrijven</a></div>
 <div><h2>3012WD</h2><a href={pad('dorp/3012wd/contact/')}>Contact</a><a href={pad('beeldrechten/')}>Beeldrechten</a><a href={pad('beheer/')}>Websitebeheer</a></div></div>
 <div class="breedte voetregel"><span>vzw 3012WD</span><a href={pad('privacy/')}>Privacyverklaring</a></div>
 </footer>

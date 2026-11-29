@@ -6,7 +6,7 @@ De datum hierboven geldt voor alle regels in deze tabel. De eigenaar beoordeelt 
 
 | Onderwerp | Stand en onderbouwing | Eigenaar |
 | --- | --- | --- |
-| Doel en taal | Onafhankelijk bewonersplatform voor Wilsele-Dorp en Kareelveld, met Nederlandstalige inhoud, bediening en overdracht. Wilsele-Putkapel is een afzonderlijk buurdorp. | Vzw 3012WD |
+| Doel en taal | Onafhankelijk bewonersplatform voor Wilsele-Dorp, met Nederlandstalige inhoud, bediening en overdracht. Wilsele-Putkapel is een afzonderlijk buurdorp. | Vzw 3012WD |
 | Hosting en kosten | De vereniging wil GitHub Pages en de bestaande domeinnaam. Alle overige diensten moeten in het gratis aanbod passen. De bestaande organisatie 3012WD beheert de twee proefrepositories. | Technische beheerders en bestuur |
 | Startpagina | Samen Het Onderdijks is de gekozen ontwerpreferentie. De smalle bovenbalk, navigatie, brede collage met kantelend kaartlogo en vrijwilligerspin zijn opgebouwd rond de eigen identiteit. Direct eronder komen voorstelling, Agenda en Dorpsdossiers. De vereniging beoordeelt de klikbare proef op desktop en telefoon. | Vereniging en bewoners |
 | Hergebruik van inhoud | De bestaande tekst wordt letterlijk overgenomen en mag volledig opnieuw ingedeeld worden. Alle 57 oude ingangen zijn geïnventariseerd en getoetst. Voor privégegevens, beeldrechten en bijlagen geldt de behandeling in de migratiematrix. | Betrokken werkgroep en webredactie |
@@ -41,3 +41,5 @@ De tweede vergelijking leidde tot de keuze voor de startpagina van Samen Het Ond
 **29 november 2026 · vereniging.** Het kaartbeeld van WD Milieu is goedgekeurd. De andere kaarten krijgen eigen, thematisch passende illustraties in dezelfde huisstijl. De locatiebeelden volgen bronnen van de vereniging of een geografisch gecontroleerd aanzicht.
 
 **29 november 2026 · vereniging.** De drie homepagekaarten onder Ons dorp tonen de illustratie, de uitleg en de link naar de gids of accommodatiepagina. Het algemene contactadres is uit deze drie kaarten verwijderd. De vier werkgroepen tonen hun eigen aanspreekpunt.
+
+**29 november 2026 · vereniging.** De huisnaam is Wilsele-Dorp. In de navigatie heet de agenda Dorpsagenda en het indienen van een bewonersactiviteit Eigen activiteit indienen. De twee kamers van de vernieuwde pastorij vormen het hoofdbeeld van het Dorpscafé. De activiteit toont de A4-affiche. Voor de petanquebaan is een andere opname van de vereniging gekozen, met spel langs de tuinmuur. In de webversies van documenten vervallen de bladnummers uit het drukwerk. Oudere, onbewerkte leesversies staan in het private redactiearchief.

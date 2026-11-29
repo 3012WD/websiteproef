@@ -12,11 +12,11 @@ const bron=eigen ? pad(eigen.bestand) : pad('illustraties/'+stijl+'.webp');
 const mobielPad=eigen ? (mobiel ? pad(mobiel.bestand) : '') : stijl === 'vlak' ? pad('illustraties/dorpscollage-mobiel.webp') : '';
 const alternatief=eigen?.alt || (stijl==='vlak' ? 'De Sint-Martinuskerk, de Vaart onder de E314, de Marie-Thumassite en de oever van Bellefroid.' : 'Getekend dorpsbeeld met de Vaart en Bellefroid.');
 ---
-<section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp en Kareelveld">
+<section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp">
   <div class="beeldvlak" data-dorpsbeeld>
     <picture class="panorama">{mobielPad && <source media="(max-width: 39rem)" srcset={mobielPad}/>}<img class="panorama" fetchpriority="high" width="1900" height="720" src={bron} alt={alternatief}/></picture>
     {video && <><video class="panorama" poster={bron} muted loop playsinline preload="none" data-bron={pad(video)}></video><button type="button" class="videoknop">Beeld afspelen</button></>}
-    <div class="zegelplaats"><div class="dorpszegel"><Kaartmerk/><div><span>Wilsele-Dorp</span>{eerste?<h1>3012<span>WD</span></h1>:<strong>3012<span>WD</span></strong>}<span>Kareelveld</span></div></div></div>
+    <div class="zegelplaats"><div class="dorpszegel"><Kaartmerk/><div><span>Wilsele-Dorp</span>{eerste?<h1>3012<span>WD</span></h1>:<strong>3012<span>WD</span></strong>}</div></div></div>
   </div>
   <a class="vrijwilligerspin" href={pad('vrijwilliger/')}><span class="pinvorm"></span><span class="pininhoud"><Icoon naam="hart" maat={23}/><strong>Vrijwilligers<br/>gezocht</strong><span>Doe mee <Icoon naam="pijl" maat={13}/></span></span></a>
 </section>

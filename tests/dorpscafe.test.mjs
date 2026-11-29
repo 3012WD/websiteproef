@@ -17,12 +17,13 @@ test('De export van een dorpscafé neemt ook eindtijd, toegangsprijs en programm
 test('Elke getekende locatie en de downloadbestanden zijn aanwezig', async () => {
   const illustraties = [evenement.beeld, ...evenement.blokken.filter(b=>b.type==='beeld').map(b=>b.beeld)];
   assert.equal(evenement.blokken.filter(blok => blok.type==='beeld' && blok.opAffiche).length,1);
+  assert.equal(new Set(illustraties.map(beeld => beeld.bestand)).size, illustraties.length);
   for (const beeld of illustraties) {
     assert.ok(beeld.alt);
     assert.match(beeld.bestand,/^\/media\/[a-z0-9-]+\.webp$/);
     assert.ok((await stat(new URL('../public'+beeld.bestand,import.meta.url))).size>1000);
   }
-  for (const bestand of ['dorpscafe-a3.pdf','dorpscafe-a4.pdf','dorpscafe-web.png']) {
+  for (const bestand of ['dorpscafe-a4.pdf','dorpscafe-web.png','dorpscafe-voorbeeld.webp']) {
     assert.ok((await stat(new URL('../public/affiches/dorpscafe-2026/'+bestand,import.meta.url))).size>10000);
   }
 });

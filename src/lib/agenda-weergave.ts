@@ -1,9 +1,9 @@
-import { kalenderdagen, gegroepeerd, maandTitel, opDatum, verschuifMaand, vandaag } from './agenda.mjs';
-import { datumtekst } from './paden';
+import { kalenderdagen, gegroepeerd, maandTitel, opDatum, verschuifMaand, vandaag, tijdvak } from './agenda.mjs';
+import { datumtekst, pad } from './paden';
 import { leesPubliekeActiviteiten } from './portaal-publiek.mjs';
 import '../css/agenda.css';
 
-type Vermelding = { datum: string; aanvang: string; titel: string; intro: string; locatie: string; status: string; url: string };
+type Vermelding = { datum: string; aanvang: string; einde?: string; beeld?: { url: string; alt: string }; titel: string; intro: string; locatie: string; status: string; url: string };
 const el = (tag: string, tekst = '') => {
   const element = document.createElement(tag);
   element.textContent = tekst;
@@ -18,7 +18,7 @@ function link(item: Vermelding) {
 function tijd(item: Vermelding) {
   const t = document.createElement('time');
   t.dateTime = item.datum;
-  t.textContent = datumtekst(item.datum) + (item.aanvang ? ' · ' + item.aanvang : '');
+  t.textContent = [datumtekst(item.datum), tijdvak(item.aanvang, item.einde)].filter(Boolean).join(' · ');
   return t;
 }
 function status(item: Vermelding) {
@@ -43,7 +43,16 @@ function kaartengroep(items: Vermelding[]) {
     const artikel = el('article');
     const titel = el('h3');
     titel.append(link(item));
-    artikel.append(tijd(item), titel, el('p', item.intro), el('p', item.locatie + status(item)));
+    const tekst = el('div');
+    tekst.className = 'agenda-kaarttekst';
+    tekst.append(tijd(item), titel, el('p', item.intro), el('p', item.locatie + status(item)));
+    const beeld = document.createElement('img');
+    beeld.src = item.beeld?.url || pad('illustraties/vlak.webp');
+    beeld.alt = item.beeld?.alt || '';
+    beeld.width = 480;
+    beeld.height = 300;
+    beeld.loading = 'lazy';
+    artikel.append(tekst, beeld);
     return artikel;
   });
 }

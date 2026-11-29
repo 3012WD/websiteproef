@@ -1,4 +1,4 @@
-# Beeldtaal voor Wilsele-Dorp en Kareelveld
+# Beeldtaal voor Wilsele-Dorp
 
 ## Goedgekeurd openingsbeeld voor de proef
 
@@ -18,7 +18,7 @@ De publieke webkopie van het bestaande kaartlogo meet 423 × 743 pixels. Het in 
 
 | Kleur | Betekenis in de kaart |
 | --- | --- |
-| Geel | Wilsele-Dorp en Kareelveld |
+| Geel | Wilsele-Dorp |
 | Groen | Ring van Leuven |
 | Rood | Nieuwe Mechelse Steenweg |
 | Oranje | E314 |
@@ -32,9 +32,9 @@ Het kaartmerk kantelt bij muisbeweging. Op het aanraakscherm en bij de voorkeur 
 
 Kies samen welke plaatsen een eigen paginaheader, icoon of affiche krijgen. Bewaar per tekening het lokale aanzicht, de bron, toestemming voor gebruik en de naam van de beoordelende werkgroep in Drive. Combineer schaal en perspectief waar nodig. Houd herkenbare details zoals de kerkspits of tuinmuur intact. Personen in de tekeningen blijven onherkenbaar. De beeldproeven dienen om de vorm en kleur te kiezen; afzonderlijke gebouwen en gezichtspunten vragen plaatselijke bevestiging.
 
-De volgende selectie kan Sint-Martinus met oorlogsmonument en kerkhof, de pastorij met ommuurde moestuin, Bleydenberg en Lab-Oh, Schorenshof, Sint-Maartensveld, Sportschuur, Studio Manhattan, Marie-Thumassite, Wereldwinkel en het René Verbeeckplein omvatten. Bespreek ook Hagelandpark, de oude spoorwegbrug, de Koksijdewijk, De Wingerd, Wijk Ouderenvreugd, Kareelveld en kleinere pleintjes. Gebruik Keizersberg als nabij oriëntatiepunt. De Open Gym aan de Brandenstraat ligt in Wilsele-Putkapel. Laat een andere bedoelde locatie eerst door inwoners aanwijzen. [Stad Leuven over Wilsele-Dorp](https://www.leuven.be/wilsele-dorp) · [Bellefroid](https://www.leuven.be/bellefroid) · [Sint-Martinus](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/200230) · [Pastorie](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/307122) · [Open Gym](https://www.leuven.be/open-gym) · [Keizersberg](https://inventaris.onroerenderfgoed.be/aanduidingsobjecten/704)
+De volgende selectie kan Sint-Martinus met oorlogsmonument en kerkhof, de pastorij met ommuurde moestuin, Bleydenberg en Lab-Oh, Schorenshof, Sint-Maartensveld, Sportschuur, Studio Manhattan, Marie-Thumassite, Wereldwinkel en het René Verbeeckplein omvatten. Bespreek ook Hagelandpark, de oude spoorwegbrug, de Koksijdewijk, De Wingerd, Wijk Ouderenvreugd en kleinere pleintjes. Gebruik Keizersberg als nabij oriëntatiepunt. De Open Gym aan de Brandenstraat ligt in Wilsele-Putkapel. Laat een andere bedoelde locatie eerst door inwoners aanwijzen. [Stad Leuven over Wilsele-Dorp](https://www.leuven.be/wilsele-dorp) · [Bellefroid](https://www.leuven.be/bellefroid) · [Sint-Martinus](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/200230) · [Pastorie](https://inventaris.onroerenderfgoed.be/erfgoedobjecten/307122) · [Open Gym](https://www.leuven.be/open-gym) · [Keizersberg](https://inventaris.onroerenderfgoed.be/aanduidingsobjecten/704)
 
-Na goedkeuring volgen de éénkleurige versie van het logo, een doorlopende set paginakoppen en artikelkaders en een Nederlandstalig affichemodel in Google Slides voor A4 en A3. De A4-proefpagina’s zijn nu al afdrukbaar. De [eerdere samengestelde schets](beeldproeven/07-samengestelde-startpagina.png) en de [kleurproef uit de eerste ronde](beeldproeven/08-vaart-bellefroid-kleurproef.png) documenteren de vervangen richting.
+Na goedkeuring volgen de éénkleurige versie van het logo, een doorlopende set paginakoppen en artikelkaders en een Nederlandstalig affichemodel in Google Slides voor A4. De A4-proefpagina’s zijn nu al afdrukbaar. De [eerdere samengestelde schets](beeldproeven/07-samengestelde-startpagina.png) en de [kleurproef uit de eerste ronde](beeldproeven/08-vaart-bellefroid-kleurproef.png) documenteren de vervangen richting.
 
 ## Fotografische referenties voor Sint-Martinus en Bellefroid
 
@@ -64,3 +64,7 @@ De vereniging keurde de uitsnede van Bellefroid voor WD Milieu goed. Voor andere
 Voor de overige vier illustraties gebruikte de redactie het ingebouwde beeldgereedschap met de goedgekeurde collage als stijlvoorbeeld. De opdrachten tonen bewonersoverleg rond een stratenplan, een repetitie met blaasinstrumenten, een fietsenmaker aan het wiel en een nieuwsbriefredacteur aan de schrijftafel. De beelden vullen het kader, met penarceringen en transparante oker-, baksteen- en olijftinten. Vermijd leesbare merken of namen en herkenbare gezichten. De webbestanden staan in `public/illustraties/kaarten/`.
 
 **29 november 2026 · vereniging en webredactie.** Op vraag van de vereniging is de felle plattegrond op de Voedselboskaart vervangen door een pentekening van een moerbeitak met rijpende vruchten. Als plantenreferentie diende de lokale publicatie over rijp fruit in het voedselbos. Het dossier toont een afzonderlijke, ingetogen schets van de historische plantvakken. [Plantenreferentie](https://voedselboswilsele.substack.com/p/rijp-fruit-in-ons-bos)
+
+## Straatbeelden als referentie voor de voettekening
+
+De drie aanzichten zijn afzonderlijk getekend en daarna samengebracht. De referenties bij het kruispunt tonen de bescheiden schaal van Sint-Martinus, het brede lage oorlogsmonument en de bestaande gevelrij. Aan de Vaart bepalen de Marie-Thumassite, de kaai, de doorgaande weg en het pad het perspectief. De eigen oever en een brede boomstrook scheiden Bellefroid visueel van de Vaart. Op kleine schermen staan de drie aanzichten onder elkaar. De bron voor de nieuwe petanqueprent is opname 5 van het verenigingsalbum Petanque 11 juli 2017. De illustratie volgt de grindbaan, de ballen, de tuinmuur en de spelers van die opname.

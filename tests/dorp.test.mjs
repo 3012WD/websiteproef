@@ -31,6 +31,15 @@ test('de vrijgavelijst bevat alle 45 openbare bronpagina’s en hun links blijve
   assert.equal(bijlagen.filter((s) => s.slug.startsWith('verslag-')).length, 31);
 });
 
+test('webteksten gebruiken inhoudelijke koppen en laten gedrukte bladmarkeringen weg', () => {
+  for (const bron of [...bronpaginas, ...bijlagen]) {
+    assert.doesNotMatch(bron.inhoud, /^\s*(?:#{1,6}\s+)?pagina\s+\d+(?:\s+van\s+\d+)?\s*$/im, bron.titel);
+  }
+  const bundel = bijlagen.find((stuk) => stuk.slug === 'vragen-en-antwoorden-2018');
+  const vragen = [...bundel.inhoud.matchAll(/^## Vraag (\d+) · (\S[^\n]*)$/gm)];
+  assert.deepEqual(vragen.map((vraag) => Number(vraag[1])), Array.from({ length: 17 }, (_, i) => i + 1));
+});
+
 test('afgeschermde CMS-collectie vereist de gekoppelde afgeschermde backend', () => {
   const namen = (backend) =>
     cmsConfiguratie({ backend, site: 'https://voorbeeld.invalid' }).collections.map((c) => c.name);

@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 import pypdfium2
 from reportlab.graphics.barcode.qr import QrCodeWidget
 from reportlab.lib.colors import HexColor
-from reportlab.lib.pagesizes import A3, A4
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -122,18 +122,16 @@ def qr(pdf, x, boven, zijde):
     pdf.drawPath(pad, stroke=0, fill=1)
 
 
-def maak_pdf(doel, formaat, data):
-    pdf = canvas.Canvas(str(doel),pagesize=formaat,invariant=1,pageCompression=1)
+def maak_pdf(doel, data):
+    pdf = canvas.Canvas(str(doel),pagesize=A4,invariant=1,pageCompression=1)
     pdf.setTitle(data["titel"]+" – 3012WD")
     pdf.setAuthor("vzw 3012WD")
-    w, h = formaat
-    pdf.scale(w/W, h/H)
     pdf.setFillColor(HexColor(PAPIER))
     pdf.rect(0,0,W,H,fill=1,stroke=0)
     m = 32
     kaartlogo(pdf,m,22,42)
     tekst(pdf,"3012WD",m+33,43,"Kop",20,GROEN,150)
-    tekst(pdf,"Wilsele-Dorp & Kareelveld",m+34,59,"Tekst",10,GROEN,260)
+    tekst(pdf,"Wilsele-Dorp",m+34,59,"Tekst",10,GROEN,260)
     dag = date.fromisoformat(data["datum"])
     maand = MAAND[dag.month-1]
     prijs = data.get("toegang","")
@@ -153,10 +151,14 @@ def maak_pdf(doel, formaat, data):
     if len(selectie) != 1:
         raise ValueError("Selecteer in het evenement één galerijbeeld als tweede affichebeeld.")
     tuin = selectie[0]
-    beeldvak(pdf,hoofdfoto,m,204,W-2*m,278,(.5,.58))
+    # Beide volledige tekeningen blijven herkenbaar, ook op een gewone A4-afdruk.
+    beeldvak(pdf,hoofdfoto,m,208,364,273)
+    tweede_breedte = 202
+    tweede_x = W-m-tweede_breedte
     pdf.setFillColor(HexColor(PAPIER))
-    pdf.rect(W-m-267-5,H-496-5,277,183,stroke=0,fill=1)
-    beeldvak(pdf,tuin,W-m-267,323,267,173,(.53,.52))
+    pdf.rect(tweede_x-4,H-474,tweede_breedte+8,164,stroke=0,fill=1)
+    beeldvak(pdf,tuin,tweede_x,315,tweede_breedte,151.5)
+    tekst(pdf,"In de pastorijtuin",tweede_x+43,492,"Vet",12,BAKSTEEN,tweede_breedte-42)
     pdf.setFillColor(HexColor(GROEN))
     pdf.rect(0,H-602,W,92,fill=1,stroke=0)
     datumschrift=f"{WEEK[dag.weekday()].capitalize()} {dag.day} {maand} {dag.year}"
@@ -200,12 +202,14 @@ def main():
     UIT.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=UIT) as tijdelijk:
         werk=Path(tijdelijk)
-        for maat,formaat in [("a4",A4),("a3",A3)]:
-            maak_pdf(werk / ("dorpscafe-"+maat+".pdf"),formaat,inhoud)
+        maak_pdf(werk / "dorpscafe-a4.pdf", inhoud)
         with pypdfium2.PdfDocument(werk / "dorpscafe-a4.pdf") as document:
             pagina=document[0]
             bitmap=pagina.render(scale=1500/W)
-            bitmap.to_pil().convert("RGB").save(werk / "dorpscafe-web.png",optimize=True)
+            poster = bitmap.to_pil().convert("RGB")
+            poster.save(werk / "dorpscafe-web.png", optimize=True)
+            poster.thumbnail((600, 849), Image.Resampling.LANCZOS)
+            poster.save(werk / "dorpscafe-voorbeeld.webp", quality=88, method=6)
             bitmap.close()
             pagina.close()
         for bestand in werk.iterdir(): bestand.replace(UIT / bestand.name)

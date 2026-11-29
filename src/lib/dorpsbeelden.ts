@@ -9,7 +9,7 @@ const beelden = {
   bos: ['voedselbos-plantvakken', 'Situering van de plantvakken in het voedselbos op het René Verbeeckplein'],
   wonen: ['schorenshof-lucht', 'Getekend bovenaanzicht van de gebouwen en het groen van Schorenshof'],
   ruimte: ['ruimte-voorstel', 'Getekende studie voor een buurtcentrum met een plein'],
-  petanque: ['petanque-pastorijtuin', 'Petanquebaan, pastorij en Sint-Martinuskerk in Wilsele-Dorp'],
+  petanque: ['petanque-pastorijtuin', 'Petanqueballen op de grindbaan langs de muur van de pastorijtuin'],
 } as const;
 
 export function dorpsbeeld(pad: string) {

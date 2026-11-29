@@ -15,7 +15,7 @@ const indeling = isDossier ? pagina.indeling : 'breed';
 ---
 <Site titel={pagina.titel + ' · 3012WD'}>
   <article class="breedte blok leespagina">
-    <p class="metatekst"><a href={pad(rubrieken[pagina.soort] + '/')}>{isActiviteit ? 'Agenda' : isDossier ? 'Dorpsdossiers' : 'Werkgroepen'}</a></p>
+    <p class="metatekst"><a href={pad(rubrieken[pagina.soort] + '/')}>{isActiviteit ? 'Dorpsagenda' : isDossier ? 'Dorpsdossiers' : 'Werkgroepen'}</a></p>
     <header class:list={['paginakop', { 'paginakop-naast': indeling === 'naast' && beeld }]}>
       <div>
         <h1>{pagina.titel}</h1><p class="intro">{pagina.intro}</p>

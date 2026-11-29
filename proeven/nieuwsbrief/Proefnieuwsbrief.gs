@@ -34,7 +34,7 @@ function proefgegevens_() {
   if (!titel || !tekst) throw new Error('Geef de editie een titel en schrijf eerst de nieuwsbrief in Google Docs.');
   const paragrafen = tekst.split(/\n+/).map(alinea => '<p style="margin:0 0 14px">' + veilig_(alinea) + '</p>');
   const html = '<div style="max-width:620px;margin:auto;font:16px/1.5 Arial,sans-serif;color:#293a2f">' +
-    '<p style="color:#803c2d">3012WD · Wilsele-Dorp en Kareelveld</p><h1>' + veilig_(titel) + '</h1>' + paragrafen.join('') + '</div>';
+    '<p style="color:#803c2d">3012WD · Wilsele-Dorp</p><h1>' + veilig_(titel) + '</h1>' + paragrafen.join('') + '</div>';
   return { editie, titel, tekst, html, testadressen, archief: archieven[0], formulier, versie: controlegetal_(JSON.stringify([titel, tekst])) };
 }
 function personen_() {
