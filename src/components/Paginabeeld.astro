@@ -1,10 +1,11 @@
 ---
 import { brandpunt, type Paginabeeld } from '../lib/dorpsbeelden';
 import { versiepad } from '../lib/versiepad';
+import { pad } from '../lib/paden';
 interface Props { beeld: Paginabeeld; volledig?: string }
 const { beeld, volledig } = Astro.props;
-const src = versiepad(beeld.bestand);
-const mobiel = beeld.bestand.replace(/^\//, '') === 'illustraties/vlak.webp' ? versiepad('illustraties/dorpscollage-mobiel.webp') : '';
+const src = beeld.grafiek ? pad(beeld.bestand) : versiepad(beeld.bestand);
+const mobiel = beeld.mobiel ? pad(beeld.mobiel) : beeld.bestand.replace(/^\//, '') === 'illustraties/vlak.webp' ? versiepad('illustraties/dorpscollage-mobiel.webp') : '';
 ---
 <figure class="paginabeeld breedte" data-paginabeeld>
   <picture>

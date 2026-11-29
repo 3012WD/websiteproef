@@ -1,9 +1,13 @@
 import { z } from 'zod';
+import dorpsreeks from '../data/dorpsreeks.json' with { type: 'json' };
 
 const tekst = z.string().trim().min(1);
 const datum = z.iso.date();
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const afbeelding = z.object({ bestand: z.string().regex(/^\/media\/[a-zA-Z0-9_/-]+\.(?:avif|webp|png|jpe?g)$/), alt: tekst });
+const afbeelding = z.object({
+  bestand: z.string().regex(/^\/(?:media\/[a-zA-Z0-9_/-]+|illustraties\/(?:(?:kaarten|koppen|dorpsreeks|archief|gids)\/)?[a-zA-Z0-9_-]+)\.(?:avif|webp|png|jpe?g)$/),
+  alt: tekst,
+});
 const tijd = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 
 // Sveltia laat lege optionele velden afhankelijk van de widget weg of geeft null of een lege tekenreeks.
@@ -19,7 +23,7 @@ function zonderLeegBeeld(waarde) {
 }
 const optioneelBeeld = z.preprocess(zonderLeegBeeld, afbeelding.optional());
 const dorpsillustratie = z.object({
-  bestand: z.string().regex(/^\/(?:media|illustraties(?:\/(?:kaarten|koppen))?)\/[a-zA-Z0-9_-]+\.(?:png|webp|jpe?g|avif)$/),
+  bestand: z.string().regex(/^\/(?:media|illustraties(?:\/(?:kaarten|koppen|dorpsreeks|archief|gids))?)\/[a-zA-Z0-9_-]+\.(?:png|webp|jpe?g|avif)$/),
   alt: tekst,
 });
 
@@ -71,6 +75,11 @@ const startblok = z.union([
   z.object({ type: z.literal('uitgelicht'), kaarten: z.preprocess(zonderLegeWaarde, z.array(kaart).max(3).default([])) }),
   affiche,
   z.object({ type: z.literal('artikels'), titel: tekst, rijen: z.array(rij).min(1) }),
+  z.object({
+    type: z.literal('beeldreeks'), titel: tekst,
+    beelden: z.array(z.enum(dorpsreeks.map(beeld => beeld.id))).min(1)
+      .refine(beelden => new Set(beelden).size === beelden.length, 'Kies elk beeld maximaal eenmaal.'),
+  }),
   z.object({ type: z.literal('werkgroepen') }),
   z.object({ type: z.literal('dorpsgids') }),
   z.object({ type: z.literal('nieuwsbrief') }),
@@ -90,7 +99,6 @@ export const schema = {
   dossier,
   werkgroep,
   start: z.object({
-    heroStijl: z.enum(['vlak', 'aquarel', 'drukinkt']).default('vlak'),
     heroVideo: optioneel(z.string().regex(/^\/media\/[a-zA-Z0-9_-]+\.(mp4|webm)$/)),
     eigenDorpsbeeld: optioneelBeeld,
     eigenDorpsbeeldMobiel: optioneelBeeld,

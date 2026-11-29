@@ -113,7 +113,7 @@ function bezoek(p) {
 }
 export function profielHtml(p, { fotos = [], activiteiten = [], claim = '', bron = false } = {}) {
   const layout = Object.hasOwn(indelingen, p.indeling) ? p.indeling : 'compact';
-  const openingsbeeld = layout !== 'compact' && fotos.length ? fotos[0] : null;
+  const openingsbeeld = layout === 'naast' || (layout === 'breed' && !p.voorbeeld) ? fotos[0] : null;
   const overzicht = activiteiten
     .map(
       (r) =>

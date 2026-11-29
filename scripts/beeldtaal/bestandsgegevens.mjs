@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import dorpsreeks from '../../src/data/dorpsreeks.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -26,19 +27,14 @@ function groep(bestanden, bewerking, bronnen = [], gebruik = eigen, maker = '301
 }
 const illustratie = (...namen) => namen.map(naam => 'public/illustraties/' + naam + '.webp');
 
-for (const [bestand, bron] of Object.entries({ kerk, vaart, industrie, oever })) {
-  const uitsnede = bestand === 'vaart' ? 'Perspectivische uitsnede uit de panoramafoto; verkleind en omgezet naar WebP.'
-    : 'Uitsnede uit de oorspronkelijke foto; verkleind en omgezet naar WebP.';
-  groep(['public/gidsvoorbeelden/' + bestand + '.webp'], uitsnede, [bron], bron[3] + ' ' + bron[4], bron[1]);
-}
-groep([...illustratie('vlak', 'dorpscollage-mobiel', 'vlak-icoon', 'kerk-dorp', 'vaart-dorp', 'viaduct-dorp', 'kaarten/milieu'),
+groep([...illustratie('vlak', 'dorpscollage-mobiel', 'kaarten/milieu'),
   'docs/beeldtaal/stijlreferentie.webp'], 'Uitsnede, perspectiefkeuze, fotomontage en getekende bewerking voor 3012WD; volledige montage of detail.', collage, 'CC BY-SA 4.0 ' + sa);
 
 for (const [bestand, bron] of Object.entries({ vaart: industrie, viaduct: vaart, kerk, vijver: oever })) {
   groep(illustratie('koppen/' + bestand), 'Getekend naar het afzonderlijke bronbeeld; aangepast aan de brede paginakop.', [bron],
     'Bronbeeld: ' + bron[3] + ' ' + bron[4] + (bron === vaart ? ' Getekende bewerking: CC BY-SA 4.0 ' + sa : ' Getekende bewerking voor 3012WD.'));
 }
-groep(illustratie('bellefroid', 'bellefroid-lucht', 'schorenshof-lucht', 'kaarten/ruimte'),
+groep(illustratie('bellefroid-lucht', 'schorenshof-lucht', 'kaarten/ruimte'),
   'Plaatsgetrouwe tekening en uitsnede naar de winterorthofoto. Bron: Digitaal Vlaanderen.', [lucht], 'Vlaamse Open Data-licentie v1.2 voor de bron. ' + vlaanderen);
 groep(illustratie('moestuin-pastorij', 'moestuin-groenten', 'pastorijtuin-panorama'), 'Pentekening naar een eigen verenigingsfoto van de pastorijtuin.');
 groep(illustratie('voedselbos-plantvakken', 'ruimte-voorstel'), 'Getekende bewerking van het historische verenigingsplan.');
@@ -47,6 +43,16 @@ groep(['public/media/petanque-pastorijtuin.webp', ...illustratie('kaarten/sociaa
 groep(['inkom', 'keuken', 'lange-tafel', 'ontmoeting', 'samen', 'schouw', 'voorkamer'].map(onderwerp => 'public/media/dorpscafe-' + onderwerp + '.webp'),
   'Illustratie naar beeldmateriaal van de vereniging rond het dorpscafé in de pastorij.');
 groep(illustratie('dorpsgezichten-toekomst', 'dorpsgezichten-toekomst-mobiel'), 'Drie getekende straat- en oeveraanzichten voor 3012WD, gebaseerd op aangeleverde referenties en samengesteld tot panorama. Context voor het toekomstbeeld: https://www.leuven.be/bellefroid');
+
+// De vereniging leverde de plaatsreferenties aan. Cameragegevens worden niet overgenomen.
+const kaartopnamen = new Set(["albert-woutersstraat","school-bleydenberg","schorenshof","kerk-zaal-pacem","verkeerskruispunt","hagelandpark","kapel","abdij-keizersberg","lab-oh","open-gym","poort-bleydenberg","wereldwinkel","park-keizersberg","pastorijmuur","scoutslokalen","sportschuur","vaart-oevers","vaart-onder-viaduct","kolonel-begaultlaan"]);
+for (const uitKaartdienst of [true, false]) {
+  const namen = dorpsreeks.filter(beeld => kaartopnamen.has(beeld.id) === uitKaartdienst)
+    .flatMap(beeld => ['dorpsreeks/' + beeld.id, 'dorpsreeks/klein/' + beeld.id]);
+  groep(illustratie(...namen),
+    uitKaartdienst ? 'Pentekening naar een aangeleverd plaatsbeeld uit Google Maps of Street View; straatmeubilair en architectuur zijn gebruikt als plaatsreferentie.'
+      : 'Pentekening naar een door de vereniging aangeleverde foto; volledige tekening of uitsnede voor de carrousel.');
+}
 
 function xml(waarde) {
   return waarde.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

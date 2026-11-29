@@ -1,4 +1,8 @@
-export type Paginabeeld = { bestand: string; alt: string; bijschrift?: string };
+import dorpsreeks from '../data/dorpsreeks.json';
+import paginakoppen from '../data/paginakoppen.json';
+import { gidsheaders } from '../data/gidsheaders.mjs';
+
+export type Paginabeeld = { bestand: string; alt: string; bijschrift?: string; mobiel?: string; grafiek?: boolean };
 
 const illustraties = {
   dorp: ['illustraties/vlak', 'Sint-Martinus, de Vaart en de vijvers van Bellefroid in Wilsele-Dorp.'],
@@ -27,29 +31,21 @@ function illustratie(onderwerp: Onderwerp): Paginabeeld {
   return { bestand: bestand + '.webp', alt };
 }
 
-const onderwerpen: Record<string, Onderwerp> = {
-  agenda: 'petanque', activiteiten: 'petanque', buurtbijdrage: 'petanque', petanque: 'petanque',
-  buurtmoestuin: 'tuin', vrijwilliger: 'tuin', fotoalbums: 'petanque', fotos: 'petanque',
-  dorpscafe: 'kamers', 'dorpscafe-2026': 'kamers',
-  'lid-worden': 'tafel', accommodaties: 'tafel', verenigingen: 'muziek', ondernemers: 'handel',
-  werkgroepen: 'overleg', dossiers: 'vaart', buurtportaal: 'overleg', vragen: 'overleg', privacy: 'brief',
-  nieuwsbrief: 'brief', 'ontstaan-visie': 'overleg', contact: 'tafel', 'vzw-3012wd': 'overleg',
-  'wd-milieu': 'vijvers', 'wd-ruimte': 'ruimte', 'wd-sociaal': 'petanque', 'wd-algemeen': 'overleg',
-  voedselbos: 'fruit', transitie: 'fruit', 'vijvers-van-bellefroid': 'vijvers', verslagen: 'vijvers',
-  'kolonel-begaultlaan': 'vaart', autodelen: 'brug', mobiliteit: 'brug', geluidsoverlast: 'brug',
-  begroting: 'overleg', opnamen: 'overleg', 'verkiezingen-2018': 'overleg', 'verkiezingen-2024': 'overleg',
-  '0-publieksvragen': 'overleg', '1-buurtcentrum': 'ruimte', '2-pleintjes': 'park',
-  '3-vergaderruimte': 'tafel', '4-jongeren': 'petanque', '5-scholen': 'dorp', '6-handel': 'handel',
-  '7-van-eyck-site': 'ruimte', '8-woonvormen': 'wonen', '9-zorgzaam-wd': 'kamers', '10-schorenshof': 'wonen',
-  '11-mobiliteit': 'brug', '12-verbinding': 'vaart', '13-participatie': 'overleg', '14-wd-in-leuven': 'dorp',
-  '15-overkapping-ring': 'brug', '16-vaartzone': 'vaart', '17-groene-rand': 'vijvers',
-};
+const ingangen = paginakoppen as Record<string, string | Paginabeeld>;
+const fotoreeks = new Map(dorpsreeks.map(foto => [foto.id, foto]));
 
 export function dorpsbeeld(route: string): Paginabeeld {
-  const delen = route.split('/').filter(Boolean);
-  for (const deel of delen.reverse()) {
-    if (Object.hasOwn(onderwerpen, deel)) return illustratie(onderwerpen[deel]);
+  const sleutel = '/' + route.split('/').filter(Boolean).join('/') + '/';
+  const keuze = ingangen[sleutel];
+  if (typeof keuze === 'string') {
+    const foto = fotoreeks.get(keuze);
+    if (!foto) throw new Error('Onbekend catalogusbeeld op ' + sleutel + ': ' + keuze);
+    return { bestand:'illustraties/dorpsreeks/' + foto.id + '.webp', alt:foto.alt };
   }
+  if (keuze) return keuze;
+  const rubriek = sleutel.split('/')[1];
+  if (rubriek === 'nieuwsbrief') return illustratie('brief');
+  if (rubriek === 'agenda') return illustratie('petanque');
   return illustratie('dorp');
 }
 
@@ -60,13 +56,15 @@ const rubrieken: Record<string, Onderwerp> = {
   'Zorg en welzijn': 'kamers',
 };
 
-export function profielprent(soort: string, categorie: string): Paginabeeld {
+export function profielprent(soort: string, categorie: string, route = ''): Paginabeeld {
+  if (Object.hasOwn(gidsheaders, route)) return gidsheaders[route];
   const onderwerp = Object.hasOwn(rubrieken, categorie) ? rubrieken[categorie] : soort === 'ondernemer' ? 'handel' : 'muziek';
   return illustratie(onderwerp);
 }
 
 // Het brandpunt geldt ook als hetzelfde bestand later via het CMS wordt gekozen.
 const brandpunten: Record<string, string> = {
+  '3012wd': '50% 8%',
   'petanque-pastorijtuin': '50% 42%', 'dorpscafe-ontmoeting': '50% 54%', 'dorpscafe-lange-tafel': '50% 66%',
   'moestuin-pastorij': '50% 82%', 'moestuin-groenten': '50% 62%', 'voedselbos-moerbei': '50% 52%',
   'kerk': '41% 0%', 'vaart': '50% 55%', 'viaduct': '50% 4%', 'vijver': '50% 69%',

@@ -1,3 +1,5 @@
+import dorpsreeks from '../data/dorpsreeks.json' with { type: 'json' };
+
 const veld = (name, label, widget = 'string', extra = {}) => ({ name, label, widget, ...extra });
 const keuze = (name, label, opties, standaard) => veld(name, label, 'select', {
   options: opties.map(([value, label]) => ({ value, label })),
@@ -50,6 +52,14 @@ const startpagina = veld('blokken', 'Volgorde van de startpagina', 'list', {
     sectie('uitgelicht', 'Uit het dorp', [kaarten(0)]),
     sectie('affiche', 'Affiche', [relatie('activiteit', 'Activiteit', 'activiteiten'), veld('bijschrift', 'Bijschrift'), datum('vanaf', 'Zichtbaar vanaf', false), datum('totEnMet', 'Zichtbaar tot en met', false)]),
     sectie('artikels', 'Uitgelichte artikels', [veld('titel', 'Titel'), rijen]),
+    sectie('beeldreeks', 'Carrousel met dorpsbeelden', [
+      veld('titel', 'Titel', 'string', { default: 'Wilsele-Dorp in beeld' }),
+      veld('beelden', 'Beelden in volgorde', 'list', {
+        min: 1,
+        hint: 'Kies beelden uit het dorpsarchief. Versleep een beeld om de volgorde te wijzigen.',
+        field: keuze('beeld', 'Dorpsbeeld', dorpsreeks.map(beeld => [beeld.id, beeld.titel]), dorpsreeks[0].id),
+      }),
+    ]),
     sectie('werkgroepen', 'Werkgroepen', []),
     sectie('dorpsgids', 'Verenigingen en ondernemers', []),
     sectie('nieuwsbrief', 'Nieuwsbrief', []),
@@ -71,7 +81,6 @@ export function cmsConfiguratie({ backend, site }) {
     collections: [
       { name: 'start', label: 'Startpagina', files: [
         { name: 'hoofdpagina', label: 'Hoofdpagina', file: 'redactie/start/hoofdpagina.json', format: 'json', fields: [
-          veld('heroStijl', 'Huisstijl', 'hidden', { default: 'vlak' }),
           { ...beeld('eigenDorpsbeeld'), label: 'Vervangende dorpscollage', hint: 'Voeg een vrijgegeven beeld en de beeldbeschrijving toe. Laat leeg om de vaste dorpscollage te gebruiken.' },
           { ...beeld('eigenDorpsbeeldMobiel'), label: 'Mobiele uitsnede van de eigen collage', hint: 'Zonder mobiele uitsnede gebruikt de telefoon dezelfde eigen collage.' },
           veld('heroVideo', 'Eigen openingsfilm', 'file', { required: false, choose_url: false, accept: 'video/mp4,video/webm', hint: 'Een eigen MP4 of WebM van maximaal 24 MB. De collage is ook het stilstaande beeld.' }),
@@ -88,7 +97,7 @@ export function cmsConfiguratie({ backend, site }) {
         veld('beelden', 'Interne beelden', 'list', { required:false, fields:[veld('bestand','Beeld','image'),veld('beschrijving','Beschrijving')] }),
         veld('bronnen', 'Oorspronkelijke insluitingen', 'list', { required:false, fields:[veld('titel','Titel'),veld('soort','Soort'),veld('url','Interne bronverwijzing')] }),
       ]), media_folder: '/intern/beeld', public_folder: '/intern/beeld', create: false, delete: false }] : []),
-      { ...verzameling('stukken', 'Dossierstukken en verslagen', [veld('titel', 'Titel'), veld('rubriek', 'Rubriek'), veld('houder', 'Bijbehorende dorpspagina', 'hidden'), veld('inhoud', 'Leesversie', 'markdown')]), create: false, delete: false },
+      { ...verzameling('stukken', 'Dossierstukken en verslagen', [veld('titel', 'Titel'), veld('rubriek', 'Rubriek'), veld('houder', 'Bijbehorende dorpspagina', 'hidden'), beeld(), veld('inhoud', 'Leesversie', 'markdown')]), create: false, delete: false },
       verzameling('nieuwsbrieven', 'Nieuwsbriefarchief', [
         veld('titel', 'Titel'), datum('datum', 'Editiedatum'), veld('inhoud', 'Gecontroleerde publieksversie', 'markdown'),
       ]),

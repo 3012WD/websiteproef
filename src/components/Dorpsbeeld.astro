@@ -4,13 +4,13 @@ import Kaartmerk from './Kaartmerk.astro';
 import Icoon from './Icoon.astro';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-const { stijl='vlak', video='', eigen, mobiel, eerste=true } = Astro.props;
+const { video='', eigen, mobiel, eerste=true } = Astro.props;
 for (const bestand of [eigen?.bestand, mobiel?.bestand, video].filter(Boolean)) {
   if (!existsSync(resolve('public', '.' + bestand))) throw new Error('Bestand voor openingsbeeld ontbreekt: ' + bestand);
 }
-const bron=eigen ? pad(eigen.bestand) : pad('illustraties/'+stijl+'.webp');
-const mobielPad=eigen ? (mobiel ? pad(mobiel.bestand) : '') : stijl === 'vlak' ? pad('illustraties/dorpscollage-mobiel.webp') : '';
-const alternatief=eigen?.alt || (stijl==='vlak' ? 'De Sint-Martinuskerk, de Vaart onder de E314, de Marie-Thumassite en de oever van Bellefroid.' : 'Getekend dorpsbeeld met de Vaart en Bellefroid.');
+const bron=eigen ? pad(eigen.bestand) : pad('illustraties/vlak.webp');
+const mobielPad=eigen ? (mobiel ? pad(mobiel.bestand) : '') : pad('illustraties/dorpscollage-mobiel.webp');
+const alternatief=eigen?.alt || 'De Sint-Martinuskerk, de Vaart onder de E314, de Marie-Thumassite en de oever van Bellefroid.';
 ---
 <section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp">
   <div class="beeldvlak" data-dorpsbeeld>

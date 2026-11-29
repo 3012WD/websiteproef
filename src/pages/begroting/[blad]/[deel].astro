@@ -1,34 +1,18 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import { pad } from '../../../lib/paden';
+import { budgetdelen, begrotingsgegevens, begrotingsalt } from '../../../lib/begrotingsbeeld.mjs';
 import '../../../css/dorpsarchief.css';
 export function getStaticPaths() {
   const bestanden = import.meta.glob('../../../data/begroting/*.json', { eager: true, import: 'default' });
-  return Object.entries(bestanden).flatMap(([naam, bron]) => {
-    const { titel, rijen } = bron as { titel: string; rijen: Array<Array<string | number>> };
-    const blad = naam
-      .split('/')
-      .at(-1)!
-      .replace(/\.json$/, '');
-    const omvang = 120,
-      delen = Math.ceil(rijen.length / omvang);
-    return Array.from({ length: delen }, (_, i) => ({
-      params: { blad, deel: String(i + 1) },
-      props: {
-        titel,
-        blad,
-        deel: i + 1,
-        delen,
-        start: i * omvang + 1,
-        rijen: rijen.slice(i * omvang, (i + 1) * omvang),
-      },
-    }));
-  });
+  return budgetdelen(bestanden).map(deel => ({ params:{ blad:deel.blad, deel:String(deel.deel) }, props:deel }));
 }
 const { titel, blad, deel, delen, start, rijen } = Astro.props;
+const beeldpad = 'illustraties/begroting/' + blad + '/' + deel;
+const grafiek = { bestand:beeldpad+'.svg', mobiel:beeldpad+'-mobiel.svg', alt:begrotingsalt(begrotingsgegevens(Astro.props)), grafiek:true };
 ---
 
-<Site titel={titel + ' · Alternatief budget Leuven 2018 · 3012WD'}>
+<Site kopbeeld={grafiek} titel={titel + ' · Alternatief budget Leuven 2018 · 3012WD'}>
   <article class="dorpsindex">
     <p>
       <a href={pad('stukken/alternatief-budget-2018/')}>Alternatief budget Leuven 2018</a>

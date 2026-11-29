@@ -1,21 +1,21 @@
 const beelden = {
   vaart: {
-    bestand: 'vaart',
+    bestand: 'illustraties/koppen/viaduct.webp',
     alt: 'Betonnen E314-viaduct boven de Vaart.',
     bijschrift: 'De Vaart onder het viaduct.',
   },
   industrie: {
-    bestand: 'industrie',
+    bestand: 'illustraties/koppen/vaart.webp',
     alt: 'De gevelrij en aanlegkade van de Marie-Thumassite aan het kanaal.',
     bijschrift: 'De Marie-Thumassite.',
   },
   oever: {
-    bestand: 'oever',
+    bestand: 'illustraties/koppen/vijver.webp',
     alt: 'Bomen en wortels aan de winterse oever van de Vijvers van Bellefroid.',
     bijschrift: 'De Vijvers van Bellefroid.',
   },
   kerk: {
-    bestand: 'kerk',
+    bestand: 'illustraties/koppen/kerk.webp',
     alt: 'De bakstenen Sint-Martinuskerk achter de kerkhofmuur.',
     bijschrift: 'Sint-Martinuskerk.',
   },

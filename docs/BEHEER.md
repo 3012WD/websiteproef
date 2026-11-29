@@ -91,3 +91,13 @@ De homepagekaarten voor komende activiteiten tonen een opgegeven einduur en het 
 De publieke subpagina’s krijgen een brede beeldkop direct onder de navigatie. Een eigen beeld uit het CMS krijgt voorrang op het beeld van de rubriek. Het beheer gebruikt het vaste [stijlblad en de tekenopdracht](beeldtaal/LEESMIJ.md). Voor de twee kamers en de andere pastorijbeelden, de nieuwe tuinreeks en de A4-affiche worden de afgestemde webbestanden hergebruikt. De zoekpagina heet **Inhoud van de website**.
 
 De zachte overgangen in de voettekening zijn gemonteerd uit dezelfde drie getekende panelen. De private inhoudsrepository bewaart ze onder `intern/beeldvorming/voettekening/`; de [montagecode](../scripts/beeldtaal/monteer_voettekening.py) maakt de desktop- en mobiele uitvoer. De drie tuinbeelden, de vier nieuwe paginakoppen en hun werkwijze staan bij [Beeldtaal](beeldtaal/LEESMIJ.md).
+
+**29 november 2026 · bestaande beelden.** Bij de visuele inventaris zijn alle 209 inhoudspagina’s van de voorafgaande publieke versie gecontroleerd. De redactie bewaart de bronbestanden van de vier herwerkte dossierbeelden en de 23 vervangen of ongebruikte webbestanden in het private beeldarchief. De gidsvoorbeelden en de twee redactionele oefeningen gebruiken de tekenstijl van de site. [Inventaris en keuzes](beeldtaal/BEELDINVENTARIS.md)
+
+## 29 november 2026 · elke subpagina een eigen hoofdbeeld
+
+De 48 foto's uit de nieuwe dorpsreeks zijn als huisstijlillustraties verwerkt. De startpagina bevat een CMS-bewerkbare carrousel. De 44 aanzichten die het best bij een subpagina passen, hebben ook een eigen plek als hoofdbeeld. De andere vier komen in de carrousel aan bod. De Bleydenbergschool heeft leesbare dakletters en een vrije oprit.
+
+Voor de dossiers en verslagen zijn 58 eigen thematische prenten gemaakt. De 64 begrotingsdelen hebben een eigen gegevensvisualisatie met een mobiele uitvoering. Ieder van de 30 historische verenigingsprofielen en beide voorbeelden kreeg een aparte kop. Een zelfgekozen foto uit een verenigingsprofiel houdt voorrang. De inventaris van eerder gebruikte beelden en hun behandeling staat in [Beeldinventaris](beeldtaal/BEELDINVENTARIS.md).
+
+De controle `node scripts/controleer-paginakoppen.mjs dist` vergelijkt na de bouw de inhoud van de beeldbestanden. De 208 publieke subpagina’s gaven 207 verschillende hoofdbeelden; de twee Dorpscafé-ingangen tonen hetzelfde evenement. Voor deze publicatie slaagden 37 tests en de breedtecontrole op alle 208 pagina’s bij 320, 390 en 1440 px. De carrousel is ook bij 768 px getoetst op bediening, openen, sluiten en horizontale overloop.

@@ -1,5 +1,4 @@
 {
-  "heroStijl": "vlak",
   "logostrook": "verborgen",
   "blokken": [
     {
@@ -26,6 +25,60 @@
           "pagina": "activiteiten-buurtmoestuin",
           "uitsnede": "breed"
         }
+      ]
+    },
+    {
+      "type": "beeldreeks",
+      "titel": "Wilsele-Dorp in beeld",
+      "beelden": [
+        "bellefroid-boomstammen",
+        "school-bleydenberg",
+        "wilsele-bruist",
+        "petanque-pastorij",
+        "kerk-zaal-pacem",
+        "dorpscafe-aan-tafel",
+        "vaart-oevers",
+        "hagelandpark-wedstrijd",
+        "abdij-keizersberg",
+        "debat-2018-panel",
+        "bellefroid-avond",
+        "wereldwinkel",
+        "dorpscafe-avond",
+        "park-keizersberg",
+        "schorenshof",
+        "feest-in-den-hof-podium",
+        "bellefroid-herfstoever",
+        "hagelandpark-doel",
+        "poort-bleydenberg",
+        "dorpscafe-in-de-ronde",
+        "pastorijmuur",
+        "kolonel-begaultlaan",
+        "hagelandpark",
+        "dorpscafe-ontmoeten",
+        "bellefroid-tegenlicht",
+        "scoutslokalen",
+        "petanque-plantvak",
+        "feest-in-den-hof-optreden",
+        "kapel",
+        "bellefroid-bloemen",
+        "lab-oh",
+        "hagelandpark-ploeg",
+        "dorpscafe-binnenplaats",
+        "vaart-onder-viaduct",
+        "verbeeckplein-speelplek",
+        "debat-2018-zaal",
+        "albert-woutersstraat",
+        "bellefroid-riet",
+        "feest-in-den-hof-overzicht",
+        "sportschuur",
+        "hagelandpark-zijlijn",
+        "verkeerskruispunt",
+        "dorpscafe-groene-deur",
+        "open-gym",
+        "bellefroid-zitplek",
+        "petanque-eerste-spel",
+        "bellefroid-bank",
+        "bellefroid-hond"
       ]
     },
     {

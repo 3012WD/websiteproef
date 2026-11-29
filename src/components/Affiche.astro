@@ -3,7 +3,7 @@ import { pad, paginapad, datumtekst } from '../lib/paden';
 const { activiteit, bijschrift, afdruk = false } = Astro.props;
 ---
 <article class:list={['affiche', { 'affiche-afdruk': afdruk }]}>
-  <img src={pad(activiteit.beeld?.bestand ?? '/media/vaart-bellefroid.webp')} alt={activiteit.beeld?.alt ?? ''} width="1800" height="600" loading={afdruk ? 'eager' : 'lazy'} />
+  <img src={pad(activiteit.beeld?.bestand ?? '/illustraties/vlak.webp')} alt={activiteit.beeld?.alt ?? ''} width="1800" height="600" loading={afdruk ? 'eager' : 'lazy'} />
   <div>
     <p class="metatekst">3012WD · {afdruk ? 'Afficheproef' : 'In de kijker'}</p>
     <h2>{activiteit.titel}</h2>

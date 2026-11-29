@@ -1,4 +1,5 @@
-import { profielHtml } from './gidsweergave.mjs';
+import { profielHtml, slug } from './gidsweergave.mjs';
+import basis from '../data/basisverenigingen.json' with {type:'json'};
 import { api, portaalPad, proefLink } from './portaal-publiek.mjs';
 import { fotoUrl } from './profiel-links.mjs';
 import { lokaalBeeld } from './profiel-formulier.mjs';
@@ -16,7 +17,8 @@ export function tekenProfiel(root, p, alle, bron = false) {
   const claim = proefLink(portaalPad('buurtportaal/?actie=claim&profiel=' + p.id));
   const kop = root.closest('main').querySelector('[data-paginabeeld]');
   const eigenFoto = p.indeling === 'breed' && fotos[0]?.url ? fotos[0] : null;
-  const prent = profielprent(p.soort, p.categorie);
+  const basisprofiel = basis.find(item => item.id === p.id);
+  const prent = profielprent(p.soort, p.categorie, basisprofiel ? '/verenigingen/'+slug(basisprofiel.titel)+'/' : '');
   const img = kop.querySelector('img');
   const beeldUrl = eigenFoto?.url || portaalPad(prent.bestand);
   kop.querySelector('source')?.remove();
